@@ -17,7 +17,7 @@
 <p>本アプリは、利用者が選んだカレンダーの予定と、仕事の時間に動いた距離から、日報・週報・月報の下書きを作り、利用者が選んだ送り先へ送るアプリです。記録と設定は、すべて利用者の iPhone の中だけに保存されます。運営者はサーバーを持っておらず、利用者の情報を受け取ることはありません。本アプリ用のアカウントの登録もありません。</p>
 
 <h2>2. 位置情報</h2>
-<p>仕事の時間（利用者が設定した時間）に移動した距離を数えるために、iPhone の位置情報を利用します。移動の線の記録は iPhone の中だけに保存し、運営者へ送信することはありません。日報に入るのは、利用者が見て直せる「移動距離（km）」だけです。</p>
+<p>仕事の時間（利用者が設定した時間）に移動した距離を数えるために、iPhone の位置情報を利用します。移動の線の記録は iPhone の中だけに保存し、運営者へ送信することはありません。日報に入るのは、利用者が見て直せる「移動距離（km）」だけです。ただし、設定の「立ち寄った場所も日報に入れる」をオンにしたときは、仕事の時間に立ち寄った場所の名前と時刻も日報に入ります（最初はオフです。自宅は入りません）。立ち寄った場所の記録も iPhone の中だけに保存し、運営者へ送ることはありません。</p>
 
 <h2>3. カレンダー</h2>
 <p>利用者が「日報に使うカレンダー」として選んだカレンダーの予定（件名・日時）を読み取り、下書きに入れます。選んでいないカレンダー（私用のカレンダーなど）の予定は、日報に入れません。読み取りは iPhone の中で行います。</p>
@@ -25,6 +25,7 @@
 <li>iPhone のカレンダー：iPhone に入っているカレンダー（iPhone に追加した Google・Outlook などのアカウントを含む）から読み取ります。</li>
 <li>Google カレンダー：利用者が Google でログインしたときだけ、Google カレンダーから予定を読み取ります（読むだけで、書き換えません）。</li>
 </ul>
+<p>設定の「シフトをカレンダーにも入れる」をオンにしたときだけ、利用者が選んだカレンダーに、登録したシフトの予定（「【シフト】」で始まる件名と時刻）を書き込みます。オフにすると、本アプリが書き込んだシフトの予定は消します。iPhone のカレンダーへの書き込みは iPhone の中で行い、Google カレンダーの仕組みの窓口（API）では書き込みません。</p>
 
 <h2>4. Google との連携</h2>
 <p>利用者が「Google でログイン」を選んで許可したときだけ、次の2つのために Google のサービスを使います。</p>
@@ -46,7 +47,7 @@
 <p>送った日報の扱いには、それぞれの送り先（Google、Slack、Microsoft など）のプライバシーポリシーが適用されます。</p>
 
 <h2>6. 保存と削除</h2>
-<p>移動の線の記録、送り先、仕事の時間などの設定は iPhone の中に保存され、iPhone の設定によっては iCloud バックアップに含まれます。アプリを削除すると、すべての記録と設定が削除されます。Google の許可のしるしは、「Google との連携をやめる」で削除されます。</p>
+<p>移動の線の記録、送った日報の文（あとで読み返し・送り直しができるように）、手を入れた日報の下書き、シフト、送り先、仕事の時間などの設定は iPhone の中に保存され、iPhone の設定によっては iCloud バックアップに含まれます。アプリを削除すると、すべての記録と設定が削除されます。Google の許可のしるしは、「Google との連携をやめる」で削除されます。</p>
 
 <h2>7. アプリ内課金</h2>
 <p>日報・週報・月報は10回まで無料で送れます。そのあとの買い切りの購入は、Apple の App Store の仕組みで行われます。お支払いの情報を本アプリや運営者が受け取ることはありません。</p>
@@ -60,6 +61,7 @@
 <h2>10. お問い合わせ</h2>
 <p>運営：MORK STUDIO<br>メール：<a href="mailto:mork-support@googlegroups.com">mork-support@googlegroups.com</a></p>
 <p>制定日：2026年12月1日</p>
+<p>改定日：2026年12月2日</p>
 
 <hr>
 
@@ -70,7 +72,7 @@
 <p>The App drafts daily, weekly and monthly work reports from the events in the calendars you choose and the distance you traveled during your working hours, and sends them to the destination you choose. All records and settings are stored only on your iPhone. We do not run any servers and never receive your information. No account for the App is required.</p>
 
 <h2>2. Location</h2>
-<p>The App uses your iPhone’s location to measure the distance you travel during the working hours you set. The route record stays on your iPhone and is never sent to us. Only the distance (km), which you can review and edit, is included in a report.</p>
+<p>The App uses your iPhone’s location to measure the distance you travel during the working hours you set. The route record stays on your iPhone and is never sent to us. Only the distance (km), which you can review and edit, is included in a report. If you turn on the setting “立ち寄った場所も日報に入れる” (include visited places in the report), the names and times of places you visited during working hours are also included (off by default; your home is excluded). Visit records also stay on your iPhone and are never sent to us.</p>
 
 <h2>3. Calendar</h2>
 <p>The App reads the events (title, date and time) of the calendars you select for reports and puts them in the draft. Events from calendars you have not selected (such as personal calendars) are never included. Reading happens on your iPhone.</p>
@@ -78,6 +80,7 @@
 <li>iPhone calendars: calendars on your iPhone, including Google, Outlook and other accounts added to your iPhone.</li>
 <li>Google Calendar: only when you sign in with Google, the App reads events from Google Calendar (read-only).</li>
 </ul>
+<p>Only when you turn on the setting “シフトをカレンダーにも入れる” (add shifts to the calendar), the App writes your registered shifts (titled with “【シフト】” and their times) to the calendar you choose. When you turn it off, the App removes the shift events it wrote. Writing to your iPhone calendar happens on your iPhone; the App never writes through the Google Calendar API.</p>
 
 <h2>4. Google sign-in</h2>
 <p>Only if you choose “Sign in with Google” and grant permission, the App uses Google services for two purposes:</p>
@@ -99,7 +102,7 @@
 <p>The privacy policies of those destinations (Google, Slack, Microsoft, etc.) apply to the reports you send.</p>
 
 <h2>6. Storage and deletion</h2>
-<p>Route records and settings (destinations, working hours, etc.) are stored on your iPhone and, depending on your iPhone settings, may be included in your iCloud backup. Deleting the App deletes all of its records and settings. The Google token is deleted when you disconnect Google.</p>
+<p>Route records, the text of reports you sent (so you can reread or resend them), drafts you edited, your shifts, and settings (destinations, working hours, etc.) are stored on your iPhone and, depending on your iPhone settings, may be included in your iCloud backup. Deleting the App deletes all of its records and settings. The Google token is deleted when you disconnect Google.</p>
 
 <h2>7. In-app purchase</h2>
 <p>You can send up to 10 reports for free. The one-time purchase after that is handled by Apple’s App Store. Neither the App nor we receive your payment information.</p>
@@ -113,4 +116,5 @@
 <h2>10. Contact</h2>
 <p>MORK STUDIO<br>Email: <a href="mailto:mork-support@googlegroups.com">mork-support@googlegroups.com</a></p>
 <p>Effective: December 1, 2026</p>
+<p>Updated: December 2, 2026</p>
 </main></body></html>
