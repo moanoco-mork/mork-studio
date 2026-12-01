@@ -51,17 +51,16 @@ window.MORK_APPS = [
     color: "#2f6fa8"
   },
   {
-    id: "partybox",
-    name: "リアルパーティゲームボックス",
+    id: "moripa",
+    name: "もりもりパーティーゲーム",
     genre: "ゲーム",
-    catch: "目の前の友だちと、iPhone をつないで。トランプもオリジナルの遊びも、これ1つで。",
+    catch: "ネットなしで、目の前のみんなの iPhone をつないで遊ぶパーティーゲーム集。",
     platforms: ["ios"],
     status: "soon",
     released: null,
     appStore: null,
-    icon: null,
-    page: false,
-    color: "#7a4fa0"
+    icon: "assets/moripa-icon.png",
+    color: "#5b2fb0"
   },
   {
     id: "remindbox",
