@@ -14,10 +14,10 @@
 <p>アプリ「てくてく営業日報」（以下「本アプリ」）における利用者情報の取り扱いについて定めます。</p>
 
 <h2>1. 基本の考え方</h2>
-<p>本アプリは、利用者が選んだカレンダーの予定と、仕事の時間に動いた距離から、日報・週報・月報の下書きを作り、利用者が選んだ送り先へ送るアプリです。記録と設定は、すべて利用者の iPhone の中だけに保存されます。運営者はサーバーを持っておらず、利用者の情報を受け取ることはありません。本アプリ用のアカウントの登録もありません。</p>
+<p>本アプリは、利用者が選んだカレンダーの予定と、仕事の時間に動いた距離から、日報・週報・月報の下書きを作り、利用者が選んだ送り先へ送るアプリです。記録と設定は、利用者の端末（iPhone・iPad）の中と、利用者が「iCloud で同期」をオンにしているときは利用者自身の iCloud にだけ保存されます。運営者はサーバーを持っておらず、利用者の情報を受け取ることはありません。本アプリ用のアカウントの登録もありません。</p>
 
 <h2>2. 位置情報</h2>
-<p>仕事の時間（利用者が設定した時間）に移動した距離を数えるために、iPhone の位置情報を利用します。移動の線の記録は iPhone の中だけに保存し、運営者へ送信することはありません。日報に入るのは、利用者が見て直せる「移動距離（km）」だけです。ただし、設定の「立ち寄った場所も日報に入れる」をオンにしたときは、仕事の時間に立ち寄った場所の名前と時刻も日報に入ります（最初はオフです。自宅は入りません）。立ち寄った場所の記録も iPhone の中だけに保存し、運営者へ送ることはありません。</p>
+<p>仕事の時間（利用者が設定した時間）に移動した距離を数えるために、iPhone の位置情報を利用します。移動の線の記録は、端末の中と、iCloud での同期がオンのときは利用者自身の iCloud にだけ保存し、運営者へ送信することはありません。日報に入るのは、利用者が見て直せる「移動距離（km）」だけです。ただし、設定の「立ち寄った場所も日報に入れる」をオンにしたときは、仕事の時間に立ち寄った場所の名前と時刻も日報に入ります（最初はオフです。自宅は入りません）。立ち寄った場所の記録も、端末の中と、iCloud での同期がオンのときは利用者自身の iCloud にだけ保存し、運営者へ送ることはありません。</p>
 
 <h2>3. カレンダー</h2>
 <p>利用者が「日報に使うカレンダー」として選んだカレンダーの予定（件名・日時）を読み取り、下書きに入れます。選んでいないカレンダー（私用のカレンダーなど）の予定は、日報に入れません。読み取りは iPhone の中で行います。</p>
@@ -46,19 +46,27 @@
 </ul>
 <p>送った日報の扱いには、それぞれの送り先（Google、Slack、Microsoft など）のプライバシーポリシーが適用されます。</p>
 
-<h2>6. 保存と削除</h2>
-<p>移動の線の記録、送った日報の文（あとで読み返し・送り直しができるように）、手を入れた日報の下書き、シフト、送り先、仕事の時間などの設定は iPhone の中に保存され、iPhone の設定によっては iCloud バックアップに含まれます。アプリを削除すると、すべての記録と設定が削除されます。Google の許可のしるしは、「Google との連携をやめる」で削除されます。</p>
+<h2>6. iCloud での同期</h2>
+<p>設定の「iCloud で同期」がオン（最初はオン）のとき、同じ Apple ID の自分の iPhone・iPad で同じ内容を使えるように、次のものを利用者自身の iCloud（Apple のサービス）に保存します。運営者は見ることができません。</p>
+<ul>
+<li>設定（送り先・宛先・件名のひな形・Slack／Teams の受け口の URL・仕事の時間・自分で書く欄の書式・週のはじまり・営業日）、シフト、自宅の場所、手を入れた日報の下書き、送った日報の文</li>
+<li>移動の記録（移動の線・立ち寄った場所）。記録するのは利用者が選んだ1台の端末だけで、ほかの端末はその記録を見るだけです</li>
+</ul>
+<p>iCloud に保存したものの扱いには、Apple のプライバシーポリシーが適用されます。設定で「iCloud で同期」をオフにすると、その端末の中だけに保存します。Google の許可のしるしと、選んだ iPhone のカレンダーは、同期しません（端末ごとです）。</p>
 
-<h2>7. アプリ内課金</h2>
+<h2>7. 保存と削除</h2>
+<p>移動の線の記録、送った日報の文（あとで読み返し・送り直しができるように）、手を入れた日報の下書き、シフト、送り先、仕事の時間などの設定は iPhone の中に保存され、iPhone の設定によっては iCloud バックアップに含まれます。アプリを削除すると、端末の中の記録と設定が削除されます。iCloud に同期したものはアプリを削除しても残ります。消すときは、アプリの設定の「iCloud のデータを消す」を押してください（移動の記録は、iPhone の「設定」>（自分の名前）> iCloud >「ストレージを管理」からも削除できます）。Google の許可のしるしは、「Google との連携をやめる」で削除されます。</p>
+
+<h2>8. アプリ内課金</h2>
 <p>日報・週報・月報は10回まで無料で送れます。そのあとの買い切りの購入は、Apple の App Store の仕組みで行われます。お支払いの情報を本アプリや運営者が受け取ることはありません。</p>
 
-<h2>8. 広告・解析・第三者への提供</h2>
+<h2>9. 広告・解析・第三者への提供</h2>
 <p>本アプリは広告を表示せず、利用状況の解析ツールも使用していません。利用者の情報を第三者へ提供・販売することはありません。</p>
 
-<h2>9. 改定</h2>
+<h2>10. 改定</h2>
 <p>本ポリシーを変更する場合は、このページでお知らせします。</p>
 
-<h2>10. お問い合わせ</h2>
+<h2>11. お問い合わせ</h2>
 <p>運営：MORK STUDIO<br>メール：<a href="mailto:mork-support@googlegroups.com">mork-support@googlegroups.com</a></p>
 <p>制定日：2026年12月1日</p>
 <p>改定日：2026年12月2日</p>
@@ -69,10 +77,10 @@
 <p>This policy explains how the app “てくてく営業日報” (TekuTeku Daily Report, “the App”) handles your information.</p>
 
 <h2>1. Our approach</h2>
-<p>The App drafts daily, weekly and monthly work reports from the events in the calendars you choose and the distance you traveled during your working hours, and sends them to the destination you choose. All records and settings are stored only on your iPhone. We do not run any servers and never receive your information. No account for the App is required.</p>
+<p>The App drafts daily, weekly and monthly work reports from the events in the calendars you choose and the distance you traveled during your working hours, and sends them to the destination you choose. All records and settings are stored only on your devices (iPhone and iPad) and, when “iCloud で同期” (sync with iCloud) is on, in your own iCloud. We do not run any servers and never receive your information. No account for the App is required.</p>
 
 <h2>2. Location</h2>
-<p>The App uses your iPhone’s location to measure the distance you travel during the working hours you set. The route record stays on your iPhone and is never sent to us. Only the distance (km), which you can review and edit, is included in a report. If you turn on the setting “立ち寄った場所も日報に入れる” (include visited places in the report), the names and times of places you visited during working hours are also included (off by default; your home is excluded). Visit records also stay on your iPhone and are never sent to us.</p>
+<p>The App uses your iPhone’s location to measure the distance you travel during the working hours you set. The route record is stored only on your devices and, when iCloud sync is on, in your own iCloud. It is never sent to us. Only the distance (km), which you can review and edit, is included in a report. If you turn on the setting “立ち寄った場所も日報に入れる” (include visited places in the report), the names and times of places you visited during working hours are also included (off by default; your home is excluded). Visit records are stored the same way and are never sent to us.</p>
 
 <h2>3. Calendar</h2>
 <p>The App reads the events (title, date and time) of the calendars you select for reports and puts them in the draft. Events from calendars you have not selected (such as personal calendars) are never included. Reading happens on your iPhone.</p>
@@ -101,19 +109,27 @@
 </ul>
 <p>The privacy policies of those destinations (Google, Slack, Microsoft, etc.) apply to the reports you send.</p>
 
-<h2>6. Storage and deletion</h2>
-<p>Route records, the text of reports you sent (so you can reread or resend them), drafts you edited, your shifts, and settings (destinations, working hours, etc.) are stored on your iPhone and, depending on your iPhone settings, may be included in your iCloud backup. Deleting the App deletes all of its records and settings. The Google token is deleted when you disconnect Google.</p>
+<h2>6. Sync with iCloud</h2>
+<p>When the setting “iCloud で同期” (sync with iCloud) is on (it is on by default), the following are saved to your own iCloud (an Apple service) so you can use the same content on your iPhone and iPad signed in with the same Apple ID. We cannot see them.</p>
+<ul>
+<li>Settings (destinations, recipients, subject templates, Slack/Teams webhook URLs, working hours, the format of the fields you write yourself, the first day of the week, business days), shifts, your home location, drafts you edited, and the text of reports you sent</li>
+<li>Movement records (routes and visited places). Only the one device you choose records them; other devices only view them</li>
+</ul>
+<p>Apple’s privacy policy applies to what is saved in iCloud. If you turn off “iCloud で同期” in Settings, everything is stored only on that device. The Google token and the iPhone calendars you selected are not synced (they are per device).</p>
 
-<h2>7. In-app purchase</h2>
+<h2>7. Storage and deletion</h2>
+<p>Route records, the text of reports you sent (so you can reread or resend them), drafts you edited, your shifts, and settings (destinations, working hours, etc.) are stored on your iPhone and, depending on your iPhone settings, may be included in your iCloud backup. Deleting the App deletes the records and settings on that device. What was synced to iCloud remains even after you delete the App. To delete it, tap “iCloud のデータを消す” (delete iCloud data) in the App’s Settings (movement records can also be deleted from the iPhone Settings app > your name > iCloud > Manage Storage). The Google token is deleted when you disconnect Google.</p>
+
+<h2>8. In-app purchase</h2>
 <p>You can send up to 10 reports for free. The one-time purchase after that is handled by Apple’s App Store. Neither the App nor we receive your payment information.</p>
 
-<h2>8. Ads, analytics and third parties</h2>
+<h2>9. Ads, analytics and third parties</h2>
 <p>The App shows no ads and uses no analytics tools. We never share or sell your information to third parties.</p>
 
-<h2>9. Changes</h2>
+<h2>10. Changes</h2>
 <p>If this policy changes, we will post the update on this page.</p>
 
-<h2>10. Contact</h2>
+<h2>11. Contact</h2>
 <p>MORK STUDIO<br>Email: <a href="mailto:mork-support@googlegroups.com">mork-support@googlegroups.com</a></p>
 <p>Effective: December 1, 2026</p>
 <p>Updated: December 2, 2026</p>
