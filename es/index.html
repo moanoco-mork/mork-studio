@@ -135,7 +135,7 @@ footer ul{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-wrap:wrap;g
 @media (max-width:720px){.hero.hero2{display:flex;flex-direction:column;align-items:stretch}.hero.hero2 > .hero-logo{display:flex}.hero2 .hero-right .crowd{max-width:340px;margin:0 auto 4px}.hero2 .sub{font-size:19px}}
 </style>
 <script src="../apps.js"></script>
-<script>window.MORK_I18N={"names": {"moripa": "MoriPa", "ekikan": "Ekikan Alarm", "railnap": "Railnap", "tekuteku": "TekuTeku Diario", "boomole": "Boomole", "remindbox": "RemindBox", "splashville": "Splashville", "mizutama": "Splashville"}, "catches": {"moripa": "Conecta los iPhone de todos. Cartas y juegos de fiesta originales, en una sola app.", "ekikan": "An earphone-only alarm just before your stop.", "railnap": "Duerme en el tren y bájate en tu parada.", "tekuteku": "Tus pasos y lugares se guardan solos en un diario con calendario.", "boomole": "Where should the charges go so the building falls just right? A demolition puzzle.", "remindbox": "Toma una foto y recibe el aviso a tiempo.", "splashville": "Pop balloons and chain the splashes.", "mizutama": "Pop balloons and chain the splashes."}, "genres": {"ナビゲーション": "Navegación", "ライフスタイル": "Estilo de vida", "ゲーム": "Juegos", "仕事効率化": "Productividad", "ユーティリティ": "Utilidades"}, "ui": {"released": "Disponible", "soon": "Próximamente", "more": "Más información", "privacy": "Privacidad", "icon": " icono", "badge_alt": "Download on the App Store", "note": "Las más nuevas primero. Ya disponible en {p}."}};(function(){var I=window.MORK_I18N;window.MORK_APPS=(window.MORK_APPS||[]).filter(function(a){return a.id!=='ekikan'&&a.id!=='nippo';});(window.MORK_APPS||[]).forEach(function(a){if(I.names[a.id])a.name=I.names[a.id];if(I.catches[a.id])a.catch=I.catches[a.id];if(I.genres[a.genre])a.genre=I.genres[a.genre];if(a.icon&&a.icon.indexOf('http')!==0)a.icon='../'+a.icon;});})();</script><script src="../staff.js"></script>
+<script>window.MORK_I18N={"names": {"moripa": "MoriPa", "ekikan": "Ekikan Alarm", "railnap": "Railnap", "tekuteku": "TekuTeku Diario", "boomole": "Boomole", "remindbox": "RemindBox", "splashville": "Splashville", "mizutama": "Splashville"}, "catches": {"moripa": "Conecta los iPhone de todos. Cartas y juegos de fiesta originales, en una sola app.", "ekikan": "An earphone-only alarm just before your stop.", "railnap": "Duerme en el tren y bájate en tu parada.", "tekuteku": "Tus pasos y lugares se guardan solos en un diario con calendario.", "boomole": "Where should the charges go so the building falls just right? A demolition puzzle.", "remindbox": "Toma una foto y recibe el aviso a tiempo.", "splashville": "Pop balloons and chain the splashes.", "mizutama": "Pop balloons and chain the splashes."}, "genres": {"ナビゲーション": "Navegación", "ライフスタイル": "Estilo de vida", "ゲーム": "Juegos", "仕事効率化": "Productividad", "ユーティリティ": "Utilidades"}, "ui": {"released": "Disponible", "soon": "Próximamente", "more": "Más información", "privacy": "Privacidad", "icon": " icono", "badge_alt": "Download on the App Store", "note": "Las más nuevas primero. Ya disponible en {p}."}};(function(){var I=window.MORK_I18N;window.MORK_APPS=(window.MORK_APPS||[]).filter(function(a){return a.id!=='ekikan'&&a.id!=='nippo';});(window.MORK_APPS||[]).forEach(function(a){if(I.names[a.id])a.name=I.names[a.id];if(I.catches[a.id])a.catch=I.catches[a.id];if(I.genres[a.genre])a.genre=I.genres[a.genre];if(a.icon&&a.icon.indexOf('http')!==0)a.icon='../'+a.icon;});})();</script><!--PG--><script>window.MORK_PG={"railnap": "../railnap/", "mizutama": "../mizutama/es/", "moripa": "../moripa/es/", "remindbox": "../remindbox/es/", "tekuteku": "../tekuteku/es/", "boomole": "../boomole/en/", "ekikan": "../ekikan/", "nippo": "../nippo/"};function PG(id){return window.MORK_PG[id]||('../'+id+'/');}</script><!--PG--><script src="../staff.js"></script>
 <script src="../x-posts-en.js"></script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-G6QLQ80EHX"></script>
@@ -237,7 +237,7 @@ footer ul{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-wrap:wrap;g
         el("h3", { text: a.name }),
         el("p", { text: a.catch })
       ]),
-      el("div", { class: "links" }, stores.concat(a.page === false ? [] : [el("a", { class: "sup", href: BASE + a.id + "/", text: MORK_I18N.ui.more })]))
+      el("div", { class: "links" }, stores.concat(a.page === false ? [] : [el("a", { class: "sup", href: PG(a.id), text: MORK_I18N.ui.more })]))
     ]);
     grid.appendChild(card);
   });
@@ -246,7 +246,7 @@ footer ul{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-wrap:wrap;g
   var pubs = [];
   apps.forEach(function (a) { if (a.status === "released") (a.platforms || []).forEach(function (p) { if (pubs.indexOf(p) < 0) pubs.push(p); }); });
   if (pubs.length) document.getElementById("apps-note").textContent = MORK_I18N.ui.note.replace("{p}", pubs.map(function (p) { return PLATFORM[p] || p; }).join(", "));
-  (function () { var s = document.getElementById("appstrip"); if (!s) return; apps.filter(function (a) { return a.status === "released"; }).forEach(function (a) { s.appendChild(el("li", {}, [el("a", { href: "../" + a.id + "/" }, [a.icon ? el("img", { src: a.icon, alt: "", width: 44, height: 44 }) : null, el("span", {}, (function () { var parts = a.name.match(/^(駅間|てくてく|発破職人)(.+)$/); var nm = el("b", { class: "nm" }); if (parts) { nm.appendChild(document.createTextNode(parts[1])); nm.appendChild(document.createElement("wbr")); nm.appendChild(document.createTextNode(parts[2])); } else nm.textContent = a.name; return [nm, el("small", { text: a.genre })]; })())])])); }); })();
+  (function () { var s = document.getElementById("appstrip"); if (!s) return; apps.filter(function (a) { return a.status === "released"; }).forEach(function (a) { s.appendChild(el("li", {}, [el("a", { href: PG(a.id) }, [a.icon ? el("img", { src: a.icon, alt: "", width: 44, height: 44 }) : null, el("span", {}, (function () { var parts = a.name.match(/^(駅間|てくてく|発破職人)(.+)$/); var nm = el("b", { class: "nm" }); if (parts) { nm.appendChild(document.createTextNode(parts[1])); nm.appendChild(document.createElement("wbr")); nm.appendChild(document.createTextNode(parts[2])); } else nm.textContent = a.name; return [nm, el("small", { text: a.genre })]; })())])])); }); })();
   (function () { var s = document.getElementById("appstrip"); if (s && s.children.length === 4) s.classList.add("n4"); })();
   document.getElementById("n-released").textContent = apps.filter(function (a) { return a.status === "released"; }).length;
   document.getElementById("n-soon").textContent = apps.filter(function (a) { return a.status !== "released"; }).length;
@@ -255,8 +255,8 @@ footer ul{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-wrap:wrap;g
   var ul = document.getElementById("support-links");
   apps.forEach(function (a) {
     if (a.page === false) return;
-    ul.appendChild(el("li", {}, [el("a", { href: BASE + a.id + "/", text: a.name })]));
-    ul.appendChild(el("li", {}, [el("a", { href: BASE + a.id + "/privacy.html", text: MORK_I18N.ui.privacy })]));
+    ul.appendChild(el("li", {}, [el("a", { href: PG(a.id), text: a.name })]));
+    ul.appendChild(el("li", {}, [el("a", { href: PG(a.id) + "privacy.html", text: MORK_I18N.ui.privacy })]));
   });
   var staff = window.MORK_STAFF || [];
   document.getElementById("n-staff").textContent = staff.length;
