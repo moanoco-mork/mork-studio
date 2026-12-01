@@ -15,6 +15,18 @@
    color     : カードに少しだけ使うアプリの色（白い文字が 4.5:1 以上で読める濃さにする） */
 window.MORK_APPS = [
   {
+    id: "nippo",
+    name: "てくてく営業日報",
+    genre: "ビジネス",
+    catch: "予定と移動から、日報の下書き。見て直して、いつもの送り先へ送るだけ。",
+    platforms: ["ios"],
+    status: "soon",
+    released: null,
+    appStore: null,
+    icon: "assets/nippo-icon.png",
+    color: "#1f7a57"
+  },
+  {
     id: "railnap",
     name: "Railnap",
     genre: "ナビゲーション",
