@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>てくてく営業日報｜予定と移動から、日報の下書きができる iPhone アプリ</title>
+<meta name="description" content="カレンダーの予定と、仕事の時間に動いた距離から、日報・週報・月報の下書きを自動で作る iPhone アプリ。見て直して、いつもの送り先へ送るだけ。10回まで無料、続けるなら880円の買い切り。サーバーなし・広告なし。">
+<link rel="canonical" href="https://mork-studio.net/nippo/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="MORK STUDIO">
+<meta property="og:title" content="てくてく営業日報｜予定と移動から、日報の下書きができる iPhone アプリ"><meta property="og:description" content="カレンダーの予定と、仕事の時間に動いた距離から、日報・週報・月報の下書きを自動で作る iPhone アプリ。10回まで無料、続けるなら880円の買い切り。">
+<meta property="og:url" content="https://mork-studio.net/nippo/"><meta property="og:image" content="https://mork-studio.net/assets/nippo-icon.png">
+<meta name="twitter:card" content="summary"><meta name="twitter:site" content="@mork_studio">
+<link rel="icon" href="../assets/nippo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "てくてく営業日報", "operatingSystem": "iOS", "applicationCategory": "BusinessApplication", "description": "カレンダーの予定と、仕事の時間に動いた距離から、日報・週報・月報の下書きを自動で作る iPhone アプリ。", "url": "https://mork-studio.net/nippo/", "image": "https://mork-studio.net/assets/nippo-icon.png", "author": {"@type": "Organization", "name": "MORK STUDIO", "url": "https://mork-studio.net/"}}</script>
+<style>:root{--app:#1f7a57;--soft:#e6f2ec;--bg:#f6faf8}
+:root{--ink:#262b33;--logo:#3d4f63;--muted:#5d6570;--card:#fff;--rule:#e6e1cf}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New",system-ui,sans-serif;line-height:1.85}
+a{color:var(--app)}
+img{max-width:100%;height:auto}
+.hero>*,.who li,.cards>*,.steps li{min-width:0}
+html,body{overflow-x:clip}
+p,li,dd,summary{overflow-wrap:anywhere}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:2px solid var(--ink);position:sticky;top:0;z-index:50;background:var(--bg)}
+[id]{scroll-margin-top:90px}
+.logo{font-family:"Dela Gothic One",sans-serif;font-size:20px;letter-spacing:.04em;color:var(--logo);text-decoration:none}
+header nav a{color:var(--ink);text-decoration:none;font-weight:700;margin-left:18px;font-size:15px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}.crumb a{color:var(--muted)}
+.hero{padding:40px 0 56px;max-width:760px}
+.app-id{display:flex;gap:16px;align-items:center}
+.app-id img{width:84px;height:84px;border-radius:20px;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);background:#fff}
+.app-id .nm{font-weight:900;font-size:22px;line-height:1.3}.app-id .gn{font-size:13px;color:var(--muted)}
+h1{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:50px;line-height:1.25;letter-spacing:.02em;margin:26px 0 16px;color:var(--ink)}
+.lead{font-size:17px;margin:0 0 20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;padding:0;list-style:none}
+.chips li{background:var(--soft);border:2px solid var(--app);color:var(--ink);font-weight:700;font-size:13px;border-radius:999px;padding:2px 12px}
+.soon{display:inline-block;font-weight:900;border:3px dashed var(--ink);border-radius:14px;padding:10px 20px;background:#fff}
+section{padding:56px 0;border-top:2px solid var(--ink)}
+h2{font-weight:900;font-size:30px;line-height:1.4;margin:0 0 8px}
+.sec-lead{color:var(--muted);margin:0 0 28px}
+.who{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;list-style:none;margin:0;padding:0}
+.who li{background:var(--card);border:3px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:16px}
+.who b{display:block;font-size:17px;color:var(--app);margin-bottom:4px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.steps li{background:var(--card);border:3px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:16px;counter-increment:s}
+.steps li::before{content:counter(s);display:inline-block;background:var(--app);color:#fff;font-weight:900;border-radius:8px;padding:0 10px;margin-bottom:6px}
+.steps b{display:block;font-size:18px;margin-bottom:4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{background:var(--card);border:3px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:18px}
+.card b{display:block;font-size:18px;margin-bottom:6px}
+dl.spec{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:16px 0 0}dl.spec dt{font-weight:900}dl.spec dd{margin:0}
+.faq details{background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:12px 16px;margin:0 0 10px}
+.faq summary{font-weight:900;cursor:pointer}.faq p{margin:8px 0 0}
+.cta{text-align:center}
+footer{border-top:2px solid var(--ink);padding:28px 0 40px;font-size:14px;color:var(--muted)}
+footer a{color:var(--muted);margin-right:14px}
+@media (max-width:820px){
+ .hero{padding:28px 0 40px}h1{font-size:36px}
+ .who,.steps{grid-template-columns:1fr}
+ .app-id img{width:68px;height:68px}
+ header nav a{margin-left:12px;font-size:14px}
+}
+@media (max-width:480px){.logo{font-size:16px}header nav a{margin-left:10px;font-size:13px;white-space:nowrap}}
+@media (max-width:420px){h1{font-size:30px}h2{font-size:24px}}
+</style><!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G6QLQ80EHX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-G6QLQ80EHX');</script>
+</head>
+<body><div class="wrap">
+<header class="top"><a class="logo" href="../">MORK STUDIO</a><nav><a href="../#apps">アプリ</a><a href="../team/">スタッフ</a><a href="https://mork-studio.hatenablog.com/">開発記</a></nav></header>
+<p class="crumb"><a href="../">ホーム</a> ＞ てくてく営業日報</p>
+<div class="hero">
+<div class="app-id"><img src="../assets/nippo-icon.png" alt="てくてく営業日報のアイコン"><div><div class="nm">てくてく営業日報</div><div class="gn">ビジネス・iPhone</div></div></div>
+<h1>日報は、<br>直して送るだけ。</h1>
+<p class="lead">カレンダーの予定と、仕事の時間に動いた距離から、日報の下書きを自動で作ります。あなたは見て、直して、いつもの送り先に送るだけ。週報・月報も同じように作れます。</p>
+<ul class="chips"><li>10回まで無料</li><li>880円の買い切り</li><li>月額なし・広告なし</li><li>サーバーなし</li></ul>
+<span class="soon">App Store で近日公開（日本のみ）</span>
+</div>
+
+<section><h2>こんな人に</h2><p class="sec-lead">大きな日報システムはいらない。でも、毎日の報告は欲しい。そんな会社にちょうどいい軽さです。</p><ul class="who"><li><b>外まわりの多い人</b>訪問の予定と、その日に動いた距離が下書きに入ります。思い出して書く手間がいりません。</li><li><b>毎日の日報が負担な人</b>下書きができているので、一言足して送るだけで終わります。</li><li><b>ライトな日報を求める社長さん</b>新しい仕組みを入れなくても、今の Gmail・Slack・Teams・メールにそのまま日報が届きます。</li></ul></section>
+
+<section><h2>使い方は3つだけ</h2><ol class="steps"><li><b>カレンダーを選ぶ</b>iPhone と Google のカレンダーから、仕事用のものだけを選べます。私用の予定は日報に入りません。</li><li><b>下書きを見て直す</b>その日の予定と、仕事の時間に動いた距離から、下書きができています。足りない所だけ直します。</li><li><b>いつもの送り先へ送る</b>Gmail・Slack・Teams なら1回、メールなら2回押すだけで届きます。<a href="#send">送り先ごとの設定</a></li></ol></section>
+
+<section id="send"><h2>送り先ごとの設定</h2><p class="sec-lead">アプリの「設定」→「いつもの送り先・仕事の時間」で、送り先を1つ選びます。どの送り先も、送る前に下書きの画面で中身を見て直せます。勝手に送ることはありません。</p>
+<div class="cards">
+<div class="card"><b>Gmail（準備中）</b>アプリの中で Google にログインすると、あなたの Gmail アドレスから直接送ります。送ったメールは、Gmail の「送信済み」に残ります。<br><br><b style="font-size:15px">設定</b>「Google でログイン」→ 宛先（1行に1つ）・CC・件名のひな形・自分の名前を入れる →「試しに送る（自分あて）」で確かめる。<br><br><span class="note">Google の確認が済むまで、一般の方はまだ使えません。使えるようになったら、このページでお知らせします。会社の Google Workspace が外のアプリを止めている場合は、管理者の許可が要ることがあります。</span></div>
+<div class="card"><b>Slack</b>決めたチャンネルに、日報を投稿します。Slack アプリは開きません。<br><br><b style="font-size:15px">設定</b>Slack で「Incoming Webhook」を追加 → 日報を送るチャンネルを選ぶ → 出てきた URL をアプリに貼る → チャンネル名を入れる →「試しに送る」で確かめる。<br><br><span class="note">ワークスペースの設定によっては、アプリの追加に管理者の承認が要ります。</span></div>
+<div class="card"><b>Microsoft Teams</b>決めたチャンネルに、題と本文を投稿します。Teams アプリは開きません。<br><br><b style="font-size:15px">設定</b>日報を送るチャンネルで「ワークフロー」→「Webhook 要求を受信したらチャネルに投稿する」を作る → 出てきた URL をアプリに貼る →「試しに送る」で確かめる。<br><br><span class="note">組織の設定によっては、ワークフローを作るのに管理者の許可が要ります。</span></div>
+<div class="card"><b>メール</b>宛先・CC・件名・本文が入ったメールの画面が開きます。最後の「送信」はご自身で押します。<br><br><b style="font-size:15px">設定</b>宛先・CC・件名のひな形・自分の名前を入れるだけです。<br><br><span class="note">iPhone の「メール」アプリにアカウントが入っている必要があります。</span></div>
+<div class="card"><b>ほかの方法で送る</b>iPhone の共有の画面から、LINE など好きなアプリに渡せます。<br><br><span class="note">LINE WORKS には、まだ対応していません。</span></div>
+</div>
+<h3 style="font-size:22px;font-weight:900;margin:36px 0 8px">はじめの設定（くわしい手順）</h3>
+<div class="faq">
+<details><summary>共通：まずアプリで決めること</summary><ol>
+<li>アプリの「設定」→「いつもの送り先・仕事の時間」を開きます。</li>
+<li><b>日報に使うカレンダー</b>を選びます。iPhone のカレンダーと Google カレンダーから、仕事用のものだけをオンにしてください。私用のカレンダーを外すと、私用の予定は日報に入りません。</li>
+<li><b>仕事の時間</b>を決めます。この時間に動いた距離だけを数えます（はじめは 9:00〜18:00）。</li>
+<li>位置情報の許可を「常に」にしておくと、移動距離が数えられます。</li>
+<li><b>送り先</b>を1つ選び、下の手順で設定します。</li>
+</ol></details>
+<details><summary>Slack の設定</summary>
+<p><b>Slack で、受け口（Webhook の URL）を作る</b>　※パソコンのブラウザで行うと楽です。</p><ol>
+<li>ブラウザで <a href="https://api.slack.com/apps" rel="noopener">api.slack.com/apps</a> を開き、日報を送るワークスペースにログインします。</li>
+<li>「Create New App」→「From scratch」（画面によっては「Pick features」）を押し、アプリの名前（例：日報）と、ワークスペースを選んで作ります。</li>
+<li>作ったアプリの設定画面で「Incoming Webhooks」を開き、「Activate Incoming Webhooks」をオンにします。</li>
+<li>画面の下の「Add New Webhook to Workspace」を押し、日報を送るチャンネルを選んで「許可する（Allow）」を押します。鍵つきのチャンネルは、先に自分が入っている必要があります。</li>
+<li>「Webhook URLs for Your Workspace」に、<code>https://hooks.slack.com/services/…</code> で始まる URL ができます。「Copy」で写します。</li>
+</ol>
+<p><b>アプリに貼る</b></p><ol>
+<li>てくてく営業日報の送り先で「Slack」を選びます。</li>
+<li>写した URL を貼り、チャンネル名（表示用）を入れます。</li>
+<li>「試しに送る」を押し、Slack のチャンネルに届いたら完了です。</li>
+</ol>
+<p class="note">ワークスペースによっては、アプリを足すのに管理者の承認が要ります。その場合は、管理者に頼んでください。URL を知っている人は誰でもそのチャンネルに投稿できるので、ほかの人には教えないでください。</p></details>
+<details><summary>Microsoft Teams の設定</summary>
+<p><b>Teams で、受け口（ワークフローの URL）を作る</b></p><ol>
+<li>Teams で、日報を送るチャンネルを開きます。</li>
+<li>チャンネル名の横の「…」から「ワークフロー」を開きます（左のアプリ一覧の「ワークフロー」からでも開けます）。</li>
+<li>テンプレートを「Webhook」で探し、「Webhook 要求を受信したらチャネルに投稿する」（英語の画面では「Post to a channel when a webhook request is received」）を選びます。</li>
+<li>投稿するチーム（Team）とチャンネル（Channel）を選び、「保存」を押します。</li>
+<li>できあがったワークフローの画面に URL が出るので、「コピー」で写します。</li>
+</ol>
+<p><b>アプリに貼る</b></p><ol>
+<li>てくてく営業日報の送り先で「Teams」を選びます。</li>
+<li>写した URL を貼ります。</li>
+<li>「試しに送る」を押し、チャンネルに届いたら完了です。</li>
+</ol>
+<p class="note">Teams の画面の言葉は、版によって少しちがうことがあります。会社の設定でワークフローが使えない場合は、管理者に頼んでください。URL はほかの人に教えないでください。</p></details>
+<details><summary>Gmail の設定（準備中）</summary><ol>
+<li>送り先で「Gmail」を選び、「Google でログイン」を押します。</li>
+<li>Google のログイン画面で、日報を送るアカウントを選びます。</li>
+<li>許可の画面で、「メールを送る」と「カレンダーを読む」を許可します。受信箱を読むことや、予定を変えることはしません。</li>
+<li>宛先（1行に1つ）・CC・件名のひな形・自分の名前を入れます。</li>
+<li>「試しに送る（自分あて）」を押し、自分の Gmail に届いたら完了です。</li>
+</ol><p class="note">Google の確認が済むまで、一般の方はまだ使えません。会社の Google Workspace で外のアプリが止められている場合は、管理者の許可が要ります。</p></details>
+<details><summary>メールの設定</summary><ol>
+<li>iPhone の「メール」アプリに、送りたいメールのアカウントが入っているか確かめます。</li>
+<li>送り先で「メール」を選び、宛先・CC・件名のひな形・自分の名前を入れます。</li>
+<li>日報を送るときは、「送る」でメールの画面が開くので、中身を見て「送信」を押します。</li>
+</ol></details>
+</div>
+<p class="note" style="margin-top:16px">件名のひな形には {期間}・{種類}・{名前} が使えます（例：「12月1日(月) 日報 山田 花子」）。仕事の時間（移動距離を数える時間）は、はじめは 9:00〜18:00 です。</p></section>
+
+<section><h2>料金</h2><div class="cards"><div class="card"><b>10回まで無料</b>まずは10回、日報を作って送ってみてください。</div><div class="card"><b>続けるなら 880円の買い切り</b>1回だけの支払いで、ずっと使えます。毎月の支払いはありません。広告も出ません。</div></div></section>
+
+<section><h2>プライバシー</h2><p>サーバーはありません。記録は、この iPhone の中だけに置きます。日報は、iPhone から送り先へ直接届きます。MORK STUDIO が日報の中身を見ることはありません。</p><p>Google と連携するときにお願いする許可は、次の3つだけです。メールを「送る」こと、カレンダーを「読む」こと、送り主にするあなたのメールアドレスを知ることです。受信箱を読む・消すことや、予定を作る・変えることはしません。連携の鍵は iPhone のキーチェーンにだけ置き、設定の「Google との連携をやめる」で消せます。</p><p><a href="privacy.html">プライバシーポリシー</a></p><dl class="spec"><dt>対応</dt><dd>iPhone</dd><dt>配信</dt><dd>日本の App Store のみ</dd><dt>言語</dt><dd>日本語</dd><dt>カテゴリ</dt><dd>ビジネス</dd><dt>料金</dt><dd>10回まで無料（アプリ内課金 ¥880 の買い切り）</dd></dl></section>
+
+<section class="faq" id="support"><h2>よくある質問・サポート</h2>
+<details><summary>てくてく営業日報は、どんなアプリですか？</summary><p>選んだカレンダーの予定と、仕事の時間に動いた距離から、日報・週報・月報の下書きを自動で作る iPhone アプリです。下書きを見て直し、いつもの送り先へ送ります。</p></details>
+<details><summary>てくてくダイヤリーとは、ちがうアプリですか？</summary><p>はい、別のアプリです。てくてくダイヤリーは自分のための日記、てくてく営業日報は会社に出す日報のためのアプリです。</p></details>
+<details><summary>私用の予定が、日報に入ってしまいませんか？</summary><p>日報に使うカレンダーは、自分で選べます。仕事用のカレンダーだけを選べば、私用の予定は入りません。</p></details>
+<details><summary>料金はかかりますか？</summary><p>10回までは無料です。続けて使うときは、880円の買い切りです。毎月の支払いと広告はありません。</p></details>
+<details><summary>会社で専用のシステムを入れる必要はありますか？</summary><p>いりません。日報は、今使っている Gmail・Slack・Teams・メールにそのまま届きます。</p></details>
+<details><summary>「送れませんでした」と出ます。</summary><p>電波があるか、貼った URL にコピーのまちがいがないかを確かめてください。Slack や Teams の側で受け口（Webhook）を消したり止めたりした場合も送れません。Gmail で「Google との連携が切れました」と出たときは、もう一度ログインしてください。</p></details>
+<details><summary>メールの画面が開きません。</summary><p>iPhone の「メール」アプリにアカウントが入っていないと開きません。ほかの送り先を選ぶか、「ほかの方法で送る」を使ってください。</p></details>
+<details><summary>予定が下書きに出ません。</summary><p>日報に使うカレンダーを選んでいるか、カレンダーの許可がオンになっているかを確かめてください。</p></details>
+<details><summary>移動距離が 0 になります。</summary><p>位置情報を「常に」にしてください。仕事の時間の外に動いた分は数えません。</p></details>
+<p style="margin-top:20px">不具合やご要望は、こちらへお送りください。お使いの端末と iOS のバージョンを書いていただけると助かります。<br>MORK STUDIO：<a href="mailto:mork-support@googlegroups.com">mork-support@googlegroups.com</a></p></section>
+
+<section class="cta"><h2>てくてく営業日報</h2><p class="sec-lead">予定と移動から、日報の下書きができる。見て直して、送るだけ。</p><span class="soon">App Store で近日公開（日本のみ）</span></section>
+<footer><a href="../">MORK STUDIO</a><a href="../team/">スタッフ紹介</a><a href="privacy.html">プライバシーポリシー</a><br>&copy; 2026 MORK STUDIO  <div class="ga-note">このサイトでは、アクセス数を知るために Google アナリティクス（Cookie）を使っています。個人を特定する情報は集めていません。</div>
+  </footer></div></body></html>
