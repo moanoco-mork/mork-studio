@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Railnap — 이어폰으로만 울리는 하차 알람</title>
+<meta name="description" content="Railnap은 내릴 역 바로 전에, 이어폰으로만 들리는 알람으로 깨워 줍니다. 10개국의 통근 열차와 지하철, 그리고 여행자를 위한 일본에 대응. 시간표를 찾을 필요 없고, 터널에서도 울리며, 광고가 없습니다.">
+<link rel="canonical" href="https://mork-studio.net/railnap/ko/"><link rel="alternate" hreflang="en" href="https://mork-studio.net/railnap/"><link rel="alternate" hreflang="ko" href="https://mork-studio.net/railnap/ko/"><link rel="alternate" hreflang="zh-Hant" href="https://mork-studio.net/railnap/zh-Hant/"><link rel="alternate" hreflang="fr" href="https://mork-studio.net/railnap/fr/"><link rel="alternate" hreflang="de" href="https://mork-studio.net/railnap/de/"><link rel="alternate" hreflang="it" href="https://mork-studio.net/railnap/it/"><link rel="alternate" hreflang="nb" href="https://mork-studio.net/railnap/nb/"><link rel="alternate" hreflang="ms" href="https://mork-studio.net/railnap/ms/"><link rel="alternate" hreflang="x-default" href="https://mork-studio.net/railnap/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="MORK STUDIO">
+<meta property="og:title" content="Railnap — 이어폰으로만 울리는 하차 알람"><meta property="og:description" content="Railnap은 내릴 역 바로 전에, 이어폰으로만 들리는 알람으로 깨워 줍니다. 10개국의 통근 열차와 지하철, 그리고 여행자를 위한 일본에 대응. 시간표를 찾을 필요 없고, 터널에서도 울리며, 광고가 없습니다.">
+<meta property="og:url" content="https://mork-studio.net/railnap/ko/"><meta property="og:image" content="https://mork-studio.net/assets/railnap/hero.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@mork_studio_en">
+<meta name="apple-itunes-app" content="app-id=6837707874">
+<link rel="icon" href="../../promo/railnap.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Railnap", "operatingSystem": "iOS", "applicationCategory": "TravelApplication", "description": "Railnap은 내릴 역 바로 전에, 이어폰으로만 들리는 알람으로 깨워 줍니다. 10개국의 통근 열차와 지하철, 그리고 여행자를 위한 일본에 대응. 시간표를 찾을 필요 없고, 터널에서도 울리며, 광고가 없습니다.", "url": "https://mork-studio.net/railnap/ko/", "image": "https://mork-studio.net/promo/railnap.png", "inLanguage": "ko", "author": {"@type": "Organization", "name": "MORK STUDIO", "url": "https://mork-studio.net/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "downloadUrl": "https://apps.apple.com/app/id6837707874"}</script>
+<style>:root{--app:#3f5f86;--soft:#e8eef6;--bg:#f7f9fc}
+:root{--ink:#262b33;--logo:#3d4f63;--muted:#5d6570;--card:#fff;--rule:#e6e1cf}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New",system-ui,sans-serif;line-height:1.85}
+a{color:var(--app)}
+img{max-width:100%;height:auto}
+.hero>*,.feat>*,.who li,.cards>*{min-width:0}
+html,body{overflow-x:clip}
+p,li,dd,summary{overflow-wrap:anywhere}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:2px solid var(--ink);position:sticky;top:0;z-index:50;background:var(--bg)}
+[id]{scroll-margin-top:90px}
+.logo{font-family:"Dela Gothic One",sans-serif;font-size:20px;letter-spacing:.04em;color:var(--logo);text-decoration:none}
+header nav a{color:var(--ink);text-decoration:none;font-weight:700;margin-left:18px;font-size:15px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}.crumb a{color:var(--muted)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:40px 0 56px}
+.app-id{display:flex;gap:16px;align-items:center}
+.app-id img{width:84px;height:84px;border-radius:20px;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.app-id .nm{font-weight:900;font-size:22px;line-height:1.3}.app-id .gn{font-size:13px;color:var(--muted)}
+h1{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:54px;line-height:1.2;letter-spacing:.02em;margin:26px 0 16px;color:var(--ink)}
+.lead{font-size:17px;margin:0 0 20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;padding:0;list-style:none}
+.chips li{background:var(--soft);border:2px solid var(--app);color:var(--ink);font-weight:700;font-size:13px;border-radius:999px;padding:2px 12px}
+.badge img{height:52px;width:auto}
+.soon{display:inline-block;font-weight:900;border:3px dashed var(--ink);border-radius:14px;padding:10px 20px;background:#fff}
+.phone{justify-self:center;max-width:300px;border:4px solid var(--ink);border-radius:34px;overflow:hidden;box-shadow:8px 8px 0 var(--app);background:#fff}
+.phone img{display:block}
+section{padding:56px 0;border-top:2px solid var(--ink)}
+h2{font-weight:900;font-size:30px;line-height:1.4;margin:0 0 8px}
+.sec-lead{color:var(--muted);margin:0 0 28px}
+.who{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;list-style:none;margin:0;padding:0}
+.who li{background:var(--card);border:3px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:16px}
+.who b{display:block;font-size:17px;color:var(--app);margin-bottom:4px}
+.feat{display:grid;grid-template-columns:1fr 280px;gap:48px;align-items:center;padding:36px 0}
+.feat:nth-of-type(even){grid-template-columns:280px 1fr}
+.feat:nth-of-type(even) .shot{order:-1}
+.feat .tag{display:inline-block;background:var(--app);color:#fff;font-weight:900;font-size:13px;border-radius:8px;padding:0 10px;margin-bottom:6px}
+.feat h3{font-size:26px;font-weight:900;line-height:1.4;margin:0 0 10px}
+.feat p{margin:0 0 12px}
+.shot{border:3px solid var(--ink);border-radius:26px;overflow:hidden;box-shadow:6px 6px 0 var(--ink);background:#fff;margin:0}
+.shot img{display:block}.shot figcaption{font-size:12px;color:var(--muted);padding:6px 10px;border-top:2px solid var(--ink);background:var(--soft)}
+.gallery{display:flex;gap:16px;overflow-x:auto;padding:4px 4px 18px;scroll-snap-type:x mandatory}
+.gallery img{flex:none;width:220px;border:3px solid var(--ink);border-radius:20px;scroll-snap-align:start;background:#fff}
+.note{font-size:13px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{background:var(--card);border:3px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:18px}
+.card b{display:block;font-size:18px;margin-bottom:6px}
+.box{background:var(--soft);border:2px solid var(--app);border-radius:14px;padding:16px 18px}
+dl.spec{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0}dl.spec dt{font-weight:900}dl.spec dd{margin:0}
+.faq details{background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:12px 16px;margin:0 0 10px}
+.faq summary{font-weight:900;cursor:pointer}.faq p{margin:8px 0 0}
+.cta{text-align:center}
+footer{border-top:2px solid var(--ink);padding:28px 0 40px;font-size:14px;color:var(--muted)}
+footer a{color:var(--muted);margin-right:14px}
+@media (max-width:820px){
+ .hero{grid-template-columns:1fr;gap:28px;padding:28px 0 40px}h1{font-size:38px}
+ .who{grid-template-columns:1fr 1fr}
+ .feat,.feat:nth-of-type(even){grid-template-columns:1fr;gap:20px}.feat:nth-of-type(even) .shot{order:0}
+ .shot{max-width:280px;justify-self:center}
+ .phone{max-width:260px}
+ .app-id img{width:68px;height:68px}
+ header nav a{margin-left:12px;font-size:14px}
+}
+@media (max-width:480px){.logo{font-size:16px}header nav a{margin-left:10px;font-size:13px;white-space:nowrap}}
+@media (max-width:420px){.who{grid-template-columns:1fr}h1{font-size:32px}h2{font-size:24px}}
+
+.countries{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;list-style:none;margin:0;padding:0}
+.countries li{background:var(--card);border:3px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);padding:12px 16px}
+.countries b{display:block;font-size:17px;color:var(--app)}
+.countries span{font-size:14px}
+.langs{font-size:13px;color:var(--muted);margin:6px 0 0}.langs a{color:var(--muted)}
+.applang{font-size:14px;color:var(--muted);margin:-12px 0 20px}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G6QLQ80EHX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-G6QLQ80EHX');</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Railnap은 어떤 앱인가요?", "acceptedAnswer": {"@type": "Answer", "text": "열차에서 잠들어 내릴 역을 지나치지 않게 해 주는 iPhone 앱입니다. 내릴 역을 고르고 휴대폰을 주머니에 넣어 두면, 도착 전에 이어폰으로만 알람을 울려 깨워 줍니다."}}, {"@type": "Question", "name": "도착 시각을 찾아봐야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 타는 역과 내리는 역을 고르고 승차를 시작하면 됩니다. 위치 정보를 보면서 내릴 역 조금 전에 깨워 줍니다."}}, {"@type": "Question", "name": "어느 나라와 노선에 대응하나요?", "acceptedAnswer": {"@type": "Answer", "text": "미국, 캐나다, 호주, 뉴질랜드, 한국, 대만, 싱가포르, 말레이시아, 스위스, 노르웨이 10개국의 통근 열차와 지하철에 대응합니다. 여행자를 위해 일본에도 대응합니다. 나라별 노선은 이 페이지의 목록을 봐 주세요."}}, {"@type": "Question", "name": "요금이 드나요?", "acceptedAnswer": {"@type": "Answer", "text": "앱은 무료로 다운로드할 수 있고 10회까지 쓸 수 있습니다. 마음에 들면 한 번의 구매로 횟수 제한 없이 쓸 수 있습니다. 구독이 아니고 광고도 없습니다."}}, {"@type": "Question", "name": "위치 정보가 어딘가로 보내지나요?", "acceptedAnswer": {"@type": "Answer", "text": "보내지 않습니다. 위치 정보는 승차 중에 iPhone 안에서만 사용합니다."}}, {"@type": "Question", "name": "이어폰을 끼지 않으면 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "주변 사람에게 들리지 않도록 소리를 내지 않고 진동으로만 알려 줍니다. 울리는 도중에 이어폰이 빠져도 바로 소리를 멈추고 진동으로 바꿉니다."}}, {"@type": "Question", "name": "터널이나 지하에서도 쓸 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 위치 정보가 끊기면 타이머로 울리며, 늦지 않도록 일찍 울리게 맞춰져 있습니다. 내렸다고 알려 주면 실제 걸린 시간을 기억합니다."}}, {"@type": "Question", "name": "구매를 복원하려면?", "acceptedAnswer": {"@type": "Answer", "text": "앱의 설정 화면에서 구매 복원을 눌러 주세요."}}]}</script>
+</head>
+<body><div class="wrap">
+<header class="top"><a class="logo" href="../../ko/"><img src="../../assets/mork-logo-ink.png" alt="MORK STUDIO" width="209" height="40" style="display:block;height:40px;width:auto;max-width:52vw;object-fit:contain"></a><nav><a href="../../ko/#apps">앱</a><a href="../../team/ko/">스태프</a><a href="#support">지원</a></nav></header>
+<p class="crumb"><a href="../../ko/">홈</a> &gt; Railnap</p>
+<p class="langs"><a href="../" hreflang="en" lang="en">English</a> · <b>한국어</b> · <a href="../zh-Hant/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> · <a href="../fr/" hreflang="fr" lang="fr">Français</a> · <a href="../de/" hreflang="de" lang="de">Deutsch</a> · <a href="../it/" hreflang="it" lang="it">Italiano</a> · <a href="../nb/" hreflang="nb" lang="nb">Norsk</a> · <a href="../ms/" hreflang="ms" lang="ms">Bahasa Melayu</a></p>
+<div class="hero"><div>
+<div class="app-id"><img src="../../promo/railnap.png" alt="Railnap 아이콘"><div><div class="nm">Railnap</div><div class="gn">내비게이션 · iPhone</div></div></div>
+<h1>이제 내릴 역을 지나치지 않아요.</h1>
+<p class="lead">내릴 역을 고르고 휴대폰을 주머니에 넣으면 끝. 도착하기 전에, 이어폰으로만 들리는 알람으로 깨워 줍니다. 도착 시각을 찾아볼 필요가 없습니다.</p>
+<p class="applang">앱 화면은 한국어로 표시됩니다.</p>
+<ul class="chips"><li>10개국 + 일본</li><li>터널에서도 울림</li><li>광고 없음</li><li>위치 정보는 iPhone 안에서만</li></ul>
+<a class="badge" href="https://apps.apple.com/app/id6837707874"><img src="../../assets/app-store-badge-en.svg" alt="App Store에서 다운로드"></a>
+</div>
+<div class="phone"><img src="../../assets/railnap/hero.jpg" alt="Railnap 화면" width="300"></div></div>
+<section><h2>이런 분께</h2><p class="sec-lead">Railnap은 이런 순간에 도움이 됩니다.</p><ul class="who"><li><b>아침 출퇴근</b>깜빡 졸아도 내릴 역 전에 깨워 줍니다.</li><li><b>늦은 귀갓길</b>피곤한 밤에도 소리는 이어폰으로만 나옵니다.</li><li><b>처음 가는 도시</b>여행이나 출장에서도 역만 고르면 됩니다.</li><li><b>환승이 있는 이동</b>환승역 전에도 깨워 줍니다.</li></ul></section>
+<section id="countries"><h2>대응 국가</h2><p class="sec-lead">10개국의 통근 열차와 지하철, 그리고 여행자를 위한 일본에 대응합니다. 역 데이터가 앱에 들어 있어 오프라인에서도 작동합니다.</p><ul class="countries"><li><b>미국</b><span>Caltrain, MBTA Commuter Rail, Metra, SEPTA Regional Rail, Long Island Rail Road, Metro-North Railroad, Metrolink</span></li><li><b>캐나다</b><span>GO Transit, exo, VIA Rail</span></li><li><b>호주</b><span>시드니, 멜버른, 브리즈번, 애들레이드</span></li><li><b>뉴질랜드</b><span>오클랜드</span></li><li><b>한국</b><span>수도권, 부산, 대구, 대전, 광주</span></li><li><b>대만</b><span>대만철로(TRA), MRT, 고속철도</span></li><li><b>싱가포르</b><span>MRT, LRT</span></li><li><b>말레이시아</b><span>KTM Komuter, Rapid KL</span></li><li><b>스위스</b><span>스위스 철도</span></li><li><b>노르웨이</b><span>Vy</span></li><li><b>일본 — 여행자용</b><span>일본 전국의 철도 노선. 일본 App Store에서는 판매하지 않지만, 앱이 있으면 여행 중에 사용할 수 있습니다.</span></li></ul><p class="note">노선은 앞으로 업데이트로 늘어날 수 있습니다. 구매 전에 이용하실 노선이 목록에 있는지 확인해 주세요.</p></section>
+<section><h2>할 수 있는 것</h2><div class="feat"><div><span class="tag">깨우는 방법</span><h3>소리는 이어폰으로만</h3><p>주변 사람에게는 들리지 않고, 나만 깰 수 있습니다. 이어폰을 끼지 않았거나 도중에 빠지면 소리를 멈추고 진동으로만 알려 줍니다.</p></div><figure class="shot"><img src="../../assets/railnap/ringing.jpg" alt="역 전에 울리는 화면" loading="lazy" width="280"><figcaption>역 전에 울리는 화면</figcaption></figure></div><div class="feat"><div><span class="tag">간단</span><h3>도착 시각은 찾지 않아도 돼요</h3><p>타는 역과 내리는 역을 고르고 승차를 시작하면 끝. 도착 시각을 찾아 알람을 맞출 필요가 없습니다. 승강장에서 시작해도 열차가 움직이면 세기 시작합니다.</p></div><figure class="shot"><img src="../../assets/railnap/new.jpg" alt="역을 고르는 화면" loading="lazy" width="280"><figcaption>역을 고르는 화면</figcaption></figure></div><div class="feat"><div><span class="tag">터널</span><h3>터널에서도 제대로 울려요</h3><p>위치 정보로 역에 가까워지는 것을 보면서, GPS가 닿지 않는 곳에서는 타이머로 울립니다. 늦지 않도록 일찍 울리게 맞춰져 있습니다. 내렸다고 알려 주면 실제 걸린 시간을 기억해 다음에는 더 정확해집니다.</p></div><figure class="shot"><img src="../../assets/railnap/tunnel.jpg" alt="터널을 지나는 중" loading="lazy" width="280"><figcaption>터널을 지나는 중</figcaption></figure></div><div class="feat"><div><span class="tag">환승</span><h3>환승이 있어도 괜찮아요</h3><p>환승역을 추가하면 그 역 전에도 깨워 줍니다. 추천 경로가 평소 경로와 다르면 다른 경로를 고를 수 있습니다.</p></div><figure class="shot"><img src="../../assets/railnap/ride.jpg" alt="승차 화면" loading="lazy" width="280"><figcaption>승차 화면</figcaption></figure></div><div class="feat"><div><span class="tag">자주 가는 구간</span><h3>출퇴근은 한 번의 탭으로</h3><p>구간을 5개까지 저장할 수 있습니다. 가는 길과 오는 길 모두 한 번의 탭. 승차 중에는 잠금 화면과 다이내믹 아일랜드에 내릴 역과 남은 시간을 표시합니다.</p></div><figure class="shot"><img src="../../assets/railnap/home.jpg" alt="저장한 구간" loading="lazy" width="280"><figcaption>저장한 구간</figcaption></figure></div></section>
+<section><h2>화면</h2><div class="gallery"><img src="../../assets/railnap/hero.jpg" alt="Railnap 화면" loading="lazy" width="220"><img src="../../assets/railnap/ride.jpg" alt="Railnap 화면" loading="lazy" width="220"><img src="../../assets/railnap/ringing.jpg" alt="Railnap 화면" loading="lazy" width="220"><img src="../../assets/railnap/new.jpg" alt="Railnap 화면" loading="lazy" width="220"><img src="../../assets/railnap/tunnel.jpg" alt="Railnap 화면" loading="lazy" width="220"><img src="../../assets/railnap/home.jpg" alt="Railnap 화면" loading="lazy" width="220"></div></section>
+<section><h2>요금</h2><div class="cards"><div class="card"><b>10회까지 무료로 써 보세요</b>마음에 들면 한 번의 구매로 횟수 제한 없이 쓸 수 있습니다. 구독이 아닙니다. 광고도 없습니다.</div></div></section>
+<section><h2>개인정보</h2><p>위치 정보는 승차 중에 iPhone 안에서만 사용하며, 외부로 보내지 않습니다. 광고도 없습니다.</p><p><a href="../privacy.html">개인정보 처리방침(영어)</a></p><ul class="note"><li>역으로 가는 버스나 차 안에서 시작하면, 그 움직임 때문에 일찍 세기 시작할 수 있습니다. 열차 안이나 승강장에서 시작해 주세요.</li><li>소요 시간은 예상치이며 부정확하거나 오래된 것일 수 있습니다. 중요한 날에는 다른 방법과 함께 사용해 주세요.</li></ul><dl class="spec"><dt>기기</dt><dd>iPhone</dd><dt>배포 국가</dt><dd>미국, 캐나다, 호주, 뉴질랜드, 한국, 대만, 싱가포르, 말레이시아, 스위스, 노르웨이</dd><dt>카테고리</dt><dd>내비게이션</dd><dt>시간표 데이터</dt><dd>Caltrain GTFS; MassDOT (MBTA Commuter Rail GTFS); Metra GTFS; SEPTA Regional Rail GTFS; MTA (Long Island Rail Road and Metro-North Railroad GTFS); Metrolink GTFS. 다른 나라의 역 데이터는 공개 데이터를 바탕으로 만들었으며, ODbL 데이터는 <a href="../open-data/">Open station data</a> 페이지에 공개합니다. Railnap은 이 기관들의 후원·제휴·운영을 받지 않습니다.</dd></dl></section>
+<section class="faq" id="support"><h2>자주 묻는 질문 · 지원</h2><details><summary>Railnap은 어떤 앱인가요?</summary><p>열차에서 잠들어 내릴 역을 지나치지 않게 해 주는 iPhone 앱입니다. 내릴 역을 고르고 휴대폰을 주머니에 넣어 두면, 도착 전에 이어폰으로만 알람을 울려 깨워 줍니다.</p></details><details><summary>도착 시각을 찾아봐야 하나요?</summary><p>아니요. 타는 역과 내리는 역을 고르고 승차를 시작하면 됩니다. 위치 정보를 보면서 내릴 역 조금 전에 깨워 줍니다.</p></details><details><summary>어느 나라와 노선에 대응하나요?</summary><p>미국, 캐나다, 호주, 뉴질랜드, 한국, 대만, 싱가포르, 말레이시아, 스위스, 노르웨이 10개국의 통근 열차와 지하철에 대응합니다. 여행자를 위해 일본에도 대응합니다. 나라별 노선은 이 페이지의 목록을 봐 주세요.</p></details><details><summary>요금이 드나요?</summary><p>앱은 무료로 다운로드할 수 있고 10회까지 쓸 수 있습니다. 마음에 들면 한 번의 구매로 횟수 제한 없이 쓸 수 있습니다. 구독이 아니고 광고도 없습니다.</p></details><details><summary>위치 정보가 어딘가로 보내지나요?</summary><p>보내지 않습니다. 위치 정보는 승차 중에 iPhone 안에서만 사용합니다.</p></details><details><summary>이어폰을 끼지 않으면 어떻게 되나요?</summary><p>주변 사람에게 들리지 않도록 소리를 내지 않고 진동으로만 알려 줍니다. 울리는 도중에 이어폰이 빠져도 바로 소리를 멈추고 진동으로 바꿉니다.</p></details><details><summary>터널이나 지하에서도 쓸 수 있나요?</summary><p>네. 위치 정보가 끊기면 타이머로 울리며, 늦지 않도록 일찍 울리게 맞춰져 있습니다. 내렸다고 알려 주면 실제 걸린 시간을 기억합니다.</p></details><details><summary>구매를 복원하려면?</summary><p>앱의 설정 화면에서 구매 복원을 눌러 주세요.</p></details><p style="margin-top:20px">버그나 요청은 이메일로 보내 주세요. 사용하시는 iPhone 기종과 iOS 버전을 적어 주시면 도움이 됩니다.<br>MORK STUDIO: <a href="mailto:morkstudio@icloud.com">morkstudio@icloud.com</a></p></section>
+<section class="cta"><h2>Railnap</h2><p class="sec-lead">Railnap은 내릴 역 바로 전에, 이어폰으로만 들리는 알람으로 깨워 줍니다. 10개국의 통근 열차와 지하철, 그리고 여행자를 위한 일본에 대응. 시간표를 찾을 필요 없고, 터널에서도 울리며, 광고가 없습니다.</p><a class="badge" href="https://apps.apple.com/app/id6837707874"><img src="../../assets/app-store-badge-en.svg" alt="App Store에서 다운로드"></a></section>
+<footer><a href="../../ko/">MORK STUDIO</a><a href="../../team/ko/">스태프 소개</a><a href="../privacy.html">개인정보 처리방침</a><a href="../open-data/">Open station data</a><br>&copy; 2026 MORK STUDIO <div class="ga-note">이 사이트는 방문 수를 알기 위해 Google 애널리틱스(쿠키)를 사용합니다. 개인을 특정하는 정보는 모으지 않습니다.</div>
+  </footer></div></body></html>

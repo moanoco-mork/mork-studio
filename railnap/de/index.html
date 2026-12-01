@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Railnap — Der Haltestellen-Wecker in deinen Kopfhörern</title>
+<meta name="description" content="Railnap weckt dich vor deinem Halt – mit einem Alarm, der nur in deinen Kopfhörern klingt. Pendlerzüge und U-Bahnen in 10 Ländern, dazu Japan für Reisende. Kein Fahrplan nötig, funktioniert im Tunnel, keine Werbung.">
+<link rel="canonical" href="https://mork-studio.net/railnap/de/"><link rel="alternate" hreflang="en" href="https://mork-studio.net/railnap/"><link rel="alternate" hreflang="ko" href="https://mork-studio.net/railnap/ko/"><link rel="alternate" hreflang="zh-Hant" href="https://mork-studio.net/railnap/zh-Hant/"><link rel="alternate" hreflang="fr" href="https://mork-studio.net/railnap/fr/"><link rel="alternate" hreflang="de" href="https://mork-studio.net/railnap/de/"><link rel="alternate" hreflang="it" href="https://mork-studio.net/railnap/it/"><link rel="alternate" hreflang="nb" href="https://mork-studio.net/railnap/nb/"><link rel="alternate" hreflang="ms" href="https://mork-studio.net/railnap/ms/"><link rel="alternate" hreflang="x-default" href="https://mork-studio.net/railnap/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="MORK STUDIO">
+<meta property="og:title" content="Railnap — Der Haltestellen-Wecker in deinen Kopfhörern"><meta property="og:description" content="Railnap weckt dich vor deinem Halt – mit einem Alarm, der nur in deinen Kopfhörern klingt. Pendlerzüge und U-Bahnen in 10 Ländern, dazu Japan für Reisende. Kein Fahrplan nötig, funktioniert im Tunnel, keine Werbung.">
+<meta property="og:url" content="https://mork-studio.net/railnap/de/"><meta property="og:image" content="https://mork-studio.net/assets/railnap/hero.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@mork_studio_en">
+<meta name="apple-itunes-app" content="app-id=6837707874">
+<link rel="icon" href="../../promo/railnap.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Railnap", "operatingSystem": "iOS", "applicationCategory": "TravelApplication", "description": "Railnap weckt dich vor deinem Halt – mit einem Alarm, der nur in deinen Kopfhörern klingt. Pendlerzüge und U-Bahnen in 10 Ländern, dazu Japan für Reisende. Kein Fahrplan nötig, funktioniert im Tunnel, keine Werbung.", "url": "https://mork-studio.net/railnap/de/", "image": "https://mork-studio.net/promo/railnap.png", "inLanguage": "de", "author": {"@type": "Organization", "name": "MORK STUDIO", "url": "https://mork-studio.net/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "downloadUrl": "https://apps.apple.com/app/id6837707874"}</script>
+<style>:root{--app:#3f5f86;--soft:#e8eef6;--bg:#f7f9fc}
+:root{--ink:#262b33;--logo:#3d4f63;--muted:#5d6570;--card:#fff;--rule:#e6e1cf}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New",system-ui,sans-serif;line-height:1.85}
+a{color:var(--app)}
+img{max-width:100%;height:auto}
+.hero>*,.feat>*,.who li,.cards>*{min-width:0}
+html,body{overflow-x:clip}
+p,li,dd,summary{overflow-wrap:anywhere}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:2px solid var(--ink);position:sticky;top:0;z-index:50;background:var(--bg)}
+[id]{scroll-margin-top:90px}
+.logo{font-family:"Dela Gothic One",sans-serif;font-size:20px;letter-spacing:.04em;color:var(--logo);text-decoration:none}
+header nav a{color:var(--ink);text-decoration:none;font-weight:700;margin-left:18px;font-size:15px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}.crumb a{color:var(--muted)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:40px 0 56px}
+.app-id{display:flex;gap:16px;align-items:center}
+.app-id img{width:84px;height:84px;border-radius:20px;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.app-id .nm{font-weight:900;font-size:22px;line-height:1.3}.app-id .gn{font-size:13px;color:var(--muted)}
+h1{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:54px;line-height:1.2;letter-spacing:.02em;margin:26px 0 16px;color:var(--ink)}
+.lead{font-size:17px;margin:0 0 20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;padding:0;list-style:none}
+.chips li{background:var(--soft);border:2px solid var(--app);color:var(--ink);font-weight:700;font-size:13px;border-radius:999px;padding:2px 12px}
+.badge img{height:52px;width:auto}
+.soon{display:inline-block;font-weight:900;border:3px dashed var(--ink);border-radius:14px;padding:10px 20px;background:#fff}
+.phone{justify-self:center;max-width:300px;border:4px solid var(--ink);border-radius:34px;overflow:hidden;box-shadow:8px 8px 0 var(--app);background:#fff}
+.phone img{display:block}
+section{padding:56px 0;border-top:2px solid var(--ink)}
+h2{font-weight:900;font-size:30px;line-height:1.4;margin:0 0 8px}
+.sec-lead{color:var(--muted);margin:0 0 28px}
+.who{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;list-style:none;margin:0;padding:0}
+.who li{background:var(--card);border:3px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:16px}
+.who b{display:block;font-size:17px;color:var(--app);margin-bottom:4px}
+.feat{display:grid;grid-template-columns:1fr 280px;gap:48px;align-items:center;padding:36px 0}
+.feat:nth-of-type(even){grid-template-columns:280px 1fr}
+.feat:nth-of-type(even) .shot{order:-1}
+.feat .tag{display:inline-block;background:var(--app);color:#fff;font-weight:900;font-size:13px;border-radius:8px;padding:0 10px;margin-bottom:6px}
+.feat h3{font-size:26px;font-weight:900;line-height:1.4;margin:0 0 10px}
+.feat p{margin:0 0 12px}
+.shot{border:3px solid var(--ink);border-radius:26px;overflow:hidden;box-shadow:6px 6px 0 var(--ink);background:#fff;margin:0}
+.shot img{display:block}.shot figcaption{font-size:12px;color:var(--muted);padding:6px 10px;border-top:2px solid var(--ink);background:var(--soft)}
+.gallery{display:flex;gap:16px;overflow-x:auto;padding:4px 4px 18px;scroll-snap-type:x mandatory}
+.gallery img{flex:none;width:220px;border:3px solid var(--ink);border-radius:20px;scroll-snap-align:start;background:#fff}
+.note{font-size:13px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{background:var(--card);border:3px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:18px}
+.card b{display:block;font-size:18px;margin-bottom:6px}
+.box{background:var(--soft);border:2px solid var(--app);border-radius:14px;padding:16px 18px}
+dl.spec{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0}dl.spec dt{font-weight:900}dl.spec dd{margin:0}
+.faq details{background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:12px 16px;margin:0 0 10px}
+.faq summary{font-weight:900;cursor:pointer}.faq p{margin:8px 0 0}
+.cta{text-align:center}
+footer{border-top:2px solid var(--ink);padding:28px 0 40px;font-size:14px;color:var(--muted)}
+footer a{color:var(--muted);margin-right:14px}
+@media (max-width:820px){
+ .hero{grid-template-columns:1fr;gap:28px;padding:28px 0 40px}h1{font-size:38px}
+ .who{grid-template-columns:1fr 1fr}
+ .feat,.feat:nth-of-type(even){grid-template-columns:1fr;gap:20px}.feat:nth-of-type(even) .shot{order:0}
+ .shot{max-width:280px;justify-self:center}
+ .phone{max-width:260px}
+ .app-id img{width:68px;height:68px}
+ header nav a{margin-left:12px;font-size:14px}
+}
+@media (max-width:480px){.logo{font-size:16px}header nav a{margin-left:10px;font-size:13px;white-space:nowrap}}
+@media (max-width:420px){.who{grid-template-columns:1fr}h1{font-size:32px}h2{font-size:24px}}
+
+.countries{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;list-style:none;margin:0;padding:0}
+.countries li{background:var(--card);border:3px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);padding:12px 16px}
+.countries b{display:block;font-size:17px;color:var(--app)}
+.countries span{font-size:14px}
+.langs{font-size:13px;color:var(--muted);margin:6px 0 0}.langs a{color:var(--muted)}
+.applang{font-size:14px;color:var(--muted);margin:-12px 0 20px}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G6QLQ80EHX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-G6QLQ80EHX');</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Was ist Railnap?", "acceptedAnswer": {"@type": "Answer", "text": "Eine iPhone-App, damit du nicht im Schlaf an deinem Halt vorbeifährst. Halt wählen, Handy einstecken – Railnap spielt vor der Ankunft einen Alarm nur in deinen Kopfhörern."}}, {"@type": "Question", "name": "Muss ich die Ankunftszeit nachsehen?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Einstiegs- und Ausstiegsbahnhof wählen und die Fahrt starten. Railnap verfolgt deinen Standort und weckt dich kurz vor deinem Halt."}}, {"@type": "Question", "name": "Welche Länder und Linien?", "acceptedAnswer": {"@type": "Answer", "text": "Pendlerzüge und U-Bahnen in 10 Ländern: USA, Kanada, Australien, Neuseeland, Südkorea, Taiwan, Singapur, Malaysia, Schweiz und Norwegen. Dazu Japan für Reisende. Die Linien pro Land stehen in der Liste auf dieser Seite."}}, {"@type": "Question", "name": "Was kostet es?", "acceptedAnswer": {"@type": "Answer", "text": "Die App ist kostenlos und für 10 Fahrten nutzbar. Danach schaltet ein einmaliger Kauf unbegrenzte Fahrten frei. Kein Abo, keine Werbung."}}, {"@type": "Question", "name": "Wird mein Standort gesendet?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Dein Standort wird nur während der Fahrt auf deinem iPhone verwendet."}}, {"@type": "Question", "name": "Und ohne Kopfhörer?", "acceptedAnswer": {"@type": "Answer", "text": "Dann klingelt Railnap nicht laut, sondern vibriert, damit niemand gestört wird. Fallen die Kopfhörer während des Alarms heraus, stoppt der Ton sofort und es wird vibriert."}}, {"@type": "Question", "name": "Funktioniert es im Tunnel und unterirdisch?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Ohne Standort nutzt Railnap einen Timer, der lieber zu früh als zu spät klingelt. Sag ihm, wenn du aussteigst – dann merkt es sich die echte Fahrzeit."}}, {"@type": "Question", "name": "Wie stelle ich meinen Kauf wieder her?", "acceptedAnswer": {"@type": "Answer", "text": "Öffne die Einstellungen in der App und tippe auf Restore Purchases."}}]}</script>
+</head>
+<body><div class="wrap">
+<header class="top"><a class="logo" href="../../de/"><img src="../../assets/mork-logo-ink.png" alt="MORK STUDIO" width="209" height="40" style="display:block;height:40px;width:auto;max-width:52vw;object-fit:contain"></a><nav><a href="../../de/#apps">Apps</a><a href="../../team/de/">Team</a><a href="#support">Hilfe</a></nav></header>
+<p class="crumb"><a href="../../de/">Start</a> &gt; Railnap</p>
+<p class="langs"><a href="../" hreflang="en" lang="en">English</a> · <a href="../ko/" hreflang="ko" lang="ko">한국어</a> · <a href="../zh-Hant/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> · <a href="../fr/" hreflang="fr" lang="fr">Français</a> · <b>Deutsch</b> · <a href="../it/" hreflang="it" lang="it">Italiano</a> · <a href="../nb/" hreflang="nb" lang="nb">Norsk</a> · <a href="../ms/" hreflang="ms" lang="ms">Bahasa Melayu</a></p>
+<div class="hero"><div>
+<div class="app-id"><img src="../../promo/railnap.png" alt="Railnap-Symbol"><div><div class="nm">Railnap</div><div class="gn">Navigation · iPhone</div></div></div>
+<h1>Nie wieder den Halt verpassen.</h1>
+<p class="lead">Halt auswählen, Handy einstecken. Railnap weckt dich vor der Ankunft – mit einem Alarm, der nur in deinen Kopfhörern klingt. Kein Blick in den Fahrplan nötig.</p>
+<p class="applang">Die App ist auf Englisch.</p>
+<ul class="chips"><li>10 Länder + Japan</li><li>Klingt auch im Tunnel</li><li>Keine Werbung</li><li>Standort bleibt auf dem iPhone</li></ul>
+<a class="badge" href="https://apps.apple.com/app/id6837707874"><img src="../../assets/app-store-badge-en.svg" alt="Laden im App Store"></a>
+</div>
+<div class="phone"><img src="../../assets/railnap/hero.jpg" alt="Railnap-Bildschirm" width="300"></div></div>
+<section><h2>Für wen?</h2><p class="sec-lead">Railnap hilft in Momenten wie diesen.</p><ul class="who"><li><b>Morgens zur Arbeit</b>Kurz eingenickt? Du wirst vor deinem Halt geweckt.</li><li><b>Spät nach Hause</b>Müde am Abend? Der Ton bleibt in deinen Kopfhörern.</li><li><b>Eine fremde Stadt</b>Auf Reisen einfach den Bahnhof wählen – ohne Fahrplan.</li><li><b>Fahrten mit Umstieg</b>Er weckt dich auch vor dem Umsteigebahnhof.</li></ul></section>
+<section id="countries"><h2>Unterstützte Länder</h2><p class="sec-lead">Pendlerzüge und U-Bahnen in 10 Ländern, dazu Japan für Reisende. Die Bahnhofsdaten sind in der App enthalten, sie funktioniert also offline.</p><ul class="countries"><li><b>USA</b><span>Caltrain, MBTA Commuter Rail, Metra, SEPTA Regional Rail, Long Island Rail Road, Metro-North Railroad, Metrolink</span></li><li><b>Kanada</b><span>GO Transit, exo, VIA Rail</span></li><li><b>Australien</b><span>Sydney, Melbourne, Brisbane, Adelaide</span></li><li><b>Neuseeland</b><span>Auckland</span></li><li><b>Südkorea</b><span>Großraum Seoul, Busan, Daegu, Daejeon, Gwangju</span></li><li><b>Taiwan</b><span>TRA, MRT und Hochgeschwindigkeitsbahn</span></li><li><b>Singapur</b><span>MRT und LRT</span></li><li><b>Malaysia</b><span>KTM Komuter und Rapid KL</span></li><li><b>Schweiz</b><span>Schweizer Bahnen</span></li><li><b>Norwegen</b><span>Vy</span></li><li><b>Japan — für Reisende</b><span>Bahnlinien in ganz Japan. Railnap gibt es nicht im japanischen App Store, aber wenn du die App hast, kannst du sie auf deiner Reise nutzen.</span></li></ul><p class="note">Weitere Linien können mit Updates hinzukommen. Bitte prüfe vor dem Kauf, ob deine Linie in der Liste steht.</p></section>
+<section><h2>Funktionen</h2><div class="feat"><div><span class="tag">Wecken</span><h3>Ton nur in deinen Kopfhörern</h3><p>Niemand um dich herum hört es, aber du wachst auf. Ohne Kopfhörer, oder wenn sie herausfallen, stoppt Railnap den Ton und vibriert stattdessen.</p></div><figure class="shot"><img src="../../assets/railnap/ringing.jpg" alt="Der Alarm klingelt vor dem Halt" loading="lazy" width="280"><figcaption>Der Alarm klingelt vor dem Halt</figcaption></figure></div><div class="feat"><div><span class="tag">Einfach</span><h3>Kein Fahrplan nötig</h3><p>Einstiegs- und Ausstiegsbahnhof wählen, Fahrt starten. Du musst weder die Ankunftszeit nachsehen noch einen Wecker stellen. Am Bahnsteig gestartet, zählt er erst, wenn der Zug losfährt.</p></div><figure class="shot"><img src="../../assets/railnap/new.jpg" alt="Bahnhöfe auswählen" loading="lazy" width="280"><figcaption>Bahnhöfe auswählen</figcaption></figure></div><div class="feat"><div><span class="tag">Tunnel</span><h3>Klingelt auch im Tunnel</h3><p>Railnap verfolgt deinen Standort beim Näherkommen. Wo kein GPS ist, nutzt es einen Timer, der lieber zu früh als zu spät klingelt. Sag ihm, wenn du aussteigst – dann merkt es sich die echte Fahrzeit fürs nächste Mal.</p></div><figure class="shot"><img src="../../assets/railnap/tunnel.jpg" alt="Fahrt durch einen Tunnel" loading="lazy" width="280"><figcaption>Fahrt durch einen Tunnel</figcaption></figure></div><div class="feat"><div><span class="tag">Umstiege</span><h3>Auch mit Umstieg</h3><p>Füge einen Umsteigebahnhof hinzu, und Railnap weckt dich auch davor. Passt die vorgeschlagene Route nicht, kannst du eine andere wählen.</p></div><figure class="shot"><img src="../../assets/railnap/ride.jpg" alt="Fahrtbildschirm" loading="lazy" width="280"><figcaption>Fahrtbildschirm</figcaption></figure></div><div class="feat"><div><span class="tag">Gespeicherte Fahrten</span><h3>Dein Arbeitsweg mit einem Tippen</h3><p>Speichere bis zu 5 Fahrten, beide Richtungen mit einem Tippen. Während der Fahrt zeigen Sperrbildschirm und Dynamic Island deinen Halt und die Restzeit.</p></div><figure class="shot"><img src="../../assets/railnap/home.jpg" alt="Gespeicherte Fahrten" loading="lazy" width="280"><figcaption>Gespeicherte Fahrten</figcaption></figure></div></section>
+<section><h2>Bildschirme</h2><div class="gallery"><img src="../../assets/railnap/hero.jpg" alt="Railnap-Bildschirm" loading="lazy" width="220"><img src="../../assets/railnap/ride.jpg" alt="Railnap-Bildschirm" loading="lazy" width="220"><img src="../../assets/railnap/ringing.jpg" alt="Railnap-Bildschirm" loading="lazy" width="220"><img src="../../assets/railnap/new.jpg" alt="Railnap-Bildschirm" loading="lazy" width="220"><img src="../../assets/railnap/tunnel.jpg" alt="Railnap-Bildschirm" loading="lazy" width="220"><img src="../../assets/railnap/home.jpg" alt="Railnap-Bildschirm" loading="lazy" width="220"></div></section>
+<section><h2>Preis</h2><div class="cards"><div class="card"><b>10 Fahrten kostenlos testen</b>Gefällt es dir? Mit einem einmaligen Kauf fährst du unbegrenzt. Kein Abo. Keine Werbung.</div></div></section>
+<section><h2>Datenschutz</h2><p>Dein Standort wird nur während der Fahrt auf deinem iPhone verwendet und nirgendwohin gesendet. Keine Werbung.</p><p><a href="../privacy.html">Datenschutzerklärung (Englisch)</a></p><ul class="note"><li>Startest du die Fahrt im Bus oder Auto auf dem Weg zum Bahnhof, kann Railnap zu früh zählen. Starte im Zug oder am Bahnsteig.</li><li>Fahrzeiten sind Schätzungen und können ungenau oder veraltet sein. An wichtigen Tagen nutze zusätzlich einen anderen Wecker.</li></ul><dl class="spec"><dt>Gerät</dt><dd>iPhone</dd><dt>Erhältlich in</dt><dd>USA, Kanada, Australien, Neuseeland, Südkorea, Taiwan, Singapur, Malaysia, Schweiz, Norwegen</dd><dt>Kategorie</dt><dd>Navigation</dd><dt>Fahrplandaten</dt><dd>Caltrain GTFS; MassDOT (MBTA Commuter Rail GTFS); Metra GTFS; SEPTA Regional Rail GTFS; MTA (Long Island Rail Road and Metro-North Railroad GTFS); Metrolink GTFS. Die Bahnhofsdaten anderer Länder stammen aus offenen Daten; Daten unter der ODbL veröffentlichen wir auf unserer Seite <a href="../open-data/">Open station data</a>. Railnap wird von keiner dieser Stellen gesponsert, ist nicht mit ihnen verbunden und wird nicht von ihnen betrieben.</dd></dl></section>
+<section class="faq" id="support"><h2>FAQ &amp; Hilfe</h2><details><summary>Was ist Railnap?</summary><p>Eine iPhone-App, damit du nicht im Schlaf an deinem Halt vorbeifährst. Halt wählen, Handy einstecken – Railnap spielt vor der Ankunft einen Alarm nur in deinen Kopfhörern.</p></details><details><summary>Muss ich die Ankunftszeit nachsehen?</summary><p>Nein. Einstiegs- und Ausstiegsbahnhof wählen und die Fahrt starten. Railnap verfolgt deinen Standort und weckt dich kurz vor deinem Halt.</p></details><details><summary>Welche Länder und Linien?</summary><p>Pendlerzüge und U-Bahnen in 10 Ländern: USA, Kanada, Australien, Neuseeland, Südkorea, Taiwan, Singapur, Malaysia, Schweiz und Norwegen. Dazu Japan für Reisende. Die Linien pro Land stehen in der Liste auf dieser Seite.</p></details><details><summary>Was kostet es?</summary><p>Die App ist kostenlos und für 10 Fahrten nutzbar. Danach schaltet ein einmaliger Kauf unbegrenzte Fahrten frei. Kein Abo, keine Werbung.</p></details><details><summary>Wird mein Standort gesendet?</summary><p>Nein. Dein Standort wird nur während der Fahrt auf deinem iPhone verwendet.</p></details><details><summary>Und ohne Kopfhörer?</summary><p>Dann klingelt Railnap nicht laut, sondern vibriert, damit niemand gestört wird. Fallen die Kopfhörer während des Alarms heraus, stoppt der Ton sofort und es wird vibriert.</p></details><details><summary>Funktioniert es im Tunnel und unterirdisch?</summary><p>Ja. Ohne Standort nutzt Railnap einen Timer, der lieber zu früh als zu spät klingelt. Sag ihm, wenn du aussteigst – dann merkt es sich die echte Fahrzeit.</p></details><details><summary>Wie stelle ich meinen Kauf wieder her?</summary><p>Öffne die Einstellungen in der App und tippe auf Restore Purchases.</p></details><p style="margin-top:20px">Fehler oder Wünsche? Schreib uns eine E-Mail – am besten mit deinem iPhone-Modell und deiner iOS-Version.<br>MORK STUDIO: <a href="mailto:morkstudio@icloud.com">morkstudio@icloud.com</a></p></section>
+<section class="cta"><h2>Railnap</h2><p class="sec-lead">Railnap weckt dich vor deinem Halt – mit einem Alarm, der nur in deinen Kopfhörern klingt. Pendlerzüge und U-Bahnen in 10 Ländern, dazu Japan für Reisende. Kein Fahrplan nötig, funktioniert im Tunnel, keine Werbung.</p><a class="badge" href="https://apps.apple.com/app/id6837707874"><img src="../../assets/app-store-badge-en.svg" alt="Laden im App Store"></a></section>
+<footer><a href="../../de/">MORK STUDIO</a><a href="../../team/de/">Das Team</a><a href="../privacy.html">Datenschutzerklärung</a><a href="../open-data/">Open station data</a><br>&copy; 2026 MORK STUDIO <div class="ga-note">Diese Website nutzt Google Analytics (Cookies), um Besuche zu zählen. Wir erheben keine Daten, die dich identifizieren.</div>
+  </footer></div></body></html>
