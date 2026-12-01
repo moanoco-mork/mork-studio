@@ -20,9 +20,9 @@ window.MORK_APPS = [
     genre: "ビジネス",
     catch: "予定と移動から、日報の下書き。見て直して、いつもの送り先へ送るだけ。",
     platforms: ["ios"],
-    status: "soon",
-    released: null,
-    appStore: null,
+    status: "released",
+    released: "2026-12-02",
+    appStore: "https://apps.apple.com/jp/app/id6841345499",
     icon: "assets/nippo-icon.png",
     color: "#1f7a57"
   },
