@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Splashville | Un puzzle de réactions en chaîne avec des ballons d’eau</title>
+<meta name="description" content="Remplissez-les, puis… SPLASH ! Faites éclater des chaînes de ballons d’eau pour rendre l’eau et les couleurs à une ville asséchée. 120 niveaux. Disponible en 8 langues.">
+<link rel="canonical" href="https://mork-studio.net/mizutama/fr/"><link rel="alternate" hreflang="ja" href="https://mork-studio.net/mizutama/"><link rel="alternate" hreflang="en" href="https://mork-studio.net/mizutama/en/"><link rel="alternate" hreflang="ko" href="https://mork-studio.net/mizutama/ko/"><link rel="alternate" hreflang="zh-Hant" href="https://mork-studio.net/mizutama/zh-Hant/"><link rel="alternate" hreflang="de" href="https://mork-studio.net/mizutama/de/"><link rel="alternate" hreflang="es" href="https://mork-studio.net/mizutama/es/"><link rel="alternate" hreflang="fr" href="https://mork-studio.net/mizutama/fr/"><link rel="alternate" hreflang="it" href="https://mork-studio.net/mizutama/it/"><link rel="alternate" hreflang="x-default" href="https://mork-studio.net/mizutama/en/">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@mork_studio_en">
+<meta name="apple-itunes-app" content="app-id=6832903245">
+<link rel="icon" href="../../assets/mizutama-icon.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>:root{--app:#1e5ae6;--soft:#e8eefc;--bg:#fffdf3}
+:root{--ink:#262b33;--logo:#3d4f63;--muted:#5d6570;--card:#fff;--rule:#e6e1cf}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New",system-ui,sans-serif;line-height:1.85}
+a{color:var(--app)}
+img{max-width:100%;height:auto}
+.hero>*,.feat>*,.who li,.cards>*{min-width:0}
+html,body{overflow-x:clip}
+p,li,dd,summary{overflow-wrap:anywhere}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:2px solid var(--ink);position:sticky;top:0;z-index:50;background:var(--bg)}
+[id]{scroll-margin-top:90px}
+.logo{font-family:"Dela Gothic One",sans-serif;font-size:20px;letter-spacing:.04em;color:var(--logo);text-decoration:none}
+header nav a{color:var(--ink);text-decoration:none;font-weight:700;margin-left:18px;font-size:15px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}.crumb a{color:var(--muted)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:40px 0 56px}
+.app-id{display:flex;gap:16px;align-items:center}
+.app-id img{width:84px;height:84px;border-radius:20px;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.app-id .nm{font-weight:900;font-size:22px;line-height:1.3}.app-id .gn{font-size:13px;color:var(--muted)}
+h1{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:54px;line-height:1.2;letter-spacing:.02em;margin:26px 0 16px;color:var(--ink)}
+.lead{font-size:17px;margin:0 0 20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;padding:0;list-style:none}
+.chips li{background:var(--soft);border:2px solid var(--app);color:var(--ink);font-weight:700;font-size:13px;border-radius:999px;padding:2px 12px}
+.badge img{height:52px;width:auto}
+.soon{display:inline-block;font-weight:900;border:3px dashed var(--ink);border-radius:14px;padding:10px 20px;background:#fff}
+.phone{justify-self:center;max-width:300px;border:4px solid var(--ink);border-radius:34px;overflow:hidden;box-shadow:8px 8px 0 var(--app);background:#fff}
+.phone img{display:block}
+section{padding:56px 0;border-top:2px solid var(--ink)}
+h2{font-weight:900;font-size:30px;line-height:1.4;margin:0 0 8px}
+.sec-lead{color:var(--muted);margin:0 0 28px}
+.who{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;list-style:none;margin:0;padding:0}
+.who li{background:var(--card);border:3px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:16px}
+.who b{display:block;font-size:17px;color:var(--app);margin-bottom:4px}
+.feat{display:grid;grid-template-columns:1fr 280px;gap:48px;align-items:center;padding:36px 0}
+.feat:nth-of-type(even){grid-template-columns:280px 1fr}
+.feat:nth-of-type(even) .shot{order:-1}
+.feat .tag{display:inline-block;background:var(--app);color:#fff;font-weight:900;font-size:13px;border-radius:8px;padding:0 10px;margin-bottom:6px}
+.feat h3{font-size:26px;font-weight:900;line-height:1.4;margin:0 0 10px}
+.feat p{margin:0 0 12px}
+.shot{border:3px solid var(--ink);border-radius:26px;overflow:hidden;box-shadow:6px 6px 0 var(--ink);background:#fff;margin:0}
+.shot img{display:block}.shot figcaption{font-size:12px;color:var(--muted);padding:6px 10px;border-top:2px solid var(--ink);background:var(--soft)}
+.gallery{display:flex;gap:16px;overflow-x:auto;padding:4px 4px 18px;scroll-snap-type:x mandatory}
+.gallery img{flex:none;width:220px;border:3px solid var(--ink);border-radius:20px;scroll-snap-align:start;background:#fff}
+.note{font-size:13px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{background:var(--card);border:3px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:18px}
+.card b{display:block;font-size:18px;margin-bottom:6px}
+.box{background:var(--soft);border:2px solid var(--app);border-radius:14px;padding:16px 18px}
+dl.spec{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0}dl.spec dt{font-weight:900}dl.spec dd{margin:0}
+.faq details{background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:12px 16px;margin:0 0 10px}
+.faq summary{font-weight:900;cursor:pointer}.faq p{margin:8px 0 0}
+.cta{text-align:center}
+footer{border-top:2px solid var(--ink);padding:28px 0 40px;font-size:14px;color:var(--muted)}
+footer a{color:var(--muted);margin-right:14px}
+@media (max-width:820px){
+ .hero{grid-template-columns:1fr;gap:28px;padding:28px 0 40px}h1{font-size:38px}
+ .who{grid-template-columns:1fr 1fr}
+ .feat,.feat:nth-of-type(even){grid-template-columns:1fr;gap:20px}.feat:nth-of-type(even) .shot{order:0}
+ .shot{max-width:280px;justify-self:center}
+ .phone{max-width:260px}
+ .app-id img{width:68px;height:68px}
+ header nav a{margin-left:12px;font-size:14px}
+}
+@media (max-width:480px){.logo{font-size:16px}header nav a{margin-left:10px;font-size:13px;white-space:nowrap}}
+@media (max-width:420px){.who{grid-template-columns:1fr}h1{font-size:32px}h2{font-size:24px}}
+.langs{font-size:13px;margin:10px 0 0;color:var(--muted)}.langs a{color:var(--muted)}
+</style><!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G6QLQ80EHX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-G6QLQ80EHX');</script>
+</head>
+<body><div class="wrap">
+<header class="top"><a class="logo" href="../../fr/"><img src="../../assets/mork-logo-ink.png" alt="MORK STUDIO" width="209" height="40" style="display:block;height:40px;width:auto;max-width:52vw;object-fit:contain"></a><nav><a href="../../fr/#apps">Apps</a><a href="../../team/fr/">Équipe</a><a href="https://mork-studio.hatenablog.com/">Blog</a></nav></header>
+<p class="crumb"><a href="../../fr/">Accueil</a> &gt; Splashville</p>
+<p class="langs"><a href="../" hreflang="ja" lang="ja">日本語</a> ・ <a href="../en/" hreflang="en" lang="en">English</a> ・ <a href="../ko/" hreflang="ko" lang="ko">한국어</a> ・ <a href="../zh-Hant/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a> ・ <a href="../de/" hreflang="de" lang="de">Deutsch</a> ・ <a href="../es/" hreflang="es" lang="es">Español</a> ・ <b>Français</b> ・ <a href="../it/" hreflang="it" lang="it">Italiano</a></p>
+<div class="hero"><div>
+<div class="app-id"><img src="../../assets/mizutama-icon.jpg" alt="Icône de Splashville"><div><div class="nm">Splashville</div><div class="gn">Jeux (Puzzle) · iPhone</div></div></div>
+<h1>Remplir, éclater…<br>SPLASH !</h1>
+<p class="lead">Remplissez un ballon d’eau de gouttes et, une fois plein, faites-le éclater. Les ballons voisins éclatent à leur tour, l’un après l’autre, en une grande chaîne. Un puzzle de réactions en chaîne où les ballons d’eau rendent l’eau et les couleurs à une ville asséchée.</p>
+<ul class="chips"><li>120 niveaux</li><li>Réparer la ville</li><li>8 langues</li><li>Classements (Game Center)</li></ul>
+</div>
+<div class="phone"><img src="../../assets/mizutama/shot_01.jpg" alt="Écran de Splashville" width="300"></div></div>
+<section><h2>Pour qui ?</h2><ul class="who"><li><b>Les petits moments libres</b>Un niveau prend quelques minutes. Avancez petit à petit.</li><li><b>Les fans de chaînes</b>Le plaisir de voir tout s’enchaîner et éclater l’un après l’autre.</li><li><b>Les bâtisseurs</b>Chaque réparation rend couleurs et eau à la ville grise.</li><li><b>Les réfléchis</b>Éclater tout de suite, ou remplir pour un grand éclat ? Réfléchissez avec des coups limités.</li></ul></section>
+<section><h2>Fonctionnalités</h2>
+<div class="feat"><div><span class="tag">Comment jouer</span><h3>Remplir, éclater, enchaîner</h3><p>Faites glisser un ballon pour l’échanger avec son voisin. Placé à côté d’un ballon de même couleur, il reçoit une goutte. Avec trois gouttes, il est plein.</p><p>Faites glisser un ballon plein : il éclate et projette des gouttes. Quand un voisin de même couleur se remplit, il éclate aussi, l’un après l’autre. Le nombre de coups est limité.</p></div><figure class="shot"><img src="../../assets/mizutama/shot_02.jpg" alt="Une grande chaîne" loading="lazy" width="280"><figcaption>Une grande chaîne</figcaption></figure></div><div class="feat"><div><span class="tag">Réparer la ville</span><h3>Récoltez des ★ pour l’eau et les couleurs</h3><p>Chaque niveau réussi rapporte des ★. Utilisez-les pour réparer, lieu par lieu, la ville où l’eau n’arrive plus : fontaines, canaux, piscine, rue de stands… Il y a 12 lieux à réparer.</p><p>Pour chaque chose à réparer, vous pouvez choisir parmi 3 formes.</p></div><figure class="shot"><img src="../../assets/mizutama/shot_04.jpg" alt="La ville avant et après les réparations" loading="lazy" width="280"><figcaption>La ville avant et après les réparations</figcaption></figure></div><div class="feat"><div><span class="tag">Mécanismes</span><h3>De plus en plus de mécanismes</h3><p>Gros ballons qui éclatent dans 8 directions, peinture qui change les couleurs, flèches, ballons arc-en-ciel, rochers et glace. Plus vous avancez, plus de nouveaux mécanismes apparaissent.</p><p>Un boss nuage qui fait pleuvoir apparaît aussi.</p></div><figure class="shot"><img src="../../assets/mizutama/shot_05.jpg" alt="Un gros ballon qui éclate dans 8 directions" loading="lazy" width="280"><figcaption>Un gros ballon qui éclate dans 8 directions</figcaption></figure></div><div class="feat"><div><span class="tag">Records</span><h3>Meilleurs scores et classements</h3><p>Votre meilleur score de chaque niveau est enregistré sur votre iPhone. Connecté à Game Center d’Apple, vous pouvez participer aux classements du total par tranche de 10 niveaux et de tous les niveaux.</p></div><figure class="shot"><img src="../../assets/mizutama/shot_07.jpg" alt="La carte de la ville" loading="lazy" width="280"><figcaption>La carte de la ville</figcaption></figure></div>
+</section>
+<section><h2>Écrans</h2><div class="gallery"><img src="../../assets/mizutama/shot_01.jpg" alt="Écran de Splashville" loading="lazy" width="220"><img src="../../assets/mizutama/shot_02.jpg" alt="Écran de Splashville" loading="lazy" width="220"><img src="../../assets/mizutama/shot_03.jpg" alt="Écran de Splashville" loading="lazy" width="220"><img src="../../assets/mizutama/shot_04.jpg" alt="Écran de Splashville" loading="lazy" width="220"><img src="../../assets/mizutama/shot_05.jpg" alt="Écran de Splashville" loading="lazy" width="220"><img src="../../assets/mizutama/shot_06.jpg" alt="Écran de Splashville" loading="lazy" width="220"><img src="../../assets/mizutama/shot_07.jpg" alt="Écran de Splashville" loading="lazy" width="220"></div><p class="note">* Les écrans proviennent d’une version en développement.</p></section>
+<section><h2>Confidentialité</h2><p>Votre progression est enregistrée uniquement sur votre iPhone. Les seules publicités sont des « vidéos récompenses » qui ne se lancent que si vous touchez un bouton.</p><p><a href="../privacy.html">Politique de confidentialité (en japonais)</a></p><dl class="spec"><dt>Appareil</dt><dd>iPhone</dd><dt>Langues</dt><dd>Japonais, anglais, coréen, chinois (traditionnel), allemand, espagnol, français, italien</dd><dt>Catégorie</dt><dd>Jeux (Puzzle)</dd></dl></section>
+<section class="faq" id="support"><h2>FAQ et aide</h2>
+<details><summary>Quel genre de jeu est Splashville ?</summary><p>Un puzzle de réactions en chaîne où vous remplissez des ballons d’eau de gouttes, les faites éclater et déclenchez des chaînes. Avec les ★ gagnées dans les niveaux, vous réparez une ville asséchée. 120 niveaux au total.</p></details>
+<details><summary>Où est enregistrée ma progression ?</summary><p>Uniquement sur votre iPhone. Si vous supprimez l’app, votre progression est supprimée aussi.</p></details>
+<details><summary>Y a-t-il des classements ?</summary><p>Connecté à Game Center d’Apple, vous pouvez participer aux classements du total des meilleurs scores par tranche de 10 niveaux et de tous les niveaux. Le meilleur score de chaque niveau reste sur votre iPhone même sans connexion.</p></details>
+<details><summary>Puis-je changer de langue ?</summary><p>Oui. Dans Réglages, sous « Langue », choisissez japonais, anglais, coréen, chinois traditionnel, allemand, espagnol, français ou italien. Au départ, le jeu suit la langue de votre iPhone.</p></details>
+<details><summary>Comment revoir les règles ?</summary><p>Touchez « ? » en bas à droite du niveau en cours pour voir à tout moment les explications des mécanismes et des règles, et les essayer vous-même.</p></details>
+<details><summary>Un bug ou une remarque ?</summary><p>Écrivez à MORK STUDIO (<a href="mailto:morkstudio@icloud.com">morkstudio@icloud.com</a>) en indiquant votre modèle d’iPhone, la version d’iOS, le numéro du niveau et ce qui s’est passé.</p></details>
+</section>
+<footer><a href="../../fr/">MORK STUDIO</a><a href="../../team/fr/">L’équipe</a><a href="../privacy.html">Politique de confidentialité</a><br>&copy; 2026 MORK STUDIO  <div class="ga-note">Ce site utilise Google Analytics (cookies) pour compter les visites. Il ne collecte aucune information permettant de vous identifier.</div>
+  </footer></div></body></html>
