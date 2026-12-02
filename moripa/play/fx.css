@@ -1,0 +1,297 @@
+/* もりパ Web の「盛り上げ」演出（ios/Sources/Hype.swift・PartyBoard.swift の SwiftUI を写したもの）。
+   使うのは fx.js。クラスはすべて fx- で始まる（index.html の .spot などとぶつからない）。 */
+:root {
+  --fx-pink: #FF5E94;            /* PartyBoard の pink（ライト） */
+  --fx-spring: cubic-bezier(.34, 1.56, .64, 1);   /* SwiftUI の spring(bounce 0.45〜0.5) に近い行きすぎ */
+  --fx-spring-soft: cubic-bezier(.3, 1.35, .6, 1);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --fx-pink: var(--accent, #D8F536); } }
+:root[data-theme="dark"] { --fx-pink: var(--accent, #D8F536); }
+
+/* ---------- 全画面の重ね（共通） ---------- */
+.fx-ov {
+  position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column;
+  text-align: center; overflow: hidden; opacity: 0; transition: opacity .3s ease-out;
+  -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
+  font-family: inherit; color: var(--text, #3A3350);
+}
+.fx-ov.in { opacity: 1; }
+.fx-ov.out { opacity: 0; transition: opacity .3s ease-in; }
+.fx-ov.nohit { pointer-events: none; }
+.fx-ov.tap { cursor: pointer; }
+.fx-z-result { z-index: 990; } .fx-z-spot { z-index: 1000; } .fx-z-narr { z-index: 1010; } .fx-z-night { z-index: 1020; }
+.fx-z-role { z-index: 1030; } .fx-z-finale { z-index: 1040; } .fx-z-splash { z-index: 1050; } .fx-z-band { z-index: 1060; }
+.fx-z-peek { z-index: 1005; }
+
+/* 散らばる絵文字（中心から --x --y へ） */
+.fx-burst { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; }
+.fx-burst span {
+  position: absolute; left: 0; top: 0; transform: translate(-50%, -50%) scale(.6); opacity: 0; line-height: 1;
+  transition: transform .55s var(--fx-spring-soft), opacity .4s ease-out;
+}
+.fx-splash.in .fx-burst span, .fx-burst.in span { transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) rotate(var(--r, 0deg)) scale(1); opacity: var(--o, .9); }
+
+/* ---------- 大事件の文字（HypeSplash） ---------- */
+.fx-splash { background: rgba(0, 0, 0, 0); transition: background-color .45s, opacity .25s ease-in; opacity: 1; }
+.fx-splash.in { background: rgba(0, 0, 0, .35); }
+.fx-splash.light.in { background: transparent; }
+.fx-splash .fx-sp-box {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 0 20px; max-width: 100%;
+  transform: scale(2.6) rotate(12deg); opacity: 0; transition: transform .45s var(--fx-spring), opacity .3s;
+}
+.fx-splash.in .fx-sp-box { transform: scale(1) rotate(-4deg); opacity: 1; }
+.fx-splash.light.in .fx-sp-box { transform: scale(.7) rotate(-4deg); }
+.fx-splash.out { opacity: 0; }
+.fx-sp-emoji { font-size: 70px; line-height: 1.1; }
+.fx-sp-title {
+  font-weight: 900; color: #fff; white-space: nowrap; padding: 10px 26px; border-radius: 22px; border: 4px solid #fff;
+  line-height: 1.15; max-width: calc(100vw - 40px); overflow: hidden;
+}
+.fx-sp-sub {
+  font-size: 22px; font-weight: 800; color: #fff; padding: 8px 16px; border-radius: 999px; background: rgba(0, 0, 0, .55);
+  line-height: 1.3; max-width: calc(100vw - 40px);
+}
+.fx-burst.splash span { font-size: 34px; }
+
+/* 「あなたの番！」の帯 */
+.fx-turn {
+  position: fixed; left: 50%; top: 120px; transform: translateX(-50%) scale(.4); opacity: 0; pointer-events: none;
+  font-size: 30px; font-weight: 900; color: #fff; padding: 12px 28px; border-radius: 999px; background: #FF5E94;
+  box-shadow: 0 4px 12px rgba(255, 94, 148, .5); white-space: nowrap;
+  transition: transform .35s var(--fx-spring), opacity .25s;
+}
+.fx-turn.in { transform: translateX(-50%) scale(1); opacity: 1; }
+.fx-turn.out { transform: translateX(-50%) scale(1); opacity: 0; transition: opacity .2s ease-in; }
+
+/* ---------- 「あと1枚！」（ReachBadge） ---------- */
+.fx-reach {
+  display: inline-block; font-size: 12px; font-weight: 900; color: #fff; padding: 2px 6px; border-radius: 999px;
+  background: #FF9F40; line-height: 1.3; white-space: nowrap;
+}
+.fx-reach.one { background: #FF4D6D; animation: fx-pulse115 .5s ease-in-out infinite alternate; }
+@keyframes fx-pulse115 { to { transform: scale(1.15); } }
+
+/* ---------- 答え合わせのドン（SpotlightCard）・ドラムロール ---------- */
+.fx-dim55 { background: rgba(0, 0, 0, .55); } .fx-dim50 { background: rgba(0, 0, 0, .5); }
+.fx-drum { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.fx-drum .fx-drum-ico { font-size: 90px; line-height: 1.1; animation: fx-drum .07s ease-in-out infinite alternate; }
+@keyframes fx-drum { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }
+.fx-drum b { font-size: 34px; font-weight: 900; color: #fff; }
+.fx-card {
+  position: relative; background: var(--card, #fff); color: var(--text, #3A3350); border-radius: 28px; padding: 28px;
+  width: calc(100vw - 48px); max-width: 340px; display: flex; flex-direction: column; align-items: center; gap: 10px;
+  transform: scale(.3); transition: transform .55s var(--fx-spring);
+}
+.fx-pop .fx-card, .fx-card.in { transform: scale(1); }
+.fx-spot-big { font-size: 72px; font-weight: 900; line-height: 1.1; }
+.fx-spot-big.good { color: #FF5E94; } .fx-spot-big.bad { color: var(--sub, #8A8299); }
+.fx-spot-title { font-size: 28px; font-weight: 800; line-height: 1.3; }
+.fx-spot-sub { font-size: 17px; font-weight: 700; color: var(--sub, #8A8299); line-height: 1.5; white-space: pre-line; }
+.fx-hint { font-size: 15px; color: var(--sub, #8A8299); padding-top: 8px; }
+.fx-burst.confetti span { font-size: 30px; }
+
+/* ---------- 進行役の語り（NarrationCard） ---------- */
+.fx-narr { background: rgba(0, 0, 0, .6); }
+.fx-narr .fx-card { padding: 30px; gap: 12px; transform: scale(.4); transition: transform .45s var(--fx-spring); }
+.fx-narr.in .fx-card { transform: scale(1); }
+.fx-narr-emoji { font-size: 80px; line-height: 1.1; }
+.fx-narr-title { font-size: 36px; font-weight: 900; line-height: 1.25; }
+.fx-narr-sub { font-size: 18px; font-weight: 700; color: var(--sub, #8A8299); line-height: 1.5; }
+
+/* ---------- 夜の空（NightSky）・夜が来た（NightFallCard） ---------- */
+.fx-sky {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 1.2s ease-in-out;
+  background: linear-gradient(180deg, rgba(6, 10, 36, .85), rgba(27, 20, 80, .7));
+}
+.fx-sky.in { opacity: 1; }
+.fx-sky i { position: absolute; border-radius: 50%; background: #fff; opacity: .25; animation: fx-twinkle 1.2s ease-in-out infinite alternate; }
+.fx-sky i.even { opacity: .9; animation-name: fx-twinkle-r; }
+@keyframes fx-twinkle { to { opacity: .9; } }
+@keyframes fx-twinkle-r { to { opacity: .25; } }
+.fx-nightfall { background: rgba(5, 7, 28, .92); gap: 14px; transition: opacity .6s ease-out; padding: 0 24px; }
+.fx-nightfall.out { transition: opacity .5s ease-in; }
+.fx-nightfall .fx-moon { font-size: 96px; line-height: 1.1; transform: translateY(60px); opacity: 0; transition: transform 1s ease-out, opacity 1s ease-out; }
+.fx-nightfall.in .fx-moon { transform: none; opacity: 1; }
+.fx-nightfall b { font-size: 40px; font-weight: 900; color: #fff; }
+.fx-nightfall p { font-size: 18px; font-weight: 700; color: rgba(255, 255, 255, .7); margin: 0; line-height: 1.5; }
+
+/* ---------- 役職・秘密を長押しでめくる（RoleReveal / SecretReveal） ---------- */
+.fx-role { background: rgba(5, 7, 28, .94); padding: 24px; gap: 16px; }
+.fx-secretov { background: rgba(26, 16, 51, .94); padding: 24px; gap: 16px; }
+.fx-role h3, .fx-secretov h3 { margin: 0; font-size: 24px; font-weight: 900; color: #fff; }
+.fx-secretov h3 { font-size: 26px; }
+.fx-role p.fx-lead, .fx-secretov p.fx-lead { margin: 0; font-size: 16px; font-weight: 700; color: rgba(255, 255, 255, .7); line-height: 1.5; }
+.fx-flip { perspective: 1200px; touch-action: none; cursor: pointer; transition: transform .15s; -webkit-touch-callout: none; }
+.fx-flip.hold { transform: scale(1.04); }
+.fx-flip-in { position: relative; transform-style: preserve-3d; transition: transform .25s ease-in; }
+.fx-flip.flip .fx-flip-in { transform: rotateY(180deg); transition: transform .8s ease-in-out .4s; }
+.fx-secretov .fx-flip.flip .fx-flip-in { transition: transform .6s ease-in-out .25s; }
+.fx-face-b, .fx-face-f { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.fx-face-f { position: absolute; inset: 0; transform: rotateY(180deg); }
+.fx-role .fx-flip { width: min(260px, 64vw, 42vh); }
+.fx-role .fx-face-b img, .fx-role .fx-face-f .fx-rcf { width: 100%; display: block; }
+.fx-role .fx-flip-in { filter: drop-shadow(0 0 10px rgba(0, 0, 0, .4)); }
+.fx-role-text { font-size: 17px; font-weight: 800; color: #fff; min-height: 70px; line-height: 1.5; white-space: pre-line; max-width: 340px; }
+.fx-role-text span { opacity: 0; transition: opacity .3s; } .fx-role-text.on span { opacity: 1; transition-delay: .4s; }
+.fx-sec-card { width: 240px; height: 320px; }
+.fx-sec-card .fx-flip-in { width: 100%; height: 100%; border-radius: 22px; box-shadow: 0 0 10px rgba(255, 94, 148, .3); transition: transform .25s ease-in, box-shadow .6s; }
+.fx-sec-card.flip .fx-flip-in { box-shadow: 0 0 24px rgba(255, 94, 148, .7); }
+.fx-sec-card .fx-face-b {
+  position: absolute; inset: 0; border-radius: 22px; background: linear-gradient(135deg, #FF5E94, #8B5CF6);
+  display: flex; align-items: center; justify-content: center; font-size: 90px; font-weight: 900; color: rgba(255, 255, 255, .9);
+}
+.fx-sec-card .fx-face-b::after { content: ""; position: absolute; inset: 8px; border: 3px solid rgba(255, 255, 255, .6); border-radius: 16px; }
+.fx-sec-card .fx-face-f {
+  border-radius: 22px; background: #fff; color: #FF5E94; font-size: 30px; font-weight: 900; display: flex; align-items: center;
+  justify-content: center; padding: 18px; line-height: 1.35; white-space: pre-line; overflow: hidden;
+}
+.fx-btn {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; max-width: 360px; min-height: 56px;
+  border: 0; border-radius: 28px; font: inherit; font-size: 19px; font-weight: 800; color: var(--on-accent, #fff);
+  background: var(--accent, #FF7FAA); cursor: pointer; transition: opacity .2s;
+}
+:root[data-theme="dark"] .fx-btn { border-radius: 14px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .fx-btn { border-radius: 14px; } }
+.fx-btn:disabled { opacity: .3; cursor: default; }
+
+/* 役職カードの表（RoleCardFace）：絵の下の欄（左72・上1130・幅856・高さ198／1000×1400）に名前 */
+.fx-rcf { position: relative; display: block; aspect-ratio: 1000 / 1400; container-type: inline-size; }
+.fx-rcf img { width: 100%; height: 100%; display: block; }
+.fx-rcf em {
+  position: absolute; left: 10%; width: 80%; top: 80.71%; height: 14.14%; display: flex; align-items: center; justify-content: center;
+  font-style: normal; font-weight: 900; font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; color: #F4EAD5;
+  font-size: 26px; font-size: 13cqw; white-space: nowrap; overflow: hidden;
+}
+
+/* 押している間だけ見える秘密（PartyBoard の secretCard） */
+.fx-peek { text-align: center; margin: 4px 0; touch-action: none; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.fx-peek small { display: block; font-size: 14px; font-weight: 700; color: var(--sub, #8A8299); margin-bottom: 8px; }
+.fx-peek .fx-peek-back { height: 170px; display: block; margin: 0 auto; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, .35)); cursor: pointer; }
+.fx-peek .fx-peek-text {
+  display: flex; align-items: center; justify-content: center; min-height: 64px; border-radius: 16px; background: var(--card, #fff);
+  border: 2px dashed color-mix(in srgb, var(--fx-pink) 60%, transparent); font-size: 24px; font-weight: 900; color: var(--sub, #8A8299);
+  cursor: pointer; padding: 8px 12px; white-space: pre-line; line-height: 1.4;
+}
+.fx-peek.open .fx-peek-text { border-style: solid; color: var(--fx-pink); }
+.fx-bigrole { background: rgba(0, 0, 0, .82); padding: 24px; gap: 14px; pointer-events: none; }
+.fx-bigrole .fx-rcf { width: min(300px, 70vw, 50vh); }
+.fx-bigrole p { margin: 0; font-size: 19px; font-weight: 800; color: #fff; line-height: 1.5; white-space: pre-line; }
+
+/* ---------- 人狼の終わり（WerewolfFinale） ---------- */
+.fx-finale { background: rgba(5, 7, 28, .95); transition: opacity .3s, background-color .6s; padding: 24px; }
+.fx-finale.red { background: rgba(58, 0, 16, .95); }
+.fx-finale h3 { margin: 0 0 6px; font-size: 34px; font-weight: 900; color: #fff; }
+.fx-fin-list { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 420px; }
+.fx-fin-row {
+  display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-radius: 14px; background: rgba(255, 255, 255, .08);
+  transition: background-color .4s;
+}
+.fx-fin-row .fx-fin-name { font-size: 18px; font-weight: 700; color: #fff; flex: 1; text-align: left; }
+.fx-fin-row .fx-fin-role { font-size: 22px; font-weight: 900; color: rgba(255, 255, 255, .4); transform: scale(.8); transition: transform .4s var(--fx-spring), color .3s; }
+.fx-fin-row.open .fx-fin-role { transform: scale(1); color: #F4EAD5; }
+.fx-fin-row.open.wolf { background: rgba(255, 51, 85, .25); } .fx-fin-row.open.wolf .fx-fin-role { color: #FF3355; }
+.fx-fin-end { position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; transform: scale(.3); opacity: 0; transition: transform .6s var(--fx-spring), opacity .4s; }
+.fx-fin-end.in { transform: scale(1); opacity: 1; }
+.fx-fin-end .fx-fin-emoji { font-size: 110px; line-height: 1.1; }
+.fx-fin-end .fx-fin-head { font-size: 36px; font-weight: 900; line-height: 1.3; }
+.fx-fin-end .fx-burst span { opacity: 1; transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))); }
+
+/* ---------- マッチング・相性の発表（LoveReveal） ---------- */
+.fx-love { background: linear-gradient(180deg, rgba(255, 79, 139, .96), rgba(155, 92, 246, .96)); color: #fff; padding: 24px; }
+.fx-love.bad { background: linear-gradient(180deg, rgba(74, 69, 96, .96), rgba(42, 38, 56, .96)); }
+.fx-love .fx-beat { font-size: 130px; line-height: 1.1; transform: scale(.9); transition: transform .2s ease-out; }
+.fx-love .fx-beat.on { transform: scale(1.25); }
+.fx-love .fx-love-wait { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.fx-love .fx-love-wait b { font-size: 30px; font-weight: 900; }
+.fx-love-res { position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.fx-love-big { font-size: 120px; font-weight: 900; line-height: 1.05; font-variant-numeric: tabular-nums; text-shadow: 0 4px 6px rgba(0, 0, 0, .25); transform: scale(.2); transition: transform .7s var(--fx-spring); }
+.fx-love-big.pct { font-size: 96px; }
+.fx-love-title { font-size: 30px; font-weight: 900; line-height: 1.3; transform: scale(.5); opacity: 0; transition: transform .7s var(--fx-spring), opacity .4s; }
+.fx-love-sub { font-size: 18px; font-weight: 700; opacity: 0; transition: opacity .5s; color: rgba(255, 255, 255, .9); line-height: 1.5; }
+.fx-love-res.in .fx-love-big { transform: scale(1); }
+.fx-love-res.in .fx-love-title { transform: scale(1); opacity: 1; }
+.fx-love-res.in .fx-love-sub { opacity: 1; }
+.fx-love .fx-hint { color: rgba(255, 255, 255, .8); padding-top: 10px; }
+.fx-love .fx-burst span { transition: transform .7s var(--fx-spring-soft), opacity .5s; }
+
+/* ---------- お絵描き選手権の絵（ContestGallery） ---------- */
+.fx-gallery { background: rgba(0, 0, 0, .8); color: #fff; padding: 20px; gap: 14px; }
+.fx-gallery .fx-g-k { font-size: 18px; font-weight: 800; color: rgba(255, 255, 255, .8); }
+.fx-gallery .fx-g-t { font-size: 34px; font-weight: 900; }
+.fx-gallery .fx-g-pic { background: #fff; border-radius: 22px; padding: 14px; transform: scale(.6); opacity: 0; transition: transform .45s var(--fx-spring), opacity .3s; }
+.fx-gallery .fx-g-pic.in { transform: scale(1); opacity: 1; }
+.fx-gallery .fx-g-pic canvas { display: block; }
+.fx-gallery .fx-g-s { font-size: 16px; font-weight: 700; color: rgba(255, 255, 255, .85); }
+.fx-gallery .fx-g-n { font-size: 15px; font-weight: 700; color: rgba(255, 255, 255, .6); font-variant-numeric: tabular-nums; }
+
+/* ---------- 結果発表（ResultOverlay） ---------- */
+.fx-result .fx-res-card {
+  position: relative; background: var(--bg, #FFF1F6); color: var(--text, #3A3350); border-radius: 24px; padding: 24px;
+  width: calc(100vw - 48px); max-width: 420px; max-height: calc(100vh - 48px); overflow: auto; display: flex; flex-direction: column; gap: 14px;
+}
+.fx-res-me { display: flex; flex-direction: column; align-items: center; gap: 2px; transform: scale(.3); transition: transform .6s var(--fx-spring); }
+.fx-pop .fx-res-me { transform: scale(1); }
+.fx-res-me .e { font-size: 54px; line-height: 1.1; } .fx-res-me b { font-size: 44px; font-weight: 900; color: #FF5E94; } .fx-res-me b.bad { color: var(--sub, #8A8299); }
+.fx-res-row { display: flex; align-items: center; gap: 12px; text-align: left; }
+.fx-res-row .l { font-size: 17px; font-weight: 800; width: 44px; text-align: center; flex: none; } .fx-res-row .l.w { width: 64px; } .fx-res-row .l.last { color: #A88BFF; }
+.fx-res-row .n { font-size: 16px; font-weight: 700; flex: 1; } .fx-res-row .s { font-size: 17px; font-weight: 800; } .fx-res-row .j { font-size: 15px; font-weight: 800; color: #A88BFF; }
+
+/* ---------- 大きな残り時間（BigCountdown） ---------- */
+.fx-cd { position: relative; margin: 6px auto; transition: transform .3s ease-in-out; flex: none; }
+.fx-cd.beat { transform: scale(1.06); }
+.fx-cd svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
+.fx-cd .trk { fill: none; stroke: var(--line, #FFC2D6); opacity: .4; }
+.fx-cd .arc { fill: none; stroke: #FF5E94; stroke-linecap: round; transition: stroke-dashoffset 1s linear, stroke .3s; }
+.fx-cd.hurry .arc { stroke: #FF3355; }
+.fx-cd .fx-cd-in { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.fx-cd .fx-cd-num { font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1.05; color: var(--text, #3A3350); font-family: ui-rounded, "SF Pro Rounded", inherit; }
+.fx-cd.hurry .fx-cd-num { color: #FF3355; }
+.fx-cd small { font-size: 13px; font-weight: 700; color: var(--sub, #8A8299); white-space: nowrap; }
+
+/* ---------- みんなの帯・あなたの番の帯・答えた！（PartyBoard） ---------- */
+.fx-face { border-radius: 50%; color: #fff; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; flex: none; position: relative; line-height: 1; }
+.fx-band { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0; margin: 0 0 8px; scrollbar-width: none; }
+.fx-band::-webkit-scrollbar { display: none; }
+.fx-chip {
+  min-width: 62px; padding: 7px 6px; border-radius: 16px; display: flex; flex-direction: column; align-items: center; gap: 3px; flex: none;
+  background: color-mix(in srgb, var(--card, #fff) 80%, transparent); border: 2px solid transparent; position: relative;
+}
+.fx-chip.me { background: color-mix(in srgb, var(--fx-pink) 20%, transparent); border-color: var(--fx-pink); }
+.fx-chip .fx-av { position: relative; }
+.fx-chip .fx-ring { position: absolute; inset: -3px; border-radius: 50%; border: 3px solid color-mix(in srgb, var(--sub, #8A8299) 40%, transparent); }
+.fx-chip .fx-ring.ok { border-color: #2ECC71; }
+.fx-chip .fx-crown { position: absolute; left: -6px; top: -10px; font-size: 16px; }
+.fx-chip .nm { font-size: 14px; font-weight: 800; max-width: 80px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fx-chip .pt { display: flex; align-items: center; gap: 3px; font-size: 16px; font-weight: 900; }
+.fx-gain { font-size: 15px; font-weight: 900; color: #fff; background: var(--fx-pink); border-radius: 999px; padding: 1px 5px; animation: fx-popin .4s var(--fx-spring); }
+.fx-st { font-size: 14px; font-weight: 900; padding: 2px 7px; border-radius: 999px; color: var(--sub, #8A8299); background: color-mix(in srgb, var(--sub, #8A8299) 15%, transparent); white-space: nowrap; }
+.fx-st.ok { color: #fff; background: #2ECC71; animation: fx-popin .35s var(--fx-spring); }
+@keyframes fx-popin { from { transform: scale(0); } }
+.fx-ribbon {
+  font-size: 20px; font-weight: 900; color: #fff; text-align: center; padding: 10px; border-radius: 14px; margin: 0 0 10px;
+  background: linear-gradient(90deg, var(--fx-pink), #FF9F40); animation: fx-ribbon .7s ease-in-out infinite alternate;
+}
+@keyframes fx-ribbon { from { transform: scale(.98); } to { transform: scale(1.03); } }
+.fx-done {
+  display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 18px 8px; border-radius: 22px; margin: 10px 0;
+  background: color-mix(in srgb, var(--fx-pink) 12%, transparent); border: 2px solid color-mix(in srgb, var(--fx-pink) 50%, transparent);
+  animation: fx-popin .4s var(--fx-spring);
+}
+.fx-done .big { font-size: 34px; font-weight: 900; color: var(--fx-pink); animation: fx-breathe .8s ease-in-out infinite alternate; }
+@keyframes fx-breathe { from { transform: scale(.96); } to { transform: scale(1.06); } }
+.fx-done .msg { font-size: 18px; font-weight: 800; }
+.fx-done .who { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.fx-done .who > span { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 13px; font-weight: 700; }
+.fx-done .who > span.no { color: var(--sub, #8A8299); } .fx-done .who > span.no .fx-face { opacity: .35; }
+.fx-done .ck { position: absolute; right: -3px; bottom: -3px; width: 18px; height: 18px; border-radius: 50%; background: #2ECC71; color: #fff; font-size: 13px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+.fx-answered { display: flex; align-items: center; gap: 8px; padding: 10px; border-radius: 14px; margin: 10px 0; background: color-mix(in srgb, var(--card, #fff) 80%, transparent); }
+.fx-answered b { font-size: 16px; font-weight: 800; } .fx-answered .n { margin-left: auto; font-size: 18px; font-weight: 900; color: var(--fx-pink); }
+.fx-reveal-in { animation: fx-revin .5s var(--fx-spring); }
+@keyframes fx-revin { from { transform: scale(.6); opacity: 0; } }
+
+/* 動きを減らす設定：動きは短く、くり返しは止める */
+@media (prefers-reduced-motion: reduce) {
+  .fx-ov, .fx-ov *, .fx-turn, .fx-sky, .fx-sky *, .fx-cd, .fx-cd *, .fx-reach, .fx-ribbon, .fx-done, .fx-done *, .fx-gain, .fx-st, .fx-reveal-in {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .08s !important; transition-delay: 0s !important;
+  }
+}

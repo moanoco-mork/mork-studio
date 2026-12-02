@@ -7,6 +7,7 @@ import { RNG, Sketch, tokenOf, starterFor, cardLabel, isRed, SUITS } from "./cor
 import { Werewolf } from "./core/party_werewolf.js";
 import { renderCards, DAIFUGO_RULE_LABELS, defaultDaifugoRules } from "./cards_ui.js";
 import { openSolo } from "./solo.js";
+import { fxOnView, fxReset, fxRevealCount, fxRevealAll, bigCountdownHTML, partyBandHTML, waitingHTML, secretCardHTML, bindSecretCard, reachBadgeHTML } from "./fx.js";
 
 const MAX_PLAYERS = 8;
 const COLORS = ["#FF7FAA", "#A88BFF", "#5FD3B0", "#FFA94D", "#5DB8FF", "#F2C94C", "#FF5E6C", "#34C3C9"];   // アプリと同じ（Theme.playerColors）
@@ -360,6 +361,7 @@ function searchMatch(game) {
 
 let lobbyTab = null;
 function renderLobby(room) {
+  if (prevView) { fxReset(); prevView = null; }
   const isHost = !!host, g = gameInfo(room.gameKey);
   if (room.match) {
     app.innerHTML = `${logo(true)}<div class="card center"><div class="big">🤝</div><h2>${esc(g?.name ?? "")}</h2><p class="sub">みんながそろったら始まります</p>
@@ -445,6 +447,8 @@ function bindOptions(room) {
 
 // ---------- 遊んでいる画面 ----------
 let tick = null;
+let prevView = null;
+const fxCtx = room => ({ me: myId(), isHost: !!host, players: room.players, gameName, act, tokenOf, rerender: () => render() });
 function renderTable(s) {
   clearInterval(tick);
   const v = s.view, room = s.room, isHost = !!host;
@@ -452,11 +456,13 @@ function renderTable(s) {
     <span class="grow"></span><span id="clock" class="clock"></span>${isHost ? `<button class="mini wide" id="quit">待合室へ</button>` : ""}</div>`;
   let body;
   if (v.party) body = partyHTML(v, room, isHost);
-  else body = renderCards(v, room, { act, isHost, me: myId(), esc, face });
+  else body = renderCards(v, room, { act, isHost, me: myId(), esc, face, reach: id => reachBadgeHTML(v, id) });
   app.innerHTML = top + body + overHTML(v, room, isHost) + noticeBar();
   const q = document.getElementById("quit"); if (q) q.onclick = () => host.backToLobby();
   if (v.party) bindParty(v);
   else if (renderCards.bind) renderCards.bind(v, room, { act, isHost, me: myId() });
+  try { fxOnView(prevView, v, fxCtx(room)); } catch (e) { console.error(e); }
+  prevView = v;
   const again = document.getElementById("again"); if (again) again.onclick = () => { host.backToLobby(); };
   const re = document.getElementById("rematch"); if (re) re.onclick = () => { host.backToLobby(); host.matchStart(); };
   const lv = document.getElementById("leave"); if (lv) lv.onclick = () => { if (host) { host.clearTimers(); try { host.ws.close(); } catch {} host = null; } if (guest) { guest.closed = true; try { guest.ws.close(); } catch {} guest = null; } try { sessionStorage.removeItem("moripa.room"); } catch {} screen = { phase: "top" }; history.replaceState(null, "", location.pathname); render(); };
@@ -473,20 +479,19 @@ function overHTML(v, room, isHost) {
       : isHost ? `<button class="btn" id="again">待合室へ（次の遊びを選ぶ）</button>` : `<p class="wait">親の操作を待っています…</p>`}</div>`;
 }
 
-// 話す・描く遊び（PartyInfo の共通の画面）
+// 話す・描く遊び（PartyInfo の共通の画面。帯・秘密・答えた人・発表の順・大きな残り時間・ドンは fx.js＝アプリの PartyBoard／Hype）
+const COUNTDOWN = { werewolf: [180, "話し合いの残り", 150], contest: [60, "描く時間", 96], relay: [60, "描く時間", 110], kokon: [5, "考える時間", 110] };
 function partyHTML(v, room, isHost) {
-  const P = v.party, by = id => room.players.find(p => p.id === id);
-  const me = myId(), done = new Set(P.submitted);
-  const scores = Object.keys(P.scores).length && !v.over ? `<div class="scores">${room.players.filter(p => P.scores[p.id] !== undefined).map(p => `<span class="sc ${P.gained[p.id] ? "up" : ""}">${face(p, 26)}<b>${P.scores[p.id]}</b></span>`).join("")}</div>` : "";
-  const secret = P.secret ? `<div class="secret" id="secret"><span class="hide">${P.card ? "🂠 役職カード" : "🤫 自分だけの秘密"}（押している間だけ見える）</span><span class="show">${P.card ? `<span class="rolecard"><img src="assets/cards/ww_${ROLE_CARD[P.card] ?? 2}.png" alt=""><em>${esc(P.card)}</em></span>` : ""}${nl(P.secret)}</span></div>` : "";
-  const head = (P.headline || P.emoji) ? `<div class="headline">${P.emoji ? `<div class="emoji">${esc(P.emoji)}</div>` : ""}<div>${esc(P.headline)}</div></div>` : "";
-  const waiting = P.submitted.length && !v.over && P.input.t !== "none" || (P.submitted.length && P.input.t === "none" && P.submitted.length < room.players.filter(p => !p.isBot).length)
-    ? `<p class="sub center">答えた人：${room.players.filter(p => done.has(p.id)).map(p => esc(p.name)).join("・") || "まだ"}</p>` : "";
-  const reveals = P.reveals.length ? `<div class="reveals">${P.reveals.map(r => `<div class="rv">${r.player && by(r.player) ? face(by(r.player), 34) : ""}<div class="grow">${r.player && by(r.player) ? `<small class="sub">${esc(by(r.player).name)}</small><br>` : ""}<b>${nl(r.text)}</b>${r.sub ? `<div class="sub">${nl(r.sub)}</div>` : ""}${r.drawing !== null && r.drawing !== undefined ? `<canvas class="sk" data-sketch="${esc(r.drawing)}"></canvas>` : ""}</div></div>`).join("")}</div>` : "";
+  const P = v.party, by = id => room.players.find(p => p.id === id), ctx = fxCtx(room);
+  const head = (P.headline || P.emoji) ? `<div class="headline">${P.emoji && P.input.t !== "drawing" ? `<div class="emoji">${esc(P.emoji)}</div>` : ""}<div>${esc(P.headline)}</div></div>` : "";
+  const cd = P.timerEnd && COUNTDOWN[v.game] && P.input.t !== "drawing" ? bigCountdownHTML(P.timerEnd, ...COUNTDOWN[v.game]) : "";
+  const n = fxRevealCount(v), shown = P.reveals.slice(0, n === Infinity ? P.reveals.length : n);
+  const reveals = shown.length ? `<div class="reveals">${shown.map(r => `<div class="rv">${r.player && by(r.player) ? face(by(r.player), 34) : ""}<div class="grow">${r.player && by(r.player) ? `<small class="sub">${esc(by(r.player).name)}</small><br>` : ""}<b>${nl(r.text)}</b>${r.sub ? `<div class="sub">${nl(r.sub)}</div>` : ""}${r.drawing !== null && r.drawing !== undefined ? `<canvas class="sk" data-sketch="${esc(r.drawing)}"></canvas>` : ""}</div></div>`).join("")}</div>
+    ${shown.length < P.reveals.length ? `<button class="linkbtn center block" id="revealall">全部めくる</button>` : ""}` : "";
   const next = P.hostNext && isHost ? `<button class="btn ghost" id="next">${esc(P.hostNext)}</button>` : "";
-  const spot = P.spotlight && spotSeen !== tokenOf(P) + me ? `<div class="spot ${P.spotlight.good ? "good" : "bad"}" id="spot"><div class="sbig">${esc(P.spotlight.big || (P.spotlight.gained ? "+" + P.spotlight.gained + "点" : ""))}</div><div class="stitle">${esc(P.spotlight.title)}</div><div class="ssub">${nl(P.spotlight.sub)}</div><div class="sub">タップでとじる</div></div>` : "";
-  return `${scores}<div class="pill">${esc(P.phase)}</div>${head}${secret}${inputHTML(P, room)}${waiting}${reveals}${next}<p class="log">${esc(v.log)}</p>${spot}`;
+  return `${safe(() => partyBandHTML(v, ctx))}<div class="pill">${esc(P.phase)}</div>${cd}${head}${safe(() => secretCardHTML(v))}${inputHTML(P, room)}${safe(() => waitingHTML(v, ctx))}${reveals}${next}<p class="log">${esc(v.log)}</p>`;
 }
+const safe = f => { try { return f() || ""; } catch (e) { console.error(e); return ""; } };
 function inputHTML(P, room) {
   const I = P.input, by = id => room.players.find(p => p.id === id);
   switch (I.t) {
@@ -509,9 +514,8 @@ function bindParty(v) {
   app.querySelectorAll("[data-vote]").forEach(b => b.onclick = () => send(b.dataset.vote));
   on("sendguess", () => { const g = []; app.querySelectorAll("[data-guess]").forEach(s => { if (s.value !== "") g.push(`${s.dataset.guess}=${s.value}`); }); if (g.length) send(g.sort().join(";")); else showNotice("だれか1人は当ててね"); });
   on("next", () => act({ t: "next", token }));
-  const sp = document.getElementById("spot"); if (sp) sp.onclick = () => { spotSeen = token + myId(); sp.remove(); };
-  const sec = document.getElementById("secret");
-  if (sec) { const showIt = e => { e.preventDefault(); sec.classList.add("open"); }, hide = () => sec.classList.remove("open"); sec.onpointerdown = showIt; sec.onpointerup = sec.onpointerleave = sec.onpointercancel = hide; }
+  const ra = document.getElementById("revealall"); if (ra) ra.onclick = () => { fxRevealAll(v); render(); };
+  safe(() => bindSecretCard(app, v));
   app.querySelectorAll("canvas.sk").forEach(c => drawSketch(c, c.dataset.sketch));
   if (P.input.t === "drawing") setupPad(P, send);
 }
@@ -529,8 +533,11 @@ function drawSketch(c, s, faint = false) {
     x.stroke();
   }
 }
+const padMemo = { token: null, strokes: [], sent: false };
 function setupPad(P, send) {
-  const c = document.getElementById("pad"), strokes = [];
+  const tk = tokenOf(P);
+  if (padMemo.token !== tk) { padMemo.token = tk; padMemo.strokes = []; padMemo.sent = false; }
+  const c = document.getElementById("pad"), strokes = padMemo.strokes;
   let color = 0, cur = null, sent = false;
   const redraw = () => {
     const bg = P.input.bg; drawSketch(c, bg || "", true);
@@ -551,7 +558,7 @@ function setupPad(P, send) {
   c.onpointerup = c.onpointercancel = () => { if (cur) { strokes.push(cur); cur = null; } };
   app.querySelectorAll("[data-ink]").forEach(b => b.onclick = () => { color = +b.dataset.ink; app.querySelectorAll("[data-ink]").forEach(x => x.classList.toggle("on", x === b)); });
   document.getElementById("undo").onclick = () => { strokes.pop(); redraw(); };
-  const submit = () => { if (sent) return; sent = true; send(Sketch.encode(1, strokes, Sketch.maxPoints)); };
+  const submit = () => { if (padMemo.sent) return; padMemo.sent = true; send(Sketch.encode(1, strokes, Sketch.maxPoints)); };
   document.getElementById("senddraw").onclick = submit;
   // 時間切れ（お絵描き選手権・ずれていくお題）は、描きかけを送る
   if (P.timerEnd) { const t = setInterval(() => { if (!document.body.contains(c)) { clearInterval(t); return; } if (Date.now() >= P.timerEnd - 300) { clearInterval(t); submit(); } }, 250); }

@@ -55,7 +55,7 @@ function handHTML(cards, cls) {
 }
 const back = (i, extra = "") => `<span class="pc back ${extra}" data-back="${i}"><i></i></span>`;
 
-export function renderCards(v, room, { isHost, me, esc, face }) {
+export function renderCards(v, room, { isHost, me, esc, face, reach }) {
   const k = v.game, by = id => room.players.find(p => p.id === id) || { name: "?", color: 0 };
   const myTurn = v.turn === me && !v.over;
   const hk = v.myHand.map(c => c.id).join(",");
@@ -63,7 +63,7 @@ export function renderCards(v, room, { isHost, me, esc, face }) {
   // ほかの人（手札の数・番・上がり）
   const others = v.players.filter(p => p.id !== me).map(p => {
     const rank = v.ranking.indexOf(p.id);
-    return `<div class="opp ${v.turn === p.id ? "turn" : ""}">${face(by(p.id), 34)}<div><b>${esc(p.name)}</b><small>${rank >= 0 ? `${rank + 1}抜け` : `${v.handCounts[p.id] ?? 0}枚`}</small></div></div>`;
+    return `<div class="opp ${v.turn === p.id ? "turn" : ""}">${face(by(p.id), 34)}<div><b>${esc(p.name)}</b><small>${rank >= 0 ? `${rank + 1}抜け` : `${v.handCounts[p.id] ?? 0}枚`}</small></div>${reach ? reach(p.id) : ""}</div>`;
   }).join("");
   // 場
   let field = "";
