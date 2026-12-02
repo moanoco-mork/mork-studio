@@ -14,7 +14,7 @@ const buzz = ms => { try { navigator.vibrate?.(ms); } catch {} };
 let route = null, cleanup = [];
 const onLeave = f => cleanup.push(f);
 export function setBg(name) {
-  const dark = matchMedia("(prefers-color-scheme: dark)").matches ? "D" : "L";
+  const m = document.documentElement.dataset.theme, dark = (m === "dark" || (!m && matchMedia("(prefers-color-scheme: dark)").matches)) ? "D" : "L";
   document.documentElement.style.setProperty("--bgimg", `url("assets/bg/${name}_${dark}.jpg")`);
 }
 
@@ -166,9 +166,9 @@ function menu(toolsOnly = false) {
   setBg("kuji");
   const row = ([k, e, t, n], game) => `<button class="game" data-go="${k}">${game ? `<img class="gthumb" src="assets/rules/${k}.png" alt="">` : `<span class="gemoji">${e}</span>`}<span class="gtext"><b>${esc(t)}</b><small>${esc(n)}</small></span></button>`;
   app().innerHTML = `${header(toolsOnly ? "道具" : "1台で遊ぶ", "top")}
-    ${toolsOnly ? "" : `<h2>ドキドキ系（1台を回す）</h2><div class="list">${MENU.map(m => row(m, true)).join("")}</div>`}
-    <h2>設定</h2><div class="list">${row(["names", "📝", "名前の設定", "あみだくじ・チーム分け・ルーレットで使う名前"])}${row(["myodai", "✏️", "自分のお題", "お題くじ・お題タイムに足す"])}</div>
-    <h2>くじの道具</h2><div class="list">${TOOLS.map(m => row(m)).join("")}</div>`;
+    ${toolsOnly ? "" : `<h2>ドキドキ系（1台を回す）</h2><div class="list grouped">${MENU.map(m => row(m, true)).join("")}</div>`}
+    <h2>設定</h2><div class="list grouped">${row(["names", "📝", "名前の設定", "あみだくじ・チーム分け・ルーレットで使う名前"])}${row(["myodai", "✏️", "自分のお題", "お題くじ・お題タイムに足す"])}</div>
+    <h2>くじの道具</h2><div class="list grouped">${TOOLS.map(m => row(m)).join("")}</div>`;
 }
 
 // ---------- ふくらむフーセン ----------

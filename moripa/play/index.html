@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#FF7FAA">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="fx.css">
+<link rel="stylesheet" href="cards.css">
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
   /* もりパのアプリと同じ色（ios/Sources/Theme.swift。ライト＝パステル、ダーク＝藍〜紫＋黄緑・シアン） */
@@ -198,11 +199,57 @@
   .gslide { flex: 0 0 100%; scroll-snap-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 6px 20px; min-height: 0; text-align: center; }
   .gslide h2 { color: #7333C7; font-size: 28px; font-weight: 900; margin: 4px 0 0; line-height: 1.35; }
   .glead { color: #0008; font-weight: 800; font-size: 15px; margin: 0; line-height: 1.6; }
-  .gimg { flex: 1; min-height: 0; display: flex; align-items: center; } .gimg img { max-height: 100%; max-width: min(100%, 300px); border-radius: 20px; border: 5px solid #000; box-shadow: 0 5px 14px #7333C740; }
+  .gimg { flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; } .gimg img { max-height: 100%; max-width: min(100%, 300px); border-radius: 20px; border: 5px solid #000; box-shadow: 0 5px 14px #7333C740; }
   .gnote { color: #7333C7cc; font-weight: 800; font-size: 13px; margin: 0; line-height: 1.6; }
   .gdots { display: flex; justify-content: center; gap: 8px; padding: 12px 0; } .gdots i { width: 8px; height: 8px; border-radius: 4px; background: #7333C740; transition: width .2s; } .gdots i.on { width: 22px; background: #ED4D9E; }
   .gnext { align-self: center; width: calc(min(100%, 480px) - 64px); margin: 0 0 16px; padding: 16px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; color: #fff; background: linear-gradient(90deg, #7333C7, #8C40D9); cursor: pointer; }
   .linkbtn { border: 0; background: none; font: inherit; font-weight: 800; color: var(--accent); cursor: pointer; font-size: 15px; }
+  /* はじめる前のルール・順番のルーレット（アプリの RulesGateView・RouletteOverlay） */
+  .rulesgate { display: flex; flex-direction: column; align-items: center; gap: 10px; min-height: 92vh; padding: 20px 0; text-align: center; } .rulesgate h2 { font-size: 24px; margin: 10px 0 0; }
+  .rulecards.big .rulecard img { height: 300px; width: 300px; max-width: 80vw; max-height: 80vw; } .rulesgate .rulecards { flex: 1; align-items: center; } .rulesgate .btn { max-width: 420px; }
+  .spin { display: inline-block; width: 14px; height: 14px; border: 3px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: sp 1s linear infinite; margin-right: 8px; vertical-align: -2px; } @keyframes sp { to { transform: rotate(360deg); } }
+  .roulette { position: fixed; inset: 0; z-index: 80; background: #00000059; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
+  .rarrow { color: var(--accent); font-size: 30px; margin-bottom: -14px; z-index: 2; } .rwheel { width: 260px; height: 260px; border-radius: 50%; position: relative; transition: transform 2.6s cubic-bezier(.15,.6,.2,1); box-shadow: 0 0 0 6px #fff; }
+  .rwheel span { position: absolute; left: 50%; top: 50%; width: 120px; margin: -10px 0 0 -60px; text-align: center; color: #fff; font-weight: 900; font-size: 15px; }
+  .rbox { position: relative; width: 260px; height: 260px; } .rhub { position: absolute; left: 103px; top: 103px; width: 54px; height: 54px; border-radius: 50%; background: #fff; color: #999; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .rtext { color: #fff; font-size: 22px; font-weight: 900; text-shadow: 0 2px 6px #0008; }
+  /* ホーム（アプリの HomeView・NameCard・PopularCard） */
+  .homebar { display: flex; justify-content: flex-end; } .iconbtn { border: 0; background: none; font-size: 22px; cursor: pointer; opacity: .75; }
+  .homelogo img { width: 100%; max-width: 520px; height: auto; display: block; } .tagline { color: var(--sub); font-weight: 700; font-size: 14px; margin: 4px 0 6px; }
+  .chips.left { justify-content: flex-start; } .chips span { font-size: 11px; }
+  .namecard { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px; margin: 12px 0; } .namecard .face { margin: 0; }
+  .namecard input { border: 0; padding: 2px 0; font-size: 20px; font-weight: 900; background: transparent; } .namecard input:focus { outline: none; }
+  .colors { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; } .colors .dot { width: 26px; height: 26px; border-radius: 50%; border: 0; cursor: pointer; outline: 3px solid transparent; outline-offset: 3px; } .colors .dot.on { outline-color: var(--text); }
+  .btn { border-radius: 28px; min-height: 56px; } :root[data-theme="dark"] .btn { border-radius: 14px; }
+  .btn.ghost { color: var(--text); background: var(--card); border: 1.5px solid var(--line); }
+  .soloentry { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; background: var(--card); color: var(--text); border: 1.5px solid var(--line); border-radius: 16px; padding: 10px 14px; font: inherit; cursor: pointer; margin: 6px 0; }
+  .soloentry > span:first-child { font-size: 26px; } .soloentry small { display: block; color: var(--sub); font-size: 11px; }
+  .poptitle { font-size: 14px; font-weight: 900; margin: 18px 0 8px; }
+  .popular { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .poptile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 110px; border: 0; border-radius: 18px; cursor: pointer; font: inherit; color: #3A3350; background: color-mix(in srgb, var(--tint) 45%, transparent); }
+  :root[data-theme="dark"] .poptile { background: var(--card); color: #fff; outline: 1px solid var(--line); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .poptile { background: var(--card); color: #fff; outline: 1px solid var(--line); } }
+  .poptile .pe { font-size: 30px; } .poptile b { font-size: 13px; } .poptile small { font-size: 10px; opacity: .8; }
+  .hidden { display: none; } .block { display: block; margin: 0 auto; }
+  .sheet { position: fixed; inset: 0; z-index: 85; background: #0006; display: flex; align-items: flex-end; justify-content: center; }
+  .sheetbox { width: min(100%, 560px); max-height: 90vh; overflow-y: auto; background: var(--bg); color: var(--text); border-radius: 22px 22px 0 0; padding: 18px 16px 30px; }
+  /* 待合室の帯（RoomBanner）・QR のきらきら・遊び中の上（透明）*/
+  .roombanner { position: relative; overflow: hidden; margin: 8px 0 4px; border-radius: 26px; padding: 34px 16px; text-align: center; color: #fff; background: linear-gradient(135deg, #FF5E94, #FF8A5C, #8B5CF6); box-shadow: 0 8px 16px #FF5E9466; animation: bpop2 .6s cubic-bezier(.3,1.5,.5,1); }
+  .roombanner b { display: block; font-size: 32px; font-weight: 900; text-shadow: 0 2px 2px #0002; } .roombanner small { font-weight: 800; font-size: 14px; opacity: .92; }
+  .roombanner .dec { position: absolute; animation: floaty 1.6s ease-in-out infinite alternate; }
+  .roombanner .dec:nth-child(1) { left: 6%; top: 10%; font-size: 30px; } .roombanner .dec:nth-child(2) { right: 6%; top: 14%; font-size: 26px; animation-duration: 1.8s; } .roombanner .dec:nth-child(3) { left: 4%; bottom: 10%; font-size: 20px; animation-duration: 2s; }
+  .roombanner .dec:nth-child(4) { right: 5%; bottom: 8%; font-size: 28px; animation-duration: 2.2s; } .roombanner .dec:nth-child(5) { right: 30%; top: 4%; font-size: 18px; } .roombanner .dec:nth-child(6) { left: 32%; top: 2%; font-size: 22px; animation-duration: 2.4s; }
+  @keyframes floaty { from { transform: translateY(-4px); } to { transform: translateY(4px); } } @keyframes bpop2 { from { transform: scale(.6); opacity: 0; } }
+  .qrframe { position: relative; display: inline-block; padding: 8px; border-radius: 22px; background: linear-gradient(135deg, #FF5E94, #FF9A3C, #8B5CF6); margin: 6px 0; } .qrframe #qr svg { display: block; border-radius: 14px; }
+  .qrframe > span { position: absolute; font-size: 18px; animation: floaty 1.4s ease-in-out infinite alternate; } .qrframe > span:nth-child(1) { left: -16px; top: 10px; } .qrframe > span:nth-child(2) { right: -16px; top: 30%; } .qrframe > span:nth-child(3) { left: -12px; bottom: 16px; } .qrframe > span:nth-child(4) { right: -10px; bottom: -6px; }
+  .gbar { display: flex; align-items: center; gap: 8px; padding: 6px 0 10px; } .gbar b { font-size: 20px; font-weight: 900; }
+  .quitbtn { border: 1.5px solid var(--line); background: var(--card); color: var(--text); font: inherit; font-weight: 800; font-size: 13px; border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+  .morebtn { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--text); background: transparent; color: var(--text); font-weight: 900; cursor: pointer; line-height: 1; }
+  .list.grouped { gap: 0; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .list.grouped .game { border: 0; border-radius: 0; border-bottom: 1px solid var(--line); box-shadow: none; background: transparent; } .list.grouped .game:last-child { border-bottom: 0; }
+  .list.grouped .game::after { content: "›"; margin-left: auto; color: var(--sub); font-size: 22px; }
+  .quitbtn.small { font-size: 11px; padding: 4px 10px; opacity: .85; }
+  .backrow { display: flex; } .backbtn { border: 0; background: none; color: var(--text); font-size: 34px; line-height: 1; font-weight: 700; cursor: pointer; padding: 0 8px 0 0; }
 </style>
 </head>
 <body>
