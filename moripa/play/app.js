@@ -297,7 +297,31 @@ function enterFx() {
   // 入ってきた人だけポンと出す
   app.querySelectorAll("[data-pid]").forEach(e => { if (!seenPlayers.has(e.dataset.pid)) { e.classList.add("newcomer"); seenPlayers.add(e.dataset.pid); } });
 }
-new MutationObserver(() => enterFx()).observe(app, { childList: true });
+/// 画面を書き替える。まるごと作り直さず、変わった所だけ直す（画像を作り直すと一瞬消えて「読み込み直し」に見える。12/2 モリオ）
+function paint(html) { morphChildren(app, Object.assign(document.createElement("template"), { innerHTML: html }).content); enterFx(); }
+const sameNode = (o, n) => o.nodeType === n.nodeType && o.nodeName === n.nodeName && (o.nodeType !== 1 || ((o.id || "") === (n.id || "") && !o.hasAttribute("data-fx-peek")));
+function morphAttrs(o, n) {
+  for (const { name } of [...o.attributes]) if (!n.hasAttribute(name)) o.removeAttribute(name);
+  for (const { name, value } of [...n.attributes]) if (o.getAttribute(name) !== value) o.setAttribute(name, value);
+}
+function morphChildren(from, to) {
+  const a = [...from.childNodes], b = [...to.childNodes];
+  b.forEach((n, i) => {
+    const o = a[i];
+    if (!o) return from.appendChild(n);
+    if (!sameNode(o, n)) return from.replaceChild(n, o);
+    if (o.nodeType !== 1) { if (o.nodeValue !== n.nodeValue) o.nodeValue = n.nodeValue; return; }
+    const keep = o.hasAttribute("data-keep") && o.getAttribute("data-keep") === n.getAttribute("data-keep");
+    morphAttrs(o, n);
+    if (o.tagName === "INPUT" || o.tagName === "TEXTAREA") {
+      if (document.activeElement !== o) { if (o.type === "checkbox" || o.type === "radio") o.checked = n.hasAttribute("checked"); else if (o.value !== (n.getAttribute("value") ?? n.textContent ?? "")) o.value = n.getAttribute("value") ?? (o.tagName === "TEXTAREA" ? n.textContent : ""); }
+      return;
+    }
+    if (keep) return;   // 中身をあとで作るもの（QR など）は、印が同じならそのまま
+    morphChildren(o, n);
+  });
+  for (let i = a.length - 1; i >= b.length; i--) a[i].remove();
+}
 function render() {
   const s = screen;
   if (s.phase === "solo") return;
@@ -310,7 +334,7 @@ function render() {
   else if (s.phase === "lobby") return renderLobby(s.room);
   else if (s.phase === "rules") return renderRules(s);
   else if (s.phase === "table") return renderTable(s);
-  app.innerHTML = html + noticeBar();
+  paint(html + noticeBar());
   const h = document.getElementById("home"); if (h) h.onclick = () => { location.href = location.pathname; };
 }
 const logo = (small = false) => `<h1 class="logo ${small ? "small" : ""}"><img src="assets/logo.png" alt="もりもりパーティーゲーム（もりパ）" width="1000" height="367"></h1>`;
@@ -401,7 +425,7 @@ function renderTop() {
   if (!code && !Q.get("noguide") && !store.get("moripa.guideShown", "") && !document.querySelector(".guide")) setTimeout(showGuide, 50);
   const myColor = +store.get("moripa.color", 0);
   const name = store.get("moripa.name", "");
-  app.innerHTML = `
+  paint(`
     <div class="homebar">${soundBtnHTML()}<button class="iconbtn" id="settings" aria-label="設定">⚙️</button></div>
     <div class="homelogo"><img src="assets/logo.png" alt="もりもりパーティーゲーム（もりパ）" width="1000" height="367"></div>
     <p class="tagline">アプリなしで、目の前のみんなと。</p>
@@ -422,7 +446,7 @@ function renderTop() {
       <div class="popular">${POPULAR.map(([k, e, tint]) => `<button class="poptile" data-pop="${k}" style="--tint:${tint}"><span class="pe">${e}</span><b>${esc(gameName(k))}</b><small>${people(k).replace("・人だけ", "")}</small></button>`).join("")}</div>`}
     <p class="center"><button class="linkbtn" id="howto">📖 遊び方</button></p>
     ${code ? "" : `<h3 class="poptitle">MORK STUDIO のアプリ</h3>${promoHTML("home")}`}
-    <p class="note">部屋を作った人のスマホが進行役です。遊んでいる間は画面を閉じないでね。ネットが必要です。<br>© MORK STUDIO</p>`;
+    <p class="note">部屋を作った人のスマホが進行役です。遊んでいる間は画面を閉じないでね。ネットが必要です。<br>© MORK STUDIO</p>`);
   const nameOf = () => { const i = document.getElementById("name"), n = i.value.trim(); if (!n) { i.focus(); i.classList.add("need"); showNotice("名前を入れてね"); return null; } store.set("moripa.name", n); return n; };
   const backTop = () => { screen = { phase: "top" }; render(); };
   const on = (id, f) => { const e = document.getElementById(id); if (e) e.onclick = f; };
@@ -453,17 +477,17 @@ let matchSock = null, matchTimer = null;
 function renderMatch() {
   const m = screen;
   if (!m.game) {
-    app.innerHTML = `${logo(true)}<h2>みんなと遊ぶ</h2><p class="sub">遊びを選ぶと、同じ遊びを待っている人と自動で同じ部屋に入ります。30秒で人がそろわなければ、コンピューターが入って始まります。名前は自動でつきます。</p>
+    paint(`${logo(true)}<h2>みんなと遊ぶ</h2><p class="sub">遊びを選ぶと、同じ遊びを待っている人と自動で同じ部屋に入ります。30秒で人がそろわなければ、コンピューターが入って始まります。名前は自動でつきます。</p>
       <div class="list">${MATCH_GAMES.map(k => `<button class="game" data-mgame="${k}">${thumb(k)}<span class="gtext"><b>${esc(gameName(k))}</b><small>${esc(gameInfo(k).note)}</small><em>4人で対戦</em></span></button>`).join("")}</div>
-      <button class="btn ghost" id="home">もどる</button>${noticeBar()}`;
+      <button class="btn ghost" id="home">もどる</button>${noticeBar()}`);
     app.querySelectorAll("[data-mgame]").forEach(b => b.onclick = () => searchMatch(b.dataset.mgame));
     document.getElementById("home").onclick = () => { screen = { phase: "top" }; render(); };
     return;
   }
   const left = Math.max(0, 30 - Math.floor((Date.now() - m.since) / 1000));
-  app.innerHTML = `${logo(true)}<div class="card center"><div class="big">🔎</div><h2>${esc(gameName(m.game))} の相手をさがしています…</h2>
+  paint(`${logo(true)}<div class="card center"><div class="big">🔎</div><h2>${esc(gameName(m.game))} の相手をさがしています…</h2>
     <p class="stitle">${m.n ?? 1} / ${m.size ?? 4} 人</p><p class="sub">あと ${left} 秒でそろわなければ、コンピューターが入って始まります</p>
-    <p class="sub">あなたの名前：<b>${esc(m.name)}</b></p></div><button class="btn ghost" id="cancel">やめる</button>${noticeBar()}`;
+    <p class="sub">あなたの名前：<b>${esc(m.name)}</b></p></div><button class="btn ghost" id="cancel">やめる</button>${noticeBar()}`);
   document.getElementById("cancel").onclick = () => { clearInterval(matchTimer); try { matchSock?.close(); } catch {} matchSock = null; screen = { phase: "match" }; render(); };
 }
 function searchMatch(game) {
@@ -497,11 +521,11 @@ function renderRules(s) {
   setBackground(null);
   const cards = ruleCards(s.game, s.room.opts, s.room.players.length), me = myId(), mine = s.waiting.includes(me);
   const others = s.waiting.filter(id => id !== me).map(id => s.room.players.find(p => p.id === id)?.name).filter(Boolean);
-  app.innerHTML = `<div class="rulesgate"><h2>${esc(gameName(s.game))}のルール</h2><p class="sub">左右にめくって読んでね</p>
+  paint(`<div class="rulesgate"><h2>${esc(gameName(s.game))}のルール</h2><p class="sub">左右にめくって読んでね</p>
     <div class="rulecards big">${cards.map(([img, text], i) => `<figure class="rulecard"><img src="assets/rules/full/${img}.png" alt=""><figcaption><b>${i + 1}</b>${esc(text)}</figcaption></figure>`).join("")}</div>
     <div class="dots">${cards.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div>
     ${mine ? `<button class="btn" id="ready">わかった</button>` : `<p class="wait"><span class="spin"></span>${esc(others.length ? others.join("・") + " が読んでいます" : "まもなく始まります")}</p>`}
-    ${host ? `<button class="linkbtn" id="skiprules">待たずに始める</button>` : ""}</div>${noticeBar()}`;
+    ${host ? `<button class="linkbtn" id="skiprules">待たずに始める</button>` : ""}</div>${noticeBar()}`);
   const rc = app.querySelector(".rulecards"); rc.onscroll = () => { const i = Math.round(rc.scrollLeft / rc.clientWidth); app.querySelectorAll(".dots i").forEach((d, k) => d.classList.toggle("on", k === i)); };
   const r = document.getElementById("ready"); if (r) r.onclick = () => act({ t: "ready" });
   const sk = document.getElementById("skiprules"); if (sk) sk.onclick = () => act({ t: "skipRules" });
@@ -571,21 +595,21 @@ function renderLobby(room) {
   if (prevView) { fxReset(); prevView = null; }
   const isHost = !!host, g = gameInfo(room.gameKey);
   if (room.match) {
-    app.innerHTML = `<div class="backrow"><button class="backbtn" id="lobbyback" aria-label="トップへ戻る">‹</button></div>${logo(true)}<div class="card center"><div class="big">🤝</div><h2>${esc(g?.name ?? "")}</h2><p class="sub">みんながそろったら始まります</p>
-      <div class="players" style="justify-content:center">${room.players.map(p => `<div class="chip" data-pid="${esc(p.id)}">${face(p)}<span>${esc(p.name)}</span></div>`).join("")}</div></div>${noticeBar()}`;
+    paint(`<div class="backrow"><button class="backbtn" id="lobbyback" aria-label="トップへ戻る">‹</button></div>${logo(true)}<div class="card center"><div class="big">🤝</div><h2>${esc(g?.name ?? "")}</h2><p class="sub">みんながそろったら始まります</p>
+      <div class="players" style="justify-content:center">${room.players.map(p => `<div class="chip" data-pid="${esc(p.id)}">${face(p)}<span>${esc(p.name)}</span></div>`).join("")}</div></div>${noticeBar()}`);
     document.getElementById("lobbyback").onclick = isHost ? confirmClose : confirmLeave;
     return;
   }
   lobbyTab ||= g?.category ?? "トランプ";
   const url = location.origin + location.pathname + "?r=" + room.code;
   const humans = room.players.filter(p => !p.isBot).length;
-  app.innerHTML = `
+  paint(`
     <div class="backrow"><button class="backbtn" id="lobbyback" aria-label="トップへ戻る">‹</button></div>
     <div class="roombanner" data-once="banner:${esc(room.code)}"><span class="dec">🎉</span><span class="dec">🎈</span><span class="dec">✨</span><span class="dec">🎊</span><span class="dec">⭐️</span><span class="dec">🎈</span>
       <b>${isHost ? "部屋を作ったよ！" : "部屋に入ったよ！"}</b><small>${isHost ? "みんなを呼ぼう。QR か URL で入れます" : "親が遊びを選ぶのを待とう"}</small></div>
     <div class="card center">
       <div class="sub">部屋の番号</div><div class="code">${esc(room.code)}</div>
-      <div class="qrframe"><span>✨</span><span>⭐️</span><span>💫</span><span>✨</span><div id="qr"></div></div>
+      <div class="qrframe"><span>✨</span><span>⭐️</span><span>💫</span><span>✨</span><div id="qr" data-keep="${esc(room.code)}"></div></div>
       <p class="sub">カメラで QR を読むか、URL を送ってね</p>
       <button class="btn ghost" id="share">URL を送る</button>
       <button class="btn ghost" id="copy">URL をコピー</button>
@@ -606,8 +630,8 @@ function renderLobby(room) {
       <div class="card row">${g ? thumb(g.key) : ""}<div><b>${esc(g?.name ?? "")}</b><p class="sub">${esc(g?.note ?? "")}</p></div></div>
       <p class="wait">親が遊びを選んで「はじめる」を押すのを待っています…</p>
       <p class="center"><button class="quitbtn small" id="leavelobby">部屋を抜ける</button></p>`}
-    ${noticeBar()}`;
-  try { const q = qrcode(0, "M"); q.addData(url); q.make(); document.getElementById("qr").innerHTML = q.createSvgTag({ cellSize: 5, margin: 2 }); } catch {}
+    ${noticeBar()}`);
+  const qrBox = document.getElementById("qr"); if (qrBox && !qrBox.firstChild) try { const q = qrcode(0, "M"); q.addData(url); q.make(); qrBox.innerHTML = q.createSvgTag({ cellSize: 5, margin: 2 }); } catch {}
   document.getElementById("copy").onclick = async () => {
     try { await navigator.clipboard.writeText(url); showNotice("URL をコピーしました"); }
     catch { const t = document.createElement("textarea"); t.value = url; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); showNotice("URL をコピーしました"); } catch { showNotice(url); } t.remove(); }
@@ -670,7 +694,7 @@ function renderTable(s) {
   let body;
   if (v.party) body = partyHTML(v, room, isHost);
   else body = renderCards(v, room, { act, isHost, me: myId(), esc, face, reach: id => reachBadgeHTML(v, id) });
-  app.innerHTML = top + body + overHTML(v, room, isHost) + noticeBar();
+  paint(top + body + overHTML(v, room, isHost) + noticeBar());
   const q = document.getElementById("quit"); if (q) q.onclick = () => host.backToLobby();
   const rb = document.getElementById("rulesbtn"); if (rb) rb.onclick = () => showRuleSheet(v.game, room);
   const lg = document.getElementById("leavegame"); if (lg) lg.onclick = confirmLeave;
