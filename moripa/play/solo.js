@@ -2,6 +2,7 @@
 // Web 版は、お題くじ・変顔のお題を元の形に戻す（12/2 モリオ「恋愛や飲み会要素は復活」「1台で遊ぶに入ってた遊びも入れる」）
 "use strict";
 import { PENALTIES, FACES, POSES } from "./solo_data.js";
+import { RULES } from "./rules_data.js";
 
 const app = () => document.getElementById("app");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -81,16 +82,57 @@ function nextMyOdai() {
 
 // ---------- 画面の部品 ----------
 const header = (title, backTo = "menu") => `<div class="bar"><button class="mini wide" data-go="${backTo}">‹ もどる</button><b class="grow center">${esc(title)}</b><span style="width:60px"></span></div>`;
+/// はじめの説明（アプリの GameIntro）：ルールの絵を左右にめくる → 「負けた人は…」の帯 → はじめる！
 function intro(emoji, title, how, rules) {
-  return `<div class="spot good" id="intro"><div class="sbig">${emoji}</div><div class="stitle">${esc(title)}</div>
-    ${rules ? `<img src="assets/rules/${rules}.png" alt="" style="width:150px;border-radius:20px;background:#fff">` : ""}
-    <div class="ssub">${esc(how).replace(/\n/g, "<br>")}</div>
-    <div class="ssub" style="font-weight:900">負けた人は…お題タイム！<br>何が来るかはお楽しみ。写真か動画を撮られる！</div>
-    <button class="btn" id="go" style="max-width:320px">はじめる</button></div>`;
+  const cards = (RULES[rules] || []).filter(c => c[2] === "always");
+  return `<div class="intro" id="intro">
+    <div class="intro-title">${esc(title)}</div>
+    ${cards.length ? `<div class="rulecards">${cards.map(([img, text], i) => `<figure class="rulecard"><img src="assets/rules/full/${img}.png" alt=""><figcaption><b>${i + 1}</b>${esc(text)}</figcaption></figure>`).join("")}</div>
+      <div class="dots">${cards.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div>` : `<div class="sbig">${emoji}</div><p class="sub center">${esc(how).replace(/\n/g, "<br>")}</p>`}
+    <div class="penaltybox"><small>負けた人は…</small><div class="pe">🎲</div><b>何が来るかはお楽しみ！<br>写真か動画を撮られる！</b></div>
+    <button class="btn" id="go">はじめる！</button></div>`;
+}
+/// ルールの絵のめくり（点の印を合わせる）
+function bindRuleCards() {
+  const rc = document.querySelector(".rulecards"); if (!rc) return;
+  rc.onscroll = () => { const i = Math.round(rc.scrollLeft / rc.clientWidth); document.querySelectorAll(".dots i").forEach((d, k) => d.classList.toggle("on", k === i)); };
 }
 function passCurtain(text, done) {
-  const d = document.createElement("div"); d.className = "spot good"; d.innerHTML = `<div class="sbig">🤲</div><div class="stitle">${esc(text)}</div><div class="ssub">受け取ったらタップ</div>`;
-  d.onclick = () => { d.remove(); done(); }; app().appendChild(d);
+  const d = document.createElement("div"); d.className = "passcurtain";
+  d.innerHTML = `<div style="font-size:54px">📱➡️🙂</div><div class="stitle">${esc(text)}</div><button class="btn">受け取った！</button>`;
+  d.querySelector("button").onclick = () => { d.remove(); done(); }; app().appendChild(d);
+}
+/// 風船が割れた瞬間（アプリの BangView）：白い光 → 粉の煙・破片 → BANG!、画面がゆれる
+function bang() {
+  const d = document.createElement("div"); d.className = "bangview";
+  d.innerHTML = [...Array(14).keys()].map(i => { const a = i / 14 * 2 * Math.PI; return `<span class="smoke" style="--x:${Math.cos(a) * 170}px;--y:${Math.sin(a) * 220}px"></span>`; }).join("")
+    + [...Array(12).keys()].map(i => { const a = i / 12 * 2 * Math.PI + 0.3; return `<span class="shard" style="--x:${Math.cos(a) * 260}px;--y:${Math.sin(a) * 340 + 80}px;--r:${i * 80}deg"></span>`; }).join("")
+    + `<div class="bangtext"><b>BANG!</b><div>割れた！</div></div>`;
+  document.body.appendChild(d); buzz([60, 60, 60, 60, 60]);
+  setTimeout(() => d.remove(), 3800);
+}
+/// 空気入れと風船（アプリの BalloonPump を SVG で。大きさは押した回数だけで決まる）
+function pumpSVG(pumps, burst, shaking, down) {
+  const w = 360, h = 420, ink = "#3A3350", pumpH = Math.min(230, h * 0.48), x = w * 0.25, foot = h - 8, barrel = pumpH * 0.58, travel = pumpH * 0.2;
+  const rod = pumpH * 0.28 - (down ? travel : 0), top = foot - 20 - barrel, kx = w * 0.69, ky = top - 4;
+  const maxD = Math.min(w * 0.68, ky - 6), dd = 50 + (maxD - 50) * Math.min(1, pumps / 26), bw = dd * 0.86, rot = shaking ? (pumps % 2 === 0 ? 5 : -5) : 0;
+  const hw = Math.min(150, w * 0.42), pw = Math.min(160, w * 0.46);
+  return `<svg viewBox="0 0 ${w} ${h}" class="pumpsvg">
+    <defs><radialGradient id="bal" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#FF8FA3"/><stop offset="1" stop-color="#E5304E"/></radialGradient>
+      <linearGradient id="rodg" x1="0" x2="1"><stop offset="0" stop-color="#ebebeb"/><stop offset="1" stop-color="#999"/></linearGradient>
+      <linearGradient id="barg" x1="0" x2="1"><stop offset="0" stop-color="#8FD8FF"/><stop offset=".5" stop-color="#3E8EF0"/><stop offset="1" stop-color="#2A62C4"/></linearGradient></defs>
+    <path d="M${x + 30},${foot - 34} C${w * 0.62},${foot + 6} ${kx + 34},${ky + 90} ${kx},${ky}" fill="none" stroke="${ink}" stroke-width="11" stroke-linecap="round"/>
+    ${burst ? "" : `<g class="balloon2" style="transform-origin:${kx}px ${ky - 4}px;transform:rotate(${rot}deg)">
+      <ellipse cx="${kx}" cy="${ky - dd / 2 - 4}" rx="${bw / 2}" ry="${dd / 2}" fill="url(#bal)" stroke="${ink}" stroke-width="4"/>
+      <ellipse cx="${kx - dd * 0.2}" cy="${ky - dd / 2 - 4 - dd * 0.24}" rx="${dd * 0.07}" ry="${dd * 0.12}" fill="#fff" opacity=".7" transform="rotate(35 ${kx - dd * 0.2} ${ky - dd / 2 - 4 - dd * 0.24})"/></g>
+      <rect x="${kx - 12}" y="${ky - 8}" width="24" height="12" rx="6" fill="#E5304E" stroke="${ink}" stroke-width="3"/>`}
+    <g class="handle ${down ? "down" : ""}"><rect x="${x - 8}" y="${top - rod}" width="16" height="${rod + 12}" fill="url(#rodg)" stroke="${ink}" stroke-width="3"/>
+      <rect x="${x - hw / 2}" y="${top - rod - 31}" width="${hw}" height="34" rx="17" fill="#FF5E94" stroke="${ink}" stroke-width="4"/></g>
+    <rect x="${x - 35}" y="${top}" width="70" height="${barrel}" rx="14" fill="url(#barg)" stroke="${ink}" stroke-width="4"/>
+    <rect x="${x - 43}" y="${top - 6}" width="86" height="16" rx="8" fill="${ink}"/>
+    <rect x="${x - pw / 2}" y="${foot - 22}" width="${pw}" height="22" rx="9" fill="#6B6385" stroke="${ink}" stroke-width="4"/>
+    ${down ? `<text x="${w * 0.56}" y="${foot - 62}" class="shu">シュッ！</text>` : ""}
+    ${pumps === 0 ? `<text x="${w / 2}" y="28" class="hint">ポンプを押してね</text>` : ""}</svg>`;
 }
 /// 負けた人：暗転して「お題タイム」→ カメラ
 function toPenalty(again) {
@@ -132,34 +174,30 @@ function menu(toolsOnly = false) {
 // ---------- ふくらむフーセン ----------
 function balloon() {
   setBg("balloon");
-  let limit = rint(6, 26), pumps = 0, mine = 0, burst = false, started = false;
+  let limit = rint(6, 26), pumps = 0, mine = 0, burst = false, started = false, down = false;
   const draw = () => {
-    const size = 70 + pumps * 9, shaking = pumps > limit * 2 / 3;
     app().innerHTML = `${header("ふくらむフーセン")}
-      <p class="sub center">この番：${mine}回</p>
-      <div class="stage" id="pumpzone">
-        ${burst ? `<div class="bang" style="font-size:${size}px">💥</div>` : `<div class="balloon ${shaking ? "shake" : ""}" style="width:${size}px;height:${size * 1.15}px"></div><div class="string"></div>`}
-        <div class="pump"><div class="handle" id="handle"></div><div class="body">ポンプ</div></div>
-      </div>
-      ${burst ? `<div class="card center"><div class="stitle">割れた！</div><p class="sub">いま持っている人の負け</p><button class="btn" id="photo">もう一度撮る 📸</button><button class="btn ghost" id="again">もう1回</button></div>`
-        : `<button class="btn big" id="pump">押す！</button><button class="btn ghost" id="pass" ${mine ? "" : "disabled"}>次の人へ渡す</button>`}
+      <p class="sub center" style="font-weight:800">この番：${mine}回</p>
+      <div class="pumpzone" id="pumpzone">${pumpSVG(pumps, burst, pumps > limit * 2 / 3, down)}</div>
+      ${burst ? `<div class="burstcard"><div style="font-size:90px">💥</div><div class="stitle">割れた！</div><p class="sub">いま持っている人の負け</p><button class="btn" id="photo">もう一度撮る 📸</button><button class="btn ghost" id="again">もう1回</button></div>`
+        : `<button class="btn ghost pass" id="pass" ${mine ? "" : "disabled"}>👉 次の人へ渡す</button>`}
       ${started ? "" : intro("🎈", "ふくらむフーセン", "自分の番で好きなだけポンプを押して、次の人へ。\nいつ割れるかは、だれにも分からない。", "balloon")}`;
     bind();
   };
   const press = () => {
     if (burst || !started) return;
     pumps++; mine++; Jingle.pump(); buzz(pumps > limit * 2 / 3 ? 40 : 15);
-    const h = document.getElementById("handle"); if (h) { h.classList.add("down"); setTimeout(() => h.classList.remove("down"), 120); }
-    if (pumps >= limit) { burst = true; Jingle.pop(); buzz([100, 50, 200]); draw(); setTimeout(() => toPenalty(), 2200); return; }
-    draw();
+    if (pumps >= limit) { burst = true; Jingle.pop(); bang(); draw(); setTimeout(() => toPenalty(), 3000); return; }
+    down = true; draw(); setTimeout(() => { down = false; draw(); }, 140);
   };
   const bind = () => {
     const on = (id, f) => { const e = document.getElementById(id); if (e) e.onclick = f; };
     on("go", () => { started = true; audio(); draw(); });
-    on("pump", press); on("pumpzone", press);
+    on("pumpzone", press);
     on("pass", () => { if (!mine) return; mine = 0; passCurtain("次の人に渡してね", draw); });
     on("photo", () => toPenalty());
     on("again", () => { limit = rint(6, 26); pumps = 0; mine = 0; burst = false; draw(); });
+    bindRuleCards();
     app().querySelectorAll("[data-go]").forEach(b => b.onclick = () => b.dataset.go === "top" ? openSolo.back() : openSolo(b.dataset.go));
   };
   draw();
@@ -181,6 +219,7 @@ function sleepy() {
         : `<button class="btn big blue" id="pat" ${mine >= 3 || fuss === "cry" ? "disabled" : ""}>なでる</button><button class="btn ghost" id="pass" ${mine && fuss !== "cry" ? "" : "disabled"}>次の人へ渡す</button>`}
       ${started ? "" : intro("👶", "おこしちゃダメ", "自分の番で1〜3回なでて、そっと次の人へ。\nスマホを揺らしても起きちゃうよ。", "sleepy")}`;
     const on = (id, f) => { const e = document.getElementById(id); if (e) e.onclick = f; };
+    bindRuleCards();
     on("go", async () => { await askMotion(); started = true; audio(); draw(); heart(); });
     on("pat", pat);
     on("pass", () => { if (!mine || fuss === "cry") return; mine = 0; passCurtain("起こさないように、そっと渡してね", draw); });
@@ -242,6 +281,7 @@ function tower() {
       ${started ? "" : intro("🧱", "ぐらぐらタワー", "自分の番で、動くブロックをねらって1つ落とす。\nずれがたまると崩れるよ。", "tower")}`;
     paint();
     const on = (id, f) => { const e = document.getElementById(id); if (e) e.onclick = f; };
+    bindRuleCards();
     on("go", async () => { await askMotion(); started = true; swingStart = performance.now(); draw(); });
     on("drop", drop); on("stage", drop);
     on("pass", () => { if (!placed) return; passCurtain("そーっと渡してね", () => { placed = false; swingStart = performance.now() - Math.random() * period() * 1000; draw(); }); });
@@ -494,9 +534,17 @@ async function camera(k, again) {
       }, 1500);
     });
   }
+  /// 読み上げや音が鳴ると、iPhone の Safari はカメラの映像を止めることがある（12/2 モリオ「カウントダウンのタイミングで暗くなる」）。止まったらすぐ動かし直す
+  function keepPlaying() {
+    const v = wrap.querySelector("#cv"); if (!v) return;
+    v.onpause = () => { if (document.body.contains(v)) v.play().catch(() => {}); };
+    let n = 0; const t = setInterval(() => { if (!document.body.contains(v) || n++ > 40) { clearInterval(t); return; } if (v.paused) v.play().catch(() => {}); }, 150);
+  }
   function countdown() {
     const bottom = wrap.querySelector(".cambottom"); wrap.querySelector(".camframe").textContent = k.text;
+    keepPlaying();
     speak(label + "　3、2、1");
+    setTimeout(keepPlaying, 300);
     let n = 3; bottom.innerHTML = `<div class="sbig">${n}</div>`;
     const t = setInterval(() => { n--; if (n > 0) { bottom.innerHTML = `<div class="sbig">${n}</div>`; return; } clearInterval(t); movie ? record() : snap(); }, 1000);
   }

@@ -162,6 +162,34 @@
   .camtop { position: absolute; top: 12px; right: 12px; display: flex; gap: 8px; } .cambottom { position: absolute; left: 0; right: 0; bottom: 24px; text-align: center; padding: 0 20px; }
   .cammsg { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 24px; text-align: center; background: linear-gradient(180deg, #ff4f8bf2, #9b5cf6f2); }
   .cammsg .btn { max-width: 320px; } .shot { max-width: 100%; max-height: 60vh; border-radius: 16px; }
+  /* アプリの GameIntro・BalloonPump・BangView・PassCurtain */
+  .intro { position: fixed; inset: 0; z-index: 40; overflow-y: auto; background: color-mix(in srgb, var(--bg) 96%, transparent); display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 28px 24px; }
+  .intro-title { font-size: 28px; font-weight: 900; }
+  .rulecards { display: flex; width: min(100%, 420px); overflow-x: auto; scroll-snap-type: x mandatory; gap: 0; scrollbar-width: none; } .rulecards::-webkit-scrollbar { display: none; }
+  .rulecard { flex: 0 0 100%; scroll-snap-align: center; margin: 0; text-align: center; }
+  .rulecard img { height: 180px; width: 180px; object-fit: contain; background: #fff; border-radius: 24px; }
+  .rulecard figcaption { margin-top: 10px; font-weight: 800; font-size: 16px; line-height: 1.5; padding: 0 12px; } .rulecard figcaption b { display: inline-flex; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: var(--on-accent); align-items: center; justify-content: center; font-size: 13px; margin-right: 6px; }
+  .dots { display: flex; gap: 6px; } .dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); } .dots i.on { background: var(--accent); }
+  .penaltybox { width: min(100%, 420px); text-align: center; color: #fff; padding: 20px; border-radius: 24px; background: linear-gradient(135deg, #FF5E94, #A88BFF); }
+  .penaltybox small { font-weight: 800; opacity: .9; } .penaltybox .pe { font-size: 54px; } .penaltybox b { font-size: 20px; line-height: 1.5; }
+  .intro .btn { max-width: 420px; }
+  .pumpzone { width: 100%; max-width: 420px; margin: 0 auto; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+  .pumpsvg { width: 100%; height: auto; display: block; } .pumpsvg .balloon2 { transition: transform .12s; }
+  .pumpsvg .handle { transition: transform .12s; } .pumpsvg .shu { font-size: 24px; font-weight: 900; fill: var(--sub); text-anchor: middle; } .pumpsvg .hint { font-size: 18px; font-weight: 900; fill: var(--sub); text-anchor: middle; }
+  .btn.pass::before { content: ""; }
+  .burstcard { position: fixed; inset: 0; z-index: 30; background: #fff; color: #3A3350; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 24px; } .burstcard .btn { max-width: 320px; } .burstcard .btn.ghost { color: #3A3350; }
+  .bangview { position: fixed; inset: 0; z-index: 70; background: #fff; overflow: hidden; display: flex; align-items: center; justify-content: center; animation: bshake .5s ease-out, bfade 3.8s forwards; pointer-events: none; }
+  @keyframes bshake { 0%, 100% { transform: none; } 15% { transform: translateX(14px); } 30% { transform: translateX(-12px); } 45% { transform: translateX(9px); } 60% { transform: translateX(-6px); } 80% { transform: translateX(3px); } }
+  @keyframes bfade { 0%, 85% { opacity: 1; } 100% { opacity: 0; } }
+  .bangview .smoke { position: absolute; width: 140px; height: 140px; border-radius: 50%; background: #fff; filter: blur(18px); box-shadow: 0 0 20px #8884; animation: smoke .6s cubic-bezier(.2,.9,.3,1.2) forwards; }
+  @keyframes smoke { from { transform: translate(0, 0) scale(.2); } to { transform: translate(var(--x), var(--y)) scale(1.6); } }
+  .bangview .shard { position: absolute; width: 18px; height: 30px; border-radius: 4px; background: #E5304E; opacity: 0; animation: shard .7s ease-out forwards; }
+  @keyframes shard { to { transform: translate(var(--x), var(--y)) rotate(var(--r)); opacity: .9; } }
+  .bangtext { position: relative; text-align: center; animation: bpop .5s cubic-bezier(.3,1.6,.5,1) forwards; }
+  .bangtext b { display: block; font-family: "M PLUS Rounded 1c", sans-serif; font-size: 96px; font-weight: 900; background: linear-gradient(#FF4D6D, #FF9F40); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(4px 4px 0 #0004); }
+  .bangtext div { font-size: 30px; font-weight: 900; color: #3A3350; }
+  @keyframes bpop { from { transform: scale(.2) rotate(0); } to { transform: scale(1) rotate(-8deg); } }
+  .passcurtain { position: fixed; inset: 0; z-index: 45; background: color-mix(in srgb, var(--bg) 97%, transparent); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 24px; text-align: center; } .passcurtain .btn { max-width: 320px; }
 </style>
 </head>
 <body>
