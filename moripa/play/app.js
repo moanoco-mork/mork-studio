@@ -262,8 +262,33 @@ function setBackground(v) {
 }
 const noticeBar = () => (notice ? `<div class="toast">${esc(notice)}</div>` : "") + (screen.reconnecting ? `<div class="toast">つなぎ直しています…</div>` : "");
 
+// ---------- 遊び方（初めて開いたときだけ。アプリの GuideView と同じ形。12/2 モリオ「サイトを開いた時に、遊び方を出す」） ----------
+const GUIDE = [
+  ["その場のみんなの\nスマホで遊ぶ", "アプリはいりません。\nスマホでもパソコンでも、URL を開くだけ", ""],
+  ["1人が「部屋を作る」\nみんなは QR で入る", "QR を読むか、送られた URL を開けば\n同じ部屋に入れます", ""],
+  ["遊びを選んで\n「はじめる」", "司会はおまかせ。\nみんなは遊ぶだけ", "ひとりで試すなら「練習用の仮の人」を足してね。\n知らない人と遊ぶなら「みんなと遊ぶ」"],
+];
+function showGuide() {
+  const d = document.createElement("div"); d.className = "guide"; let page = 0;
+  const draw = () => {
+    d.innerHTML = `<div class="gskip">${page < GUIDE.length - 1 ? `<button id="gskip">スキップ</button>` : ""}</div>
+      <div class="gslides" id="gslides">${GUIDE.map(([t, l, n], i) => `<section class="gslide"><h2>${esc(t).replace(/\n/g, "<br>")}</h2><p class="glead">${esc(l).replace(/\n/g, "<br>")}</p>
+        <div class="gimg"><img src="assets/guide/guide_${i + 1}.jpg" alt=""></div>${n ? `<p class="gnote">${esc(n).replace(/\n/g, "<br>")}</p>` : ""}</section>`).join("")}</div>
+      <div class="gdots">${GUIDE.map((_, i) => `<i class="${i === page ? "on" : ""}"></i>`).join("")}</div>
+      <button class="gnext" id="gnext">${page < GUIDE.length - 1 ? "次へ" : "はじめる"}</button>`;
+    const sl = d.querySelector("#gslides"); sl.scrollLeft = page * sl.clientWidth;
+    sl.onscroll = () => { const p = Math.round(sl.scrollLeft / sl.clientWidth); if (p !== page) { page = p; d.querySelectorAll(".gdots i").forEach((x, k) => x.classList.toggle("on", k === page)); d.querySelector("#gnext").textContent = page < GUIDE.length - 1 ? "次へ" : "はじめる"; const sk = d.querySelector(".gskip"); sk.innerHTML = page < GUIDE.length - 1 ? `<button id="gskip">スキップ</button>` : ""; const b = d.querySelector("#gskip"); if (b) b.onclick = finish; } };
+    d.querySelector("#gnext").onclick = () => { if (page < GUIDE.length - 1) { page++; sl.scrollTo({ left: page * sl.clientWidth, behavior: "smooth" }); } else finish(); };
+    const b = d.querySelector("#gskip"); if (b) b.onclick = finish;
+  };
+  const finish = () => { store.set("moripa.guideShown", "1"); d.remove(); };
+  document.body.appendChild(d); draw();
+}
+
 function renderTop() {
   const code = (Q.get("r") || "").toUpperCase();
+  // 初めて開いた人に遊び方。部屋の QR・URL から来た人は、すぐ部屋に入れるよう出さない
+  if (!code && !Q.get("noguide") && !store.get("moripa.guideShown", "") && !document.querySelector(".guide")) setTimeout(showGuide, 50);
   app.innerHTML = `
     ${logo()}
     <p class="lead">その場のみんなのスマホで遊ぶパーティーゲーム。<br>アプリはいらない。URL を開くだけ。</p>
@@ -275,10 +300,12 @@ function renderTop() {
       <div class="row"><button class="btn ghost" id="solo">1台で遊ぶ<small>1台を回して遊ぶ・何人でも</small></button><button class="btn ghost" id="tools">道具<small>サイコロ・くじ・ルーレット</small></button></div>
       <div class="card"><div class="sub">部屋の番号（4文字）で入る</div>
         <div class="row"><input id="code" type="text" maxlength="4" placeholder="ABCD" autocapitalize="characters"><button class="btn ghost small" id="join">入る</button></div></div>`}
+    <p class="center"><button class="linkbtn" id="howto">📖 遊び方</button></p>
     <p class="note">部屋を作った人のスマホが進行役です。遊んでいる間は画面を閉じないでね。<br>ネットが必要です。</p>
     <p class="note">遊びのやりとりは、つなぐためだけの中継（Cloudflare）を通ります。中継は中身を保存しません。名前・答え・絵は、その部屋の人にだけ届き、遊び終われば残りません。アカウント登録も広告もありません。<br>© MORK STUDIO</p>`;
   const nameOf = () => { const i = document.getElementById("name"), n = i.value.trim(); if (!n) { i.focus(); i.classList.add("need"); return null; } store.set("moripa.name", n); return n; };
   const backTop = () => { screen = { phase: "top" }; render(); };
+  document.getElementById("howto").onclick = showGuide;
   const on = document.getElementById("online"); if (on) on.onclick = () => { screen = { phase: "match" }; render(); };
   const so = document.getElementById("solo"); if (so) so.onclick = () => { screen = { phase: "solo" }; openSolo("menu", backTop); };
   const to = document.getElementById("tools"); if (to) to.onclick = () => { screen = { phase: "solo" }; openSolo("tools", backTop); };

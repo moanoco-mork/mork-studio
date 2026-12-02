@@ -190,6 +190,18 @@
   .bangtext div { font-size: 30px; font-weight: 900; color: #3A3350; }
   @keyframes bpop { from { transform: scale(.2) rotate(0); } to { transform: scale(1) rotate(-8deg); } }
   .passcurtain { position: fixed; inset: 0; z-index: 45; background: color-mix(in srgb, var(--bg) 97%, transparent); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 24px; text-align: center; } .passcurtain .btn { max-width: 320px; }
+  /* 遊び方（アプリの GuideView） */
+  .guide { position: fixed; inset: 0; z-index: 90; display: flex; flex-direction: column; background: linear-gradient(180deg, #FFF2F7, #EDE6FF); color: #3A3350; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+  .gskip { height: 44px; display: flex; justify-content: flex-end; align-items: center; padding: 0 22px; } .gskip button { border: 0; background: none; font: inherit; font-weight: 800; font-size: 16px; color: #7333C7; cursor: pointer; }
+  .gslides { flex: 1; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; min-height: 0; } .gslides::-webkit-scrollbar { display: none; }
+  .gslide { flex: 0 0 100%; scroll-snap-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 6px 20px; min-height: 0; text-align: center; }
+  .gslide h2 { color: #7333C7; font-size: 28px; font-weight: 900; margin: 4px 0 0; line-height: 1.35; }
+  .glead { color: #0008; font-weight: 800; font-size: 15px; margin: 0; line-height: 1.6; }
+  .gimg { flex: 1; min-height: 0; display: flex; align-items: center; } .gimg img { max-height: 100%; max-width: min(100%, 300px); border-radius: 20px; border: 5px solid #000; box-shadow: 0 5px 14px #7333C740; }
+  .gnote { color: #7333C7cc; font-weight: 800; font-size: 13px; margin: 0; line-height: 1.6; }
+  .gdots { display: flex; justify-content: center; gap: 8px; padding: 12px 0; } .gdots i { width: 8px; height: 8px; border-radius: 4px; background: #7333C740; transition: width .2s; } .gdots i.on { width: 22px; background: #ED4D9E; }
+  .gnext { align-self: center; width: calc(min(100%, 480px) - 64px); margin: 0 0 16px; padding: 16px; border: 0; border-radius: 999px; font: inherit; font-size: 20px; font-weight: 900; color: #fff; background: linear-gradient(90deg, #7333C7, #8C40D9); cursor: pointer; }
+  .linkbtn { border: 0; background: none; font: inherit; font-weight: 800; color: var(--accent); cursor: pointer; font-size: 15px; }
 </style>
 </head>
 <body>
