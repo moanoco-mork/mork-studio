@@ -218,7 +218,10 @@
   .homelogo img { width: 100%; max-width: 520px; height: auto; display: block; } .tagline { color: var(--sub); font-weight: 700; font-size: 14px; margin: 4px 0 6px; }
   .chips.left { justify-content: flex-start; } .chips span { font-size: 11px; }
   .namecard { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px; margin: 12px 0; } .namecard .face { margin: 0; }
-  .namecard input { border: 0; padding: 2px 0; font-size: 20px; font-weight: 900; background: transparent; } .namecard input:focus { outline: none; }
+  .namefield { display: block; cursor: text; }
+  .nameinput { display: flex; align-items: center; gap: 6px; margin-top: 4px; padding: 6px 12px; border-radius: 12px; border: 2px dashed var(--line); background: color-mix(in srgb, var(--bg) 35%, transparent); color: var(--sub); transition: border-color .15s, background .15s; }
+  .nameinput:focus-within { border-style: solid; border-color: var(--accent); background: color-mix(in srgb, var(--bg) 55%, transparent); color: var(--accent); }
+  .namecard input { flex: 1; min-width: 0; border: 0; padding: 2px 0; font-size: 20px; font-weight: 900; background: transparent; color: var(--text); } .namecard input:focus { outline: none; }
   .colors { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; } .colors .dot { width: 26px; height: 26px; border-radius: 50%; border: 0; cursor: pointer; outline: 3px solid transparent; outline-offset: 3px; } .colors .dot.on { outline-color: var(--text); }
   .btn { border-radius: 28px; min-height: 56px; } :root[data-theme="dark"] .btn { border-radius: 14px; }
   .btn.ghost { color: var(--text); background: var(--card); border: 1.5px solid var(--line); }

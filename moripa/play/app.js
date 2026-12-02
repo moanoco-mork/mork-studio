@@ -431,7 +431,7 @@ function renderTop() {
     <p class="tagline">アプリなしで、目の前のみんなと。</p>
     <div class="chips left"><span>URL を開くだけ</span><span>16人までつながる</span><span>ルールは絵で</span></div>
     <div class="namecard">
-      <div class="row">${face({ name: name || "？", color: myColor }, 46)}<div class="grow"><small class="sub">あなたの名前</small><input id="name" type="text" maxlength="10" placeholder="名前" value="${esc(name)}"></div><span class="sub">✏️</span></div>
+      <div class="row">${face({ name: name || "？", color: myColor }, 46)}<label class="grow namefield" for="name"><small class="sub">あなたの名前（押して変えられます）</small><span class="nameinput"><input id="name" type="text" maxlength="10" placeholder="名前を入れてね" value="${esc(name)}" autocomplete="nickname"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span></label></div>
       <div class="colors">${COLORS.map((c, i) => `<button class="dot ${i === myColor ? "on" : ""}" data-color="${i}" style="background:${c}" aria-label="色 ${i + 1}"></button>`).join("")}</div>
     </div>
     ${code ? `<div class="card center"><div class="sub">入る部屋</div><div class="code">${esc(code)}</div><button class="btn" id="join">この部屋に入る</button></div>` : `
@@ -451,7 +451,7 @@ function renderTop() {
   const backTop = () => { screen = { phase: "top" }; render(); };
   const on = (id, f) => { const e = document.getElementById(id); if (e) e.onclick = f; };
   on("settings", showSettings); on("howto", showGuide);
-  document.getElementById("name").oninput = e => { store.set("moripa.name", e.target.value.trim()); };
+  document.getElementById("name").oninput = e => { const v = e.target.value.trim(); store.set("moripa.name", v); const f = app.querySelector(".namecard .face"); if (f) f.textContent = v.slice(0, 1) || "？"; };
   app.querySelectorAll("[data-color]").forEach(b => b.onclick = () => { store.set("moripa.color", b.dataset.color); render(); });
   on("joinopen", () => { document.getElementById("joinbox").classList.toggle("hidden"); document.getElementById("code").focus(); });
   on("online", () => { screen = { phase: "match" }; render(); });
