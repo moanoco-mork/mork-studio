@@ -100,11 +100,13 @@ export function soundOn() {
 export function setSound(on) {
   try { localStorage.setItem("moripa.sound", on ? "1" : "0"); } catch {}
   if (!on) { try { speechSynthesis.cancel(); } catch {} try { AC?.suspend(); } catch {} } else { try { AC?.resume(); } catch {} }
-  if (hasDOM) document.querySelectorAll("[data-snd]").forEach(b => { b.textContent = on ? "🔊" : "🔇"; b.setAttribute("aria-label", on ? "音を消す" : "音を出す"); });
+  if (hasDOM) document.querySelectorAll("[data-snd]").forEach(b => { b.innerHTML = spkSVG(on); b.classList.toggle("off", !on); b.setAttribute("aria-label", on ? "音を消す" : "音を出す"); });
   if (hasDOM) dispatchEvent(new CustomEvent("moripa-sound", { detail: on }));
 }
 /// 音のオンオフのボタン（どの画面にも同じものを置く）
-export const soundBtnHTML = () => `<button class="sndbtn" data-snd aria-label="${soundOn() ? "音を消す" : "音を出す"}">${soundOn() ? "🔊" : "🔇"}</button>`;
+/// スピーカーの絵（線で描く。絵文字は端末で見た目がばらばらなので使わない）。消しているときは波の代わりに ×
+const spkSVG = on => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/>${on ? `<path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18.3 6.3a8 8 0 0 1 0 11.4"/>` : `<path d="M16 9.5l5 5M21 9.5l-5 5"/>`}</svg>`;
+export const soundBtnHTML = () => `<button class="sndbtn ${soundOn() ? "" : "off"}" data-snd aria-label="${soundOn() ? "音を消す" : "音を出す"}">${spkSVG(soundOn())}</button>`;
 if (hasDOM) addEventListener("click", e => { const b = e.target.closest?.("[data-snd]"); if (b) { e.preventDefault(); setSound(!soundOn()); } }, true);
 function ac() {
   try {

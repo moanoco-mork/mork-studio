@@ -14,7 +14,7 @@ export const GAMES = [
   { key: "pageone", name: "ページワン", note: "同じマークか同じ数を出す。残り1枚で「ページワン！」", category: "トランプ", min: 2, max: 8, bots: true, botLevels: true, emoji: "1️⃣" },
   { key: "sevenbridge", name: "セブンブリッジ", note: "取って、役を出して、1枚捨てる。7は1枚でも役", category: "トランプ", min: 2, max: 6, bots: true, botLevels: true, emoji: "7️⃣" },
   { key: "babanuki", name: "ババ抜き", note: "隣の人から1枚ずつ引く。最後にジョーカーを持っていた人の負け", category: "トランプ", min: 2, max: 8, bots: true, botLevels: false, emoji: "🃏" },
-  { key: "werewolf", name: "人狼", note: "役職は自分だけに。夜はこっそり、昼は話し合い。進行はアプリ", category: "しゃべる", min: 4, max: 8, bots: false, emoji: "🐺" },
+  { key: "werewolf", name: "人狼", note: "役職は自分だけに。夜はこっそり、昼は話し合い。進行はアプリ", category: "しゃべる", min: 4, max: 12, bots: false, emoji: "🐺" },
   { key: "price", name: "ひみつのお値段", note: "立場になりきって値段をつけ、だれがどの立場か当てる", category: "しゃべる", min: 3, max: 16, bots: false, emoji: "💴" },
   { key: "sync", name: "以心伝心", note: "お題に全員でこっそり答えて、せーので開く。そろうほど点", category: "しゃべる", min: 3, max: 16, bots: false, emoji: "🫶" },
   { key: "story", name: "いつどこで", note: "いつ・どこで・だれが・なにをしたを別々に書いて、へんな文に", category: "しゃべる", min: 3, max: 16, bots: false, emoji: "📜" },
