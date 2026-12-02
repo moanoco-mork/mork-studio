@@ -1,0 +1,537 @@
+// もりパ Web 版（12/2 モリオ「全部移して」「全部繋いだパッケージとして出す。もりパとして」）
+// 部屋を作った人（親）のブラウザが遊びを進め、Cloudflare の中継（relay/）でみんなとつなぐ。中継は遊びの中身を持たない。
+"use strict";
+import { GAMES, CATEGORIES, gamesIn, info as gameInfo, gameName, people, makeGame, cannotStart, ORDERLESS } from "./core/games.js";
+import { fakeAction, fakeDelay } from "./core/fake.js";
+import { RNG, Sketch, tokenOf, starterFor, cardLabel, isRed, SUITS } from "./core/common.js";
+import { Werewolf } from "./core/party_werewolf.js";
+import { renderCards, DAIFUGO_RULE_LABELS, defaultDaifugoRules } from "./cards_ui.js";
+import { openSolo } from "./solo.js";
+
+const MAX_PLAYERS = 8;
+const COLORS = ["#FF7FAA", "#A88BFF", "#5FD3B0", "#FFA94D", "#5DB8FF", "#F2C94C", "#FF5E6C", "#34C3C9"];   // アプリと同じ（Theme.playerColors）
+const INK = ["#2B2540", "#FF4D6D", "#3D8BFF", "#FFFFFF", "#8B5A2B", "#FFC83D", "#34C26B", "#FF8A2B", "#FF9EC8", "#9B6BFF", "#9AA0A6"];
+const PALETTE = [0, 1, 2, 4, 5, 6, 7, 8, 9, 10];
+const ROLE_CARD = { "人狼": 1, "村人": 2, "占い師": 3, "霊媒師": 4, "騎士": 5, "狂人": 6 };
+const app = document.getElementById("app");
+const Q = new URLSearchParams(location.search);
+const FAST = Q.get("fast") === "1";   // 試し用：仮の人がすぐ答える
+
+// ---------- 小道具 ----------
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const nl = s => esc(s).replace(/\n/g, "<br>");
+const store = { get(k, d) { try { return localStorage.getItem(k) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+const newCode = () => Array.from({ length: 4 }, () => "ABCDEFGHJKLMNPQRSTUVWXYZ"[Math.floor(Math.random() * 24)]).join("");
+// その人の印。タブごと（同じタブなら読み込み直しても同じ＝つなぎ直しで同じ人として戻れる）
+const myKey = (() => { let k = ""; try { k = sessionStorage.getItem("moripa.pid") || ""; } catch {} if (!k) { k = "p" + Math.random().toString(36).slice(2, 10); try { sessionStorage.setItem("moripa.pid", k); } catch {} } return k; })();
+const face = (p, size = 46) => `<div class="face" style="width:${size}px;height:${size}px;font-size:${size * .43}px;background:${COLORS[(p?.color ?? 0) % 8]}">${esc((p?.name || "?").slice(0, 1))}</div>`;
+let wakeLock = null;
+async function keepAwake() { try { if ("wakeLock" in navigator && !wakeLock) { wakeLock = await navigator.wakeLock.request("screen"); wakeLock.addEventListener("release", () => { wakeLock = null; }); } } catch {} }
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && (host || guest)) keepAwake(); });
+
+// ---------- 中継 ----------
+const RELAY = Q.get("relay") || (/^(127\.0\.0\.1|localhost)$/.test(location.hostname) ? "ws://127.0.0.1:8787" : "wss://moripa-relay.moripa-relay.workers.dev");
+const openSocket = (code, role) => new WebSocket(`${RELAY}/room/${code}?role=${role}`);
+/// 知らない人と遊ぶときの名前（自動。12/2 モリオ）
+const ADJ = ["はやい", "ねむい", "ふしぎな", "げんきな", "まじめな", "のんびり", "きらきら", "もふもふ", "つよい", "やさしい", "ゆかいな", "しずかな"];
+const ANIMAL = ["ペンギン", "パンダ", "ラッコ", "コアラ", "カメ", "ウサギ", "キツネ", "タヌキ", "アザラシ", "フクロウ", "カエル", "ハムスター"];
+const autoName = () => ADJ[Math.floor(Math.random() * ADJ.length)] + ANIMAL[Math.floor(Math.random() * ANIMAL.length)];
+
+// ---------- 親（部屋を作った人） ----------
+let host = null, guest = null;
+let screen = { phase: "top" };   // いま見せている物：top / connecting / error / lobby / table
+let notice = "", noticeTimer = null;
+function showNotice(s) { notice = s; clearTimeout(noticeTimer); noticeTimer = setTimeout(() => { notice = ""; render(); }, 3500); render(); }
+
+class Host {
+  constructor(name, match = null) {
+    this.match = match;   // オンライン対戦：{ game, humans, size }
+    this.code = match ? match.code : newCode(); this.me = { id: myKey, name, color: 0, isBot: false, botLevel: 2 };
+    this.players = [this.me]; this.sock = {};   // pid → 中継の id
+    this.gameKey = "daifugo"; this.game = null; this.lastRanking = null; this.lastStarter = null; this.botLevel = 2;
+    this.opts = { daifugo: defaultDaifugoRules(), werewolf: Werewolf.defaultRules(), matchRomance: true, contestTopics: [], orderRule: "loserFirst" };
+    this.timers = new Set(); this.fakePlans = {}; this.timerFor = null; this.tries = 0;
+    this.connect();
+  }
+  connect() {
+    const ws = this.ws = openSocket(this.code, "host"); let welcomed = false;
+    ws.onmessage = e => {
+      const m = JSON.parse(e.data);
+      if (m.t === "welcome") {
+        welcomed = true; this.relayId = m.id;
+        if (this.match) { this.gameKey = this.match.game; this.later(10000, () => this.matchStart()); }   // 来ない人がいても10秒で始める
+        this.broadcast(); this.matchReady();
+      }
+      else if (m.t === "data") this.receive(m.from, m.data);
+      else if (m.t === "close") this.left(m.from);
+    };
+    ws.onclose = () => {
+      if (!welcomed && this.tries++ < 3) { if (!this.match) this.code = newCode(); setTimeout(() => this.connect(), this.match ? 800 : 0); return; }   // 同じ番号の部屋があったら作り直す
+      error("部屋との接続が切れました。ネットをたしかめて、もう一度部屋を作ってね。");
+    };
+  }
+  send(sid, msg) { if (this.ws.readyState === 1) this.ws.send(JSON.stringify({ to: sid, msg })); }
+  pidOf(sid) { return Object.keys(this.sock).find(k => this.sock[k] === sid); }
+  receive(sid, m) {
+    if (m.t === "hello") {
+      const pid = String(m.pid || sid).slice(0, 40), name = String(m.name || "ゲスト").slice(0, 10);
+      const known = this.players.find(p => p.id === pid);
+      if (pid === this.me.id || (known && known.isBot)) { this.send(sid, { t: "notice", s: "この名前では入れません" }); return; }
+      if (!known) {
+        if (this.game) { this.send(sid, { t: "full", why: "いま遊んでいる最中です。終わるまで待ってね" }); return; }
+        if (this.players.length >= MAX_PLAYERS) { this.send(sid, { t: "full", why: "部屋がいっぱいです（8人まで）" }); return; }
+        const used = new Set(this.players.map(p => p.color));
+        this.players.push({ id: pid, name, color: [...COLORS.keys()].find(i => !used.has(i)) ?? 0, isBot: false, botLevel: 2 });
+      } else if (!this.game) known.name = name;
+      this.sock[pid] = sid; this.broadcast(); this.matchReady(); return;
+    }
+    const pid = this.pidOf(sid);
+    if (pid && m.t === "act") this.apply(m.a, pid);
+  }
+  left(sid) {
+    const pid = this.pidOf(sid); if (!pid) return;
+    delete this.sock[pid];
+    if (!this.game) { this.players = this.players.filter(p => p.id !== pid); this.broadcast(); }
+    else { const p = this.players.find(x => x.id === pid); if (p) showNotice(`${p.name} の接続が切れました（同じ画面を開き直すと戻れます）`); }
+  }
+  /// オンライン対戦：来るはずの人がそろったら始める
+  matchReady() { if (this.match && !this.game && this.players.filter(p => !p.isBot).length >= this.match.humans) this.matchStart(); }
+  matchStart() {
+    if (!this.match || this.game) return;
+    while (this.players.length < this.match.size) this.addBot();
+    this.start();
+  }
+  // 人の出入り（遊んでいないときだけ）
+  addBot() {
+    if (this.game || this.players.length >= MAX_PLAYERS) return;
+    const used = new Set(this.players.map(p => p.color)), n = this.players.filter(p => p.isBot).length + 1;
+    this.players.push({ id: "cpu-" + Math.random().toString(36).slice(2, 8), name: "CPU" + n, color: [...COLORS.keys()].find(i => !used.has(i)) ?? 0, isBot: true, botLevel: this.botLevel });
+    this.broadcast();
+  }
+  addFake() {
+    if (this.game || this.players.length >= MAX_PLAYERS) return;
+    const used = new Set(this.players.map(p => p.color)), names = ["みお", "そう", "ゆな", "けん", "りく", "あおい", "はる"];
+    const name = names.find(n => !this.players.some(p => p.name === n)) ?? "仮の人";
+    this.players.push({ id: "fake-" + Math.random().toString(36).slice(2, 8), name, color: [...COLORS.keys()].find(i => !used.has(i)) ?? 0, isBot: false, botLevel: 2, fake: true });
+    this.broadcast();
+  }
+  removeLast(pred) { if (this.game) return; const i = this.players.map(pred).lastIndexOf(true); if (i > 0) { this.players.splice(i, 1); this.broadcast(); } }
+  setGame(k) { if (this.game) return; if (k !== this.gameKey) this.lastRanking = null; this.gameKey = k; this.broadcast(); }
+  start() {
+    if (this.game) return;
+    const why = cannotStart(this.gameKey, this.players, this.opts.werewolf);
+    if (why) { showNotice(why); return; }
+    const rng = new RNG();
+    const starter = starterFor(this.gameKey === "daifugo" ? (this.opts.daifugo.diamond3 ? "diamond3" : this.opts.orderRule) : this.opts.orderRule,
+      this.players, this.lastRanking, this.lastStarter, {}, rng);
+    this.lastStarter = starter;
+    this.game = makeGame(this.gameKey, { players: this.players, host: this.me.id, starter, seed: rng.int(2 ** 31),
+      daifugo: this.opts.daifugo, werewolf: this.opts.werewolf, contestTopics: this.opts.contestTopics, matchRomance: this.opts.matchRomance, previousRanking: this.lastRanking });
+    this.starterNote = ORDERLESS.has(this.gameKey) ? "" : `${this.players.find(p => p.id === starter)?.name ?? ""} から！`;
+    this.fakePlans = {};
+    keepAwake(); this.broadcast();
+  }
+  backToLobby() { this.game = null; this.clearTimers(); this.fakePlans = {}; this.broadcast(); }
+  apply(a, pid) {
+    const g = this.game; if (!g || !a) return;
+    if (a.token !== undefined) { const v = g.view(pid); if (!v.party || tokenOf(v.party) !== a.token) return; }   // 段階が変わっていたら捨てる
+    try { g.apply(a, pid); } catch (e) { if (!e.kind) console.error(e); this.notify(pid, e.message_ja || e.message || "うまくいかなかったよ"); return; }
+    if (g.isOver) this.lastRanking = g.ranking;
+    this.broadcast();
+  }
+  notify(pid, s) { if (pid === this.me.id) showNotice(s); else if (this.sock[pid]) this.send(this.sock[pid], { t: "notice", s }); }
+  roomView() {
+    return { code: this.code, hostId: this.me.id, players: this.players.map(p => ({ id: p.id, name: p.name, color: p.color, isBot: p.isBot, fake: !!p.fake, online: p.isBot || p.fake || p.id === this.me.id || !!this.sock[p.id] })),
+      gameKey: this.gameKey, opts: this.opts, botLevel: this.botLevel, match: !!this.match };
+  }
+  broadcast() {
+    const room = this.roomView();
+    for (const p of this.players) {
+      if (p.isBot || p.fake) continue;
+      const msg = this.game ? { t: "table", room, view: this.game.view(p.id), note: this.starterNote } : { t: "lobby", room };
+      if (p.id === this.me.id) show(msg); else if (this.sock[p.id]) this.send(this.sock[p.id], msg);
+    }
+    this.schedule();
+  }
+  clearTimers() { for (const t of this.timers) clearTimeout(t); this.timers.clear(); this.timerFor = null; }
+  later(ms, fn) { const t = setTimeout(() => { this.timers.delete(t); fn(); }, ms); this.timers.add(t); }
+  /// コンピューターの番・仮の人の答え・時間切れを仕込む
+  schedule() {
+    const g = this.game; if (!g || g.isOver) { if (!g) this.clearTimers(); return; }
+    // コンピューター（トランプ）
+    const t = g.turn, bot = this.players.find(p => p.id === t && p.isBot);
+    if (bot && !this.botPending) {
+      this.botPending = true;
+      this.later(this.gameKey === "doubt" ? 2500 : 1000, () => { this.botPending = false; this.stepBot(t); });
+    }
+    // 仮の人
+    for (const p of this.players.filter(x => x.fake)) {
+      const v = g.view(p.id), moment = `${v.party ? tokenOf(v.party) : g.turn + "|" + v.log}`;
+      if (this.fakePlans[p.id] === moment) continue;
+      this.fakePlans[p.id] = moment;
+      this.later(fakeDelay(this.gameKey, v.party?.input, FAST), () => {
+        if (this.game !== g) return;
+        const a = fakeAction(g, this.gameKey, p.id, this.me.id);
+        if (a) { if (v.party && a.t === "submit") a.token = tokenOf(g.view(p.id).party); this.apply(a, p.id); }
+        else { delete this.fakePlans[p.id]; }
+      });
+    }
+    // 時間切れ（親の時計で次へ）
+    const end = g.view(this.me.id).party?.timerEnd;
+    if (end && this.timerFor !== end) {
+      this.timerFor = end;
+      const wait = Math.max(0, end - Date.now()) + (["contest", "relay"].includes(this.gameKey) ? 2000 : 0);
+      this.later(wait, () => { if (this.game === g && g.view(this.me.id).party?.timerEnd === end) this.apply({ t: "next" }, this.me.id); });
+    }
+  }
+  stepBot(t) {
+    const g = this.game; if (!g || g.turn !== t) return;
+    let ok = false;
+    const a = g.botAction(t);
+    if (a) { try { g.apply(a, t); ok = true; } catch {} }
+    if (!ok && g.turn === t && !g.isOver) { try { g.apply({ t: "pass" }, t); ok = true; } catch {} }
+    if (!ok) return;
+    if (g.isOver) this.lastRanking = g.ranking;
+    this.broadcast();
+  }
+}
+
+// ---------- 子（入った人） ----------
+class Guest {
+  constructor(code, name, retries = 0) { this.code = code; this.name = name; this.retries = retries; this.connect(); }
+  connect() {
+    const ws = this.ws = openSocket(this.code, "guest"); let welcomed = false;
+    ws.onmessage = e => {
+      const m = JSON.parse(e.data);
+      if (m.t === "welcome") { welcomed = true; ws.send(JSON.stringify({ t: "hello", name: this.name, pid: myKey })); }
+      else if (m.t === "lobby" || m.t === "table") show(m);
+      else if (m.t === "notice") showNotice(m.s);
+      else if (m.t === "full") { this.closed = true; error(m.why); }
+    };
+    ws.onclose = e => {
+      if (this.closed) return;
+      if (!welcomed && this.retries-- > 0) { setTimeout(() => this.connect(), 1000); return; }   // オンライン対戦：親の部屋ができるのを待つ
+      if (!welcomed) { error("部屋が見つからないか、満員です（番号をたしかめてね）"); return; }
+      if (e.code === 4000) { error("親が部屋を閉じました。"); return; }
+      // 画面が消えた・電波が切れた：自動でつなぎ直す（同じ人として戻る）
+      screen = { ...screen, reconnecting: true }; render();
+      setTimeout(() => this.connect(), 1500);
+    };
+  }
+  act(a) { if (this.ws.readyState === 1) this.ws.send(JSON.stringify({ t: "act", a })); }
+}
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && guest && guest.ws.readyState > 1 && !guest.closed) guest.connect(); });
+
+function act(a) { if (host) host.apply(a, host.me.id); else if (guest) guest.act(a); }
+const myId = () => myKey;
+function error(msg) { if (host) { host.clearTimers(); host = null; } if (guest) { guest.closed = true; guest = null; } screen = { phase: "error", msg }; render(); }
+let lastToken = null, spotSeen = null;
+function show(m) {
+  const prev = screen;
+  screen = m.t === "lobby" ? { phase: "lobby", room: m.room } : { phase: "table", room: m.room, view: m.view, note: m.note };
+  if (m.t === "table" && prev.phase !== "table") keepAwake();
+  render();
+}
+
+// ---------- 画面 ----------
+function render() {
+  const s = screen;
+  if (s.phase === "solo") return;
+  setBackground(s.phase === "table" ? s.view : null);
+  let html = "";
+  if (s.phase === "top") return renderTop();
+  if (s.phase === "match") return renderMatch();
+  if (s.phase === "connecting") html = `${logo()}<p class="wait">つないでいます…</p>`;
+  else if (s.phase === "error") html = `${logo()}<div class="card"><p class="err">${esc(s.msg)}</p><button class="btn" id="home">はじめにもどる</button></div>`;
+  else if (s.phase === "lobby") return renderLobby(s.room);
+  else if (s.phase === "table") return renderTable(s);
+  app.innerHTML = html + noticeBar();
+  const h = document.getElementById("home"); if (h) h.onclick = () => { location.href = location.pathname; };
+}
+const logo = (small = false) => `<h1 class="logo ${small ? "small" : ""}"><img src="assets/logo.png" alt="もりもりパーティーゲーム（もりパ）" width="1000" height="367"></h1>`;
+/// 遊びの絵（アプリのルール絵の1枚目。イロハ）
+const THUMB = { contest: "relay", match: "sync", compat: "sync" };
+const thumb = key => `<img class="gthumb" src="assets/rules/${THUMB[key] || key}.png" alt="" loading="lazy">`;
+/// 遊びの背景（アプリと同じ絵。人狼は夜と昼で別）
+const BG = { babanuki: "baba", free: "trump", relay: "relaydraw", story: "itsudoko", match: "sync", compat: "sync", contest: "relaydraw" };
+function setBackground(v) {
+  let n = "top";
+  if (v) n = v.game === "werewolf" ? ((v.party?.phase || "").includes("夜") || !v.party ? "jinronight" : "jinroday") : (BG[v.game] || v.game);
+  const dark = matchMedia("(prefers-color-scheme: dark)").matches ? "D" : "L";
+  document.documentElement.style.setProperty("--bgimg", `url("assets/bg/${n}_${dark}.jpg")`);
+}
+const noticeBar = () => (notice ? `<div class="toast">${esc(notice)}</div>` : "") + (screen.reconnecting ? `<div class="toast">つなぎ直しています…</div>` : "");
+
+function renderTop() {
+  const code = (Q.get("r") || "").toUpperCase();
+  app.innerHTML = `
+    ${logo()}
+    <p class="lead">その場のみんなのスマホで遊ぶパーティーゲーム。<br>アプリはいらない。URL を開くだけ。</p>
+    <div class="chips"><span>トランプ</span><span>人狼</span><span>お絵描き</span><span>王様ゲーム</span><span>2〜8人</span></div>
+    <div class="card"><label class="sub">あなたの名前</label><input id="name" type="text" maxlength="10" placeholder="例：みお" value="${esc(store.get("moripa.name", ""))}"></div>
+    ${code ? `<div class="card center"><div class="sub">入る部屋</div><div class="code">${esc(code)}</div><button class="btn" id="join">この部屋に入る</button></div>` : `
+      <button class="btn" id="create">部屋を作る<small>みんなのスマホをつないで遊ぶ</small></button>
+      <button class="btn online" id="online">みんなと遊ぶ（オンライン）<small>トランプで、知らない人と対戦</small></button>
+      <div class="row"><button class="btn ghost" id="solo">1台で遊ぶ<small>1台を回して遊ぶ・何人でも</small></button><button class="btn ghost" id="tools">道具<small>サイコロ・くじ・ルーレット</small></button></div>
+      <div class="card"><div class="sub">部屋の番号（4文字）で入る</div>
+        <div class="row"><input id="code" type="text" maxlength="4" placeholder="ABCD" autocapitalize="characters"><button class="btn ghost small" id="join">入る</button></div></div>`}
+    <p class="note">部屋を作った人のスマホが進行役です。遊んでいる間は画面を閉じないでね。<br>ネットが必要です。</p>
+    <p class="note">遊びのやりとりは、つなぐためだけの中継（Cloudflare）を通ります。中継は中身を保存しません。名前・答え・絵は、その部屋の人にだけ届き、遊び終われば残りません。アカウント登録も広告もありません。<br>© MORK STUDIO</p>`;
+  const nameOf = () => { const i = document.getElementById("name"), n = i.value.trim(); if (!n) { i.focus(); i.classList.add("need"); return null; } store.set("moripa.name", n); return n; };
+  const backTop = () => { screen = { phase: "top" }; render(); };
+  const on = document.getElementById("online"); if (on) on.onclick = () => { screen = { phase: "match" }; render(); };
+  const so = document.getElementById("solo"); if (so) so.onclick = () => { screen = { phase: "solo" }; openSolo("menu", backTop); };
+  const to = document.getElementById("tools"); if (to) to.onclick = () => { screen = { phase: "solo" }; openSolo("tools", backTop); };
+  const c = document.getElementById("create"); if (c) c.onclick = () => { const n = nameOf(); if (!n) return; screen = { phase: "connecting" }; render(); host = new Host(n); };
+  document.getElementById("join").onclick = () => {
+    const n = nameOf(); if (!n) return;
+    const k = (code || document.getElementById("code").value).trim().toUpperCase();
+    if (k.length !== 4) return;
+    try { sessionStorage.setItem("moripa.room", k); } catch {}
+    screen = { phase: "connecting" }; render(); guest = new Guest(k, n);
+  };
+  // 読み込み直した・画面が戻った：入っていた部屋なら、そのまま入り直す
+  let was = ""; try { was = sessionStorage.getItem("moripa.room") || ""; } catch {}
+  if (code && was === code && store.get("moripa.name", "")) document.getElementById("join").click();
+}
+
+// ---------- みんなと遊ぶ（オンライン対戦）：遊びを選ぶ → 待つ → そろったら同じ部屋へ ----------
+const MATCH_GAMES = ["daifugo", "doubt", "pageone", "sevenbridge", "babanuki"];
+let matchSock = null, matchTimer = null;
+function renderMatch() {
+  const m = screen;
+  if (!m.game) {
+    app.innerHTML = `${logo(true)}<h2>みんなと遊ぶ</h2><p class="sub">遊びを選ぶと、同じ遊びを待っている人と自動で同じ部屋に入ります。30秒で人がそろわなければ、コンピューターが入って始まります。名前は自動でつきます。</p>
+      <div class="list">${MATCH_GAMES.map(k => `<button class="game" data-mgame="${k}">${thumb(k)}<span class="gtext"><b>${esc(gameName(k))}</b><small>${esc(gameInfo(k).note)}</small><em>4人で対戦</em></span></button>`).join("")}</div>
+      <button class="btn ghost" id="home">もどる</button>${noticeBar()}`;
+    app.querySelectorAll("[data-mgame]").forEach(b => b.onclick = () => searchMatch(b.dataset.mgame));
+    document.getElementById("home").onclick = () => { screen = { phase: "top" }; render(); };
+    return;
+  }
+  const left = Math.max(0, 30 - Math.floor((Date.now() - m.since) / 1000));
+  app.innerHTML = `${logo(true)}<div class="card center"><div class="big">🔎</div><h2>${esc(gameName(m.game))} の相手をさがしています…</h2>
+    <p class="stitle">${m.n ?? 1} / ${m.size ?? 4} 人</p><p class="sub">あと ${left} 秒でそろわなければ、コンピューターが入って始まります</p>
+    <p class="sub">あなたの名前：<b>${esc(m.name)}</b></p></div><button class="btn ghost" id="cancel">やめる</button>${noticeBar()}`;
+  document.getElementById("cancel").onclick = () => { clearInterval(matchTimer); try { matchSock?.close(); } catch {} matchSock = null; screen = { phase: "match" }; render(); };
+}
+function searchMatch(game) {
+  const name = autoName();
+  screen = { phase: "match", game, name, since: Date.now(), n: 1, size: 4 }; render();
+  const ws = matchSock = new WebSocket(`${RELAY}/match?game=${game}`);
+  clearInterval(matchTimer); matchTimer = setInterval(() => { if (screen.phase === "match" && screen.game) render(); }, 1000);
+  ws.onmessage = e => {
+    const m = JSON.parse(e.data);
+    if (m.t === "count") { screen.n = m.n; screen.size = m.size; render(); }
+    if (m.t === "host" || m.t === "join") {
+      clearInterval(matchTimer); matchSock = null; screen = { phase: "connecting" }; render();
+      if (m.t === "host") host = new Host(name, { code: m.code, game: m.game, humans: m.humans, size: m.size });
+      else guest = new Guest(m.code, name, 8);
+    }
+  };
+  ws.onclose = () => { if (matchSock === ws) { clearInterval(matchTimer); matchSock = null; error("待合所との接続が切れました。もう一度さがしてね。"); } };
+}
+
+let lobbyTab = null;
+function renderLobby(room) {
+  const isHost = !!host, g = gameInfo(room.gameKey);
+  if (room.match) {
+    app.innerHTML = `${logo(true)}<div class="card center"><div class="big">🤝</div><h2>${esc(g?.name ?? "")}</h2><p class="sub">みんながそろったら始まります</p>
+      <div class="players" style="justify-content:center">${room.players.map(p => `<div class="chip">${face(p)}<span>${esc(p.name)}</span></div>`).join("")}</div></div>${noticeBar()}`;
+    return;
+  }
+  lobbyTab ||= g?.category ?? "トランプ";
+  const url = location.origin + location.pathname + "?r=" + room.code;
+  const humans = room.players.filter(p => !p.isBot).length;
+  app.innerHTML = `
+    ${logo()}
+    <div class="card center">
+      <div class="sub">部屋の番号</div><div class="code">${esc(room.code)}</div>
+      <div id="qr"></div>
+      <p class="sub">カメラで QR を読むか、URL を送ってね</p>
+      <button class="btn ghost" id="share">URL を送る</button>
+      <button class="btn ghost" id="copy">URL をコピー</button>
+    </div>
+    <h2>入った人（${room.players.length}/${MAX_PLAYERS}）</h2>
+    <div class="players">${room.players.map(p => `<div class="chip ${p.online ? "" : "off"}">${face(p)}<span>${esc(p.name)}${p.id === room.hostId ? "（親）" : ""}</span></div>`).join("")}</div>
+    ${isHost ? `
+      <h2>遊び</h2>
+      <div class="tabs">${CATEGORIES.map(c => `<button class="tab ${c === lobbyTab ? "on" : ""}" data-tab="${c}">${c}</button>`).join("")}</div>
+      <div class="list">${gamesIn(lobbyTab).map(x => `<button class="game ${x.key === room.gameKey ? "on" : ""}" data-game="${x.key}">
+        ${thumb(x.key)}<span class="gtext"><b>${esc(x.name)}</b><small>${esc(x.note)}</small><em>${people(x.key)}</em></span></button>`).join("")}</div>
+      ${optionsHTML(room)}
+      <div class="card">
+        ${g?.bots ? `<div class="row between"><span>コンピューターを足す</span><span class="row"><button class="mini" id="botminus">−</button><b>${room.players.filter(p => p.isBot).length}人</b><button class="mini" id="botplus">＋</button></span></div>` : ""}
+        <div class="row between"><span>🧪 練習用の仮の人<small class="sub block">ひとりで中身を確かめる用。答えは自動</small></span><span class="row"><button class="mini" id="fakeminus">−</button><b>${room.players.filter(p => p.fake).length}人</b><button class="mini" id="fakeplus">＋</button></span></div>
+      </div>
+      <button class="btn" id="start">はじめる（${esc(g?.name ?? "")}）</button>` : `
+      <div class="card row">${g ? thumb(g.key) : ""}<div><b>${esc(g?.name ?? "")}</b><p class="sub">${esc(g?.note ?? "")}</p></div></div>
+      <p class="wait">親が遊びを選んで「はじめる」を押すのを待っています…</p>`}
+    ${noticeBar()}`;
+  try { const q = qrcode(0, "M"); q.addData(url); q.make(); document.getElementById("qr").innerHTML = q.createSvgTag({ cellSize: 5, margin: 2 }); } catch {}
+  document.getElementById("copy").onclick = async () => {
+    try { await navigator.clipboard.writeText(url); showNotice("URL をコピーしました"); }
+    catch { const t = document.createElement("textarea"); t.value = url; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); showNotice("URL をコピーしました"); } catch { showNotice(url); } t.remove(); }
+  };
+  document.getElementById("share").onclick = async () => {
+    try { if (navigator.share) await navigator.share({ title: "もりパ", text: "もりパの部屋 " + room.code, url }); else { await navigator.clipboard.writeText(url); showNotice("URL をコピーしました"); } } catch {}
+  };
+  if (!isHost) return;
+  app.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { lobbyTab = b.dataset.tab; render(); });
+  app.querySelectorAll("[data-game]").forEach(b => b.onclick = () => host.setGame(b.dataset.game));
+  const on = (id, f) => { const e = document.getElementById(id); if (e) e.onclick = f; };
+  on("botplus", () => host.addBot()); on("botminus", () => host.removeLast(p => p.isBot));
+  on("fakeplus", () => host.addFake()); on("fakeminus", () => host.removeLast(p => !!p.fake));
+  on("start", () => host.start());
+  bindOptions(room);
+}
+
+/// 遊びごとの設定（親だけ）
+function optionsHTML(room) {
+  const o = room.opts, k = room.gameKey;
+  if (k === "daifugo") return `<div class="card"><b>地方ルール</b>${DAIFUGO_RULE_LABELS.map(([key, label, note]) => `<label class="toggle"><span>${esc(label)}<small class="sub block">${esc(note)}</small></span><input type="checkbox" data-drule="${key}" ${o.daifugo[key] ? "checked" : ""}></label>`).join("")}</div>`;
+  if (k === "werewolf") {
+    const w = o.werewolf;
+    return `<div class="card"><b>役職</b>
+      <label class="toggle"><span>人数に合わせておまかせ</span><input type="checkbox" data-wrule="auto" ${w.auto ? "checked" : ""}></label>
+      ${w.auto ? `<p class="sub">${esc(Werewolf.rolesFor(room.players.filter(p => !p.isBot).length).join("・"))}</p>` : `
+        <div class="row between"><span>人狼の数</span><span class="row"><button class="mini ${w.wolves === 1 ? "on" : ""}" data-wolves="1">1</button><button class="mini ${w.wolves === 2 ? "on" : ""}" data-wolves="2">2</button></span></div>
+        ${Werewolf.labels.map(([label, key]) => `<label class="toggle"><span>${label}</span><input type="checkbox" data-wrule="${key}" ${w[key] ? "checked" : ""}></label>`).join("")}`}</div>`;
+  }
+  if (k === "match") return `<div class="card"><b>お題</b><div class="seg"><button class="${o.matchRomance ? "on" : ""}" data-romance="1">💘 恋愛寄り</button><button class="${o.matchRomance ? "" : "on"}" data-romance="0">🤝 友だち寄り</button></div></div>`;
+  if (k === "contest") return `<div class="card"><b>お題を自分で入れる（なくてもよい）</b>
+    <div class="tags">${o.contestTopics.map((t, i) => `<span class="tag">${esc(t)}<button data-deltopic="${i}">×</button></span>`).join("")}</div>
+    <div class="row"><input id="topic" type="text" maxlength="20" placeholder="例：部長の顔"><button class="btn ghost small" id="addtopic">足す</button></div></div>`;
+  if (!ORDERLESS.has(k)) return `<div class="card"><b>2回目からの順番</b><div class="seg">${[["loserFirst", "負けた人から"], ["winnerFirst", "勝った人から"], ["nextOfPrevious", "次の人"], ["rouletteEveryTime", "毎回ランダム"]].map(([v, l]) => `<button class="${o.orderRule === v ? "on" : ""}" data-order="${v}">${l}</button>`).join("")}</div></div>`;
+  return "";
+}
+function bindOptions(room) {
+  const o = host.opts, re = () => host.broadcast();
+  app.querySelectorAll("[data-drule]").forEach(i => i.onchange = () => { o.daifugo[i.dataset.drule] = i.checked; re(); });
+  app.querySelectorAll("[data-wrule]").forEach(i => i.onchange = () => { o.werewolf[i.dataset.wrule] = i.checked; re(); });
+  app.querySelectorAll("[data-wolves]").forEach(b => b.onclick = () => { o.werewolf.wolves = +b.dataset.wolves; re(); });
+  app.querySelectorAll("[data-romance]").forEach(b => b.onclick = () => { o.matchRomance = b.dataset.romance === "1"; re(); });
+  app.querySelectorAll("[data-order]").forEach(b => b.onclick = () => { o.orderRule = b.dataset.order; re(); });
+  app.querySelectorAll("[data-deltopic]").forEach(b => b.onclick = () => { o.contestTopics.splice(+b.dataset.deltopic, 1); re(); });
+  const add = document.getElementById("addtopic");
+  if (add) add.onclick = () => { const i = document.getElementById("topic"), t = i.value.trim(); if (t && o.contestTopics.length < 5) { o.contestTopics.push(t); re(); } };
+}
+
+// ---------- 遊んでいる画面 ----------
+let tick = null;
+function renderTable(s) {
+  clearInterval(tick);
+  const v = s.view, room = s.room, isHost = !!host;
+  const top = `<div class="bar"><b>${esc(gameName(v.game))}</b>${v.party && v.party.rounds > 1 ? `<span class="sub">${v.party.round}/${v.party.rounds}</span>` : ""}
+    <span class="grow"></span><span id="clock" class="clock"></span>${isHost ? `<button class="mini wide" id="quit">待合室へ</button>` : ""}</div>`;
+  let body;
+  if (v.party) body = partyHTML(v, room, isHost);
+  else body = renderCards(v, room, { act, isHost, me: myId(), esc, face });
+  app.innerHTML = top + body + overHTML(v, room, isHost) + noticeBar();
+  const q = document.getElementById("quit"); if (q) q.onclick = () => host.backToLobby();
+  if (v.party) bindParty(v);
+  else if (renderCards.bind) renderCards.bind(v, room, { act, isHost, me: myId() });
+  const again = document.getElementById("again"); if (again) again.onclick = () => { host.backToLobby(); };
+  const re = document.getElementById("rematch"); if (re) re.onclick = () => { host.backToLobby(); host.matchStart(); };
+  const lv = document.getElementById("leave"); if (lv) lv.onclick = () => { if (host) { host.clearTimers(); try { host.ws.close(); } catch {} host = null; } if (guest) { guest.closed = true; try { guest.ws.close(); } catch {} guest = null; } try { sessionStorage.removeItem("moripa.room"); } catch {} screen = { phase: "top" }; history.replaceState(null, "", location.pathname); render(); };
+  const end = v.party?.timerEnd;
+  if (end) { const c = document.getElementById("clock"), upd = () => { const left = Math.max(0, Math.ceil((end - Date.now()) / 1000)); c.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`; c.classList.toggle("hot", left <= 10); }; upd(); tick = setInterval(upd, 250); }
+}
+function overHTML(v, room, isHost) {
+  if (!v.over) return "";
+  const by = id => room.players.find(p => p.id === id) || { name: "?", color: 0 };
+  const sc = v.party?.scores || {}, winLose = v.party?.winLose;
+  return `<div class="card result"><div class="big">🏆</div><h2 class="center">${esc(by(v.ranking[0]).name)} ${winLose ? "たちの勝ち！" : "の勝ち！"}</h2>
+    ${v.ranking.map((id, i) => `<div class="rank"><b class="pos">${winLose ? (sc[id] ? "勝ち" : "負け") : (i + 1) + "位"}</b>${face(by(id), 36)}<span class="grow">${esc(by(id).name)}</span>${v.party && !winLose ? `<b>${sc[id] ?? 0}</b>` : ""}</div>`).join("")}
+    ${room.match ? `${isHost ? `<button class="btn" id="rematch">もう1回（同じメンバーで）</button>` : `<p class="wait">もう1回やるかは、部屋を作った人が決めます</p>`}<button class="btn ghost" id="leave">やめる</button>`
+      : isHost ? `<button class="btn" id="again">待合室へ（次の遊びを選ぶ）</button>` : `<p class="wait">親の操作を待っています…</p>`}</div>`;
+}
+
+// 話す・描く遊び（PartyInfo の共通の画面）
+function partyHTML(v, room, isHost) {
+  const P = v.party, by = id => room.players.find(p => p.id === id);
+  const me = myId(), done = new Set(P.submitted);
+  const scores = Object.keys(P.scores).length && !v.over ? `<div class="scores">${room.players.filter(p => P.scores[p.id] !== undefined).map(p => `<span class="sc ${P.gained[p.id] ? "up" : ""}">${face(p, 26)}<b>${P.scores[p.id]}</b></span>`).join("")}</div>` : "";
+  const secret = P.secret ? `<div class="secret" id="secret"><span class="hide">${P.card ? "🂠 役職カード" : "🤫 自分だけの秘密"}（押している間だけ見える）</span><span class="show">${P.card ? `<span class="rolecard"><img src="assets/cards/ww_${ROLE_CARD[P.card] ?? 2}.png" alt=""><em>${esc(P.card)}</em></span>` : ""}${nl(P.secret)}</span></div>` : "";
+  const head = (P.headline || P.emoji) ? `<div class="headline">${P.emoji ? `<div class="emoji">${esc(P.emoji)}</div>` : ""}<div>${esc(P.headline)}</div></div>` : "";
+  const waiting = P.submitted.length && !v.over && P.input.t !== "none" || (P.submitted.length && P.input.t === "none" && P.submitted.length < room.players.filter(p => !p.isBot).length)
+    ? `<p class="sub center">答えた人：${room.players.filter(p => done.has(p.id)).map(p => esc(p.name)).join("・") || "まだ"}</p>` : "";
+  const reveals = P.reveals.length ? `<div class="reveals">${P.reveals.map(r => `<div class="rv">${r.player && by(r.player) ? face(by(r.player), 34) : ""}<div class="grow">${r.player && by(r.player) ? `<small class="sub">${esc(by(r.player).name)}</small><br>` : ""}<b>${nl(r.text)}</b>${r.sub ? `<div class="sub">${nl(r.sub)}</div>` : ""}${r.drawing !== null && r.drawing !== undefined ? `<canvas class="sk" data-sketch="${esc(r.drawing)}"></canvas>` : ""}</div></div>`).join("")}</div>` : "";
+  const next = P.hostNext && isHost ? `<button class="btn ghost" id="next">${esc(P.hostNext)}</button>` : "";
+  const spot = P.spotlight && spotSeen !== tokenOf(P) + me ? `<div class="spot ${P.spotlight.good ? "good" : "bad"}" id="spot"><div class="sbig">${esc(P.spotlight.big || (P.spotlight.gained ? "+" + P.spotlight.gained + "点" : ""))}</div><div class="stitle">${esc(P.spotlight.title)}</div><div class="ssub">${nl(P.spotlight.sub)}</div><div class="sub">タップでとじる</div></div>` : "";
+  return `${scores}<div class="pill">${esc(P.phase)}</div>${head}${secret}${inputHTML(P, room)}${waiting}${reveals}${next}<p class="log">${esc(v.log)}</p>${spot}`;
+}
+function inputHTML(P, room) {
+  const I = P.input, by = id => room.players.find(p => p.id === id);
+  switch (I.t) {
+    case "text": return `<div class="card"><div class="row"><input id="ans" type="text" maxlength="60" placeholder="${esc(I.hint)}"><button class="btn small" id="send">送る</button></div></div>`;
+    case "number": return `<div class="card"><div class="row"><input id="ans" type="text" inputmode="numeric" placeholder="数字"><span>${esc(I.unit)}</span><button class="btn small" id="send">送る</button></div></div>`;
+    case "choices": return `<div class="choices">${I.options.map((o, i) => `<button class="choice" data-choice="${i}">${esc(o)}</button>`).join("")}</div>`;
+    case "vote": return `<div class="choices">${I.players.map(id => `<button class="choice who" data-vote="${esc(id)}">${face(by(id), 30)}${esc(by(id)?.name ?? "?")}</button>`).join("")}</div>`;
+    case "guess": return `<div class="card">${I.players.map(id => `<div class="row between gq"><span class="row">${face(by(id), 30)}${esc(by(id)?.name ?? "?")}</span><select data-guess="${esc(id)}"><option value="">？</option>${I.options.map((o, i) => `<option value="${i}">${esc(o)}</option>`).join("")}</select></div>`).join("")}<button class="btn" id="sendguess">これで答える</button></div>`;
+    case "drawing": return `<div class="drawbox"><canvas id="pad"></canvas><div class="inks">${PALETTE.map((c, i) => `<button class="ink ${i === 0 ? "on" : ""}" data-ink="${c}" style="background:${INK[c]}"></button>`).join("")}<button class="ink txt" data-ink="3">けす</button><button class="ink txt" id="undo">戻す</button></div><button class="btn" id="senddraw">描けた！</button></div>`;
+    default: return "";
+  }
+}
+function bindParty(v) {
+  const P = v.party, token = tokenOf(P);
+  const send = s => act({ t: "submit", s: String(s), token });
+  const on = (id, f) => { const e = document.getElementById(id); if (e) e.onclick = f; };
+  on("send", () => { const i = document.getElementById("ans"); if (i.value.trim()) send(i.value.trim()); });
+  const ans = document.getElementById("ans"); if (ans) { ans.onkeydown = e => { if (e.key === "Enter" && !e.isComposing) document.getElementById("send").click(); }; }
+  app.querySelectorAll("[data-choice]").forEach(b => b.onclick = () => send(b.dataset.choice));
+  app.querySelectorAll("[data-vote]").forEach(b => b.onclick = () => send(b.dataset.vote));
+  on("sendguess", () => { const g = []; app.querySelectorAll("[data-guess]").forEach(s => { if (s.value !== "") g.push(`${s.dataset.guess}=${s.value}`); }); if (g.length) send(g.sort().join(";")); else showNotice("だれか1人は当ててね"); });
+  on("next", () => act({ t: "next", token }));
+  const sp = document.getElementById("spot"); if (sp) sp.onclick = () => { spotSeen = token + myId(); sp.remove(); };
+  const sec = document.getElementById("secret");
+  if (sec) { const showIt = e => { e.preventDefault(); sec.classList.add("open"); }, hide = () => sec.classList.remove("open"); sec.onpointerdown = showIt; sec.onpointerup = sec.onpointerleave = sec.onpointercancel = hide; }
+  app.querySelectorAll("canvas.sk").forEach(c => drawSketch(c, c.dataset.sketch));
+  if (P.input.t === "drawing") setupPad(P, send);
+}
+
+// 絵（線の文字列）を描く。横幅いっぱい、縦は絵の比率で
+function drawSketch(c, s, faint = false) {
+  const d = Sketch.parse(s), w = c.clientWidth || 300, h = w * d.height, ratio = window.devicePixelRatio || 1;
+  c.width = w * ratio; c.height = h * ratio; c.style.height = h + "px";
+  const x = c.getContext("2d"); x.scale(ratio, ratio); x.fillStyle = "#fff"; x.fillRect(0, 0, w, h);
+  x.globalAlpha = faint ? 0.35 : 1; x.lineCap = "round"; x.lineJoin = "round";
+  for (const st of d.strokes) {
+    x.strokeStyle = INK[st.color] ?? INK[0]; x.lineWidth = st.width * w / 320;
+    x.beginPath(); st.points.forEach(([px, py], i) => { const X = px * w, Y = py * h; if (i) x.lineTo(X, Y); else x.moveTo(X, Y); });
+    if (st.points.length === 1) x.lineTo(st.points[0][0] * w + 0.5, st.points[0][1] * h);
+    x.stroke();
+  }
+}
+function setupPad(P, send) {
+  const c = document.getElementById("pad"), strokes = [];
+  let color = 0, cur = null, sent = false;
+  const redraw = () => {
+    const bg = P.input.bg; drawSketch(c, bg || "", true);
+    if (strokes.length || cur) {
+      const w = c.clientWidth, x = c.getContext("2d"); x.globalAlpha = 1;
+      for (const st of strokes.concat(cur ? [cur] : [])) {
+        x.strokeStyle = INK[st.color]; x.lineWidth = st.width * w / 320; x.beginPath();
+        st.points.forEach(([px, py], i) => { if (i) x.lineTo(px * w, py * w); else x.moveTo(px * w, py * w); });
+        if (st.points.length === 1) x.lineTo(st.points[0][0] * w + 0.5, st.points[0][1] * w);
+        x.stroke();
+      }
+    }
+  };
+  c.style.width = "100%"; redraw();
+  const pos = e => { const r = c.getBoundingClientRect(); return [Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)), Math.max(0, Math.min(1, (e.clientY - r.top) / r.height))]; };
+  c.onpointerdown = e => { c.setPointerCapture(e.pointerId); cur = { color, width: color === 3 ? 18 : 4, points: [pos(e)] }; redraw(); };
+  c.onpointermove = e => { if (!cur) return; cur.points.push(pos(e)); redraw(); };
+  c.onpointerup = c.onpointercancel = () => { if (cur) { strokes.push(cur); cur = null; } };
+  app.querySelectorAll("[data-ink]").forEach(b => b.onclick = () => { color = +b.dataset.ink; app.querySelectorAll("[data-ink]").forEach(x => x.classList.toggle("on", x === b)); });
+  document.getElementById("undo").onclick = () => { strokes.pop(); redraw(); };
+  const submit = () => { if (sent) return; sent = true; send(Sketch.encode(1, strokes, Sketch.maxPoints)); };
+  document.getElementById("senddraw").onclick = submit;
+  // 時間切れ（お絵描き選手権・ずれていくお題）は、描きかけを送る
+  if (P.timerEnd) { const t = setInterval(() => { if (!document.body.contains(c)) { clearInterval(t); return; } if (Date.now() >= P.timerEnd - 300) { clearInterval(t); submit(); } }, 250); }
+}
+
+document.addEventListener("moripa-render", () => render());
+// 試し用（?fast=1 のときだけ）：親の番の一手をコンピューターの考えで打つ
+if (FAST) window.__moripa = { hostMove() { const g = host?.game; if (!g || g.isOver) return false; const a = g.botAction(host.me.id); if (!a) return false; host.apply(a, host.me.id); return true; } };
+window.addEventListener("beforeunload", e => { if (host && host.players.length > 1) { e.preventDefault(); e.returnValue = ""; } });
+render();
