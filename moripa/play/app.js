@@ -407,7 +407,7 @@ const PROMOS = [
 const storeURL = (p, place) => `https://apps.apple.com/jp/app/id${p.store}?${STORE_PT ? `pt=${STORE_PT}&` : ""}ct=moripa_web_${place}&mt=8`;
 function promoHTML(place, list = PROMOS) {
   return `<div class="promos">${list.map(p => `<a class="promo" href="${storeURL(p, place)}" target="_blank" rel="noopener" data-promo="${p.app}" data-place="${place}">
-    <img src="${p.icon}" alt="" width="52" height="52" loading="lazy"><span class="grow"><b>${esc(p.name)}</b><small>${esc(p.catch)}</small></span><span class="get">見る</span></a>`).join("")}</div>`;
+    <img src="${p.icon}" alt="" width="52" height="52" loading="lazy"><span class="grow"><span class="ios">iPhone</span><b>${esc(p.name)}</b><small>${esc(p.catch)}</small></span><img class="badge" src="assets/promo/app-store-badge-ja.svg" alt="App Store からダウンロード" width="96" height="32"></a>`).join("")}</div>`;
 }
 // 押されたら Google アナリティクスに「どの宣伝を・どこで」押したかを送る
 document.addEventListener("click", e => {
@@ -445,7 +445,7 @@ function renderTop() {
       <h3 class="poptitle">いま人気</h3>
       <div class="popular">${POPULAR.map(([k, e, tint]) => `<button class="poptile" data-pop="${k}" style="--tint:${tint}"><span class="pe">${e}</span><b>${esc(gameName(k))}</b><small>${people(k).replace("・人だけ", "")}</small></button>`).join("")}</div>`}
     <p class="center"><button class="linkbtn" id="howto">📖 遊び方</button></p>
-    ${code ? "" : `<h3 class="poptitle">MORK STUDIO のアプリ</h3>${promoHTML("home")}`}
+    ${code ? "" : `<h3 class="poptitle">MORK STUDIO の iPhone アプリ</h3>${promoHTML("home")}`}
     <p class="note">部屋を作った人のスマホが進行役です。遊んでいる間は画面を閉じないでね。ネットが必要です。<br>© MORK STUDIO</p>`);
   const nameOf = () => { const i = document.getElementById("name"), n = i.value.trim(); if (!n) { i.focus(); i.classList.add("need"); showNotice("名前を入れてね"); return null; } store.set("moripa.name", n); return n; };
   const backTop = () => { screen = { phase: "top" }; render(); };
