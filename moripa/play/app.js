@@ -398,7 +398,7 @@ function showSettings() {
 
 // ---------- MORK STUDIO のほかのアプリ（12/2 モリオ「駅間とてくてくと日報の広告を」）----------
 // App Store の ct＝どこから来たか（App Store Connect の App アナリティクスの「キャンペーン」に出る）。pt＝提供元の番号（App Store Connect で確かめて入れる）
-const STORE_PT = "";
+const STORE_PT = "129773337";   // App Store Connect の提供元の番号（12/2 確かめた）
 const PROMOS = [
   { app: "ekikan", name: "駅間アラーム", catch: "降りる駅の手前で、イヤホンにだけアラーム。寝過ごし防止に", icon: "assets/promo/ekikan-icon.png", store: "6833436198" },
   { app: "tekuteku", name: "てくてくダイヤリー", catch: "歩いた歩数と行った場所が、カレンダーと日記に自動で残る", icon: "assets/promo/tekuteku-icon.jpg", store: "6834400667" },
