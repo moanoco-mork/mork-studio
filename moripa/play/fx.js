@@ -35,7 +35,7 @@
 import { Sketch, tokenOf as coreTokenOf } from "./core/common.js";
 
 // ---------- 色・小道具 ----------
-const COLORS = ["#FF7FAA", "#A88BFF", "#5FD3B0", "#FFA94D", "#5DB8FF", "#F2C94C", "#FF5E6C", "#34C3C9"];   // Theme.playerColors
+const COLORS = ["#FF7FAA", "#A88BFF", "#5FD3B0", "#FFA94D", "#5DB8FF", "#F2C94C", "#FF5E6C", "#34C3C9", "#B07CFF", "#7ED957", "#FF8FD8", "#4A90E2", "#E8A33D", "#9C6B4E", "#00A88F", "#8E9AAF"];   // Theme.playerColors
 const INK = ["#2B2540", "#FF4D6D", "#3D8BFF", "#FFFFFF", "#8B5A2B", "#FFC83D", "#34C26B", "#FF8A2B", "#FF9EC8", "#9B6BFF", "#9AA0A6"];
 const C = { purple: "#8B5CF6", red: "#FF4D6D", pink: "#FF5E94", orange: "#FF9F40", blue: "#4F7CFF", green: "#22C38E" };
 const ROLE_CARD = { "人狼": 1, "村人": 2, "占い師": 3, "霊媒師": 4, "騎士": 5, "狂人": 6 };   // WerewolfCards.number
@@ -54,7 +54,7 @@ const safe = (f, fallback) => (...a) => { try { return f(...a); } catch (e) { co
 
 /// 顔（Avatar）：丸に名前の頭文字。CPU は「CPU」
 function avatar(p, size = 34) {
-  const bg = COLORS[((p?.color ?? 0) % 8 + 8) % 8];
+  const bg = COLORS[((p?.color ?? 0) % COLORS.length + COLORS.length) % COLORS.length];
   const t = p?.isBot ? "CPU" : esc(String(p?.name || "?").slice(0, 1).toUpperCase());
   return `<span class="fx-face" style="width:${size}px;height:${size}px;font-size:${size * (p?.isBot ? .28 : .45)}px;background:${bg}">${t}</span>`;
 }
@@ -928,7 +928,7 @@ export const waitingHTML = safe(function (v, ctx) {
   const rest = players.filter(p => !sub.includes(p.id));
   if (sub.includes(me)) {
     return `<div class="fx-done"><div class="big">✅ 答えた！</div><div class="msg">${rest.length ? `あと${rest.length}人を待っています` : "全員そろった！"}</div>
-      <div class="who">${players.map(p => { const d = sub.includes(p.id); return `<span class="${d ? "" : "no"}"><span class="fx-face" style="width:40px;height:40px;font-size:18px;background:${COLORS[(p.color ?? 0) % 8]}">${p.isBot ? "CPU" : esc(String(p.name || "?").slice(0, 1))}${d ? `<span class="ck">✓</span>` : ""}</span>${d ? "OK" : "考え中…"}</span>`; }).join("")}</div></div>`;
+      <div class="who">${players.map(p => { const d = sub.includes(p.id); return `<span class="${d ? "" : "no"}"><span class="fx-face" style="width:40px;height:40px;font-size:18px;background:${COLORS[(p.color ?? 0) % COLORS.length]}">${p.isBot ? "CPU" : esc(String(p.name || "?").slice(0, 1))}${d ? `<span class="ck">✓</span>` : ""}</span>${d ? "OK" : "考え中…"}</span>`; }).join("")}</div></div>`;
   }
   if (sub.length) return `<div class="fx-answered"><b>答えた人</b>${sub.map(id => { const p = playerOf(v, id); return p ? avatar(p, 30) : ""; }).join("")}<span class="n">${sub.length}/${players.length}</span></div>`;
   return "";

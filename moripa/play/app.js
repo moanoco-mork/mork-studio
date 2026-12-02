@@ -10,8 +10,8 @@ import { openSolo } from "./solo.js";
 import { RULES } from "./rules_data.js";
 import { fxOnView, fxReset, fxRevealCount, fxRevealAll, bigCountdownHTML, partyBandHTML, waitingHTML, secretCardHTML, bindSecretCard, reachBadgeHTML, soundBtnHTML, setSound, confettiPop } from "./fx.js";
 
-const MAX_PLAYERS = 8;
-const COLORS = ["#FF7FAA", "#A88BFF", "#5FD3B0", "#FFA94D", "#5DB8FF", "#F2C94C", "#FF5E6C", "#34C3C9"];   // アプリと同じ（Theme.playerColors）
+const MAX_PLAYERS = 16;   // Web 版は16人まで。遊びごとの上限は core/games.js の max
+const COLORS = ["#FF7FAA", "#A88BFF", "#5FD3B0", "#FFA94D", "#5DB8FF", "#F2C94C", "#FF5E6C", "#34C3C9", "#B07CFF", "#7ED957", "#FF8FD8", "#4A90E2", "#E8A33D", "#9C6B4E", "#00A88F", "#8E9AAF"];   // アプリと同じ（Theme.playerColors）
 const INK = ["#2B2540", "#FF4D6D", "#3D8BFF", "#FFFFFF", "#8B5A2B", "#FFC83D", "#34C26B", "#FF8A2B", "#FF9EC8", "#9B6BFF", "#9AA0A6"];
 const PALETTE = [0, 1, 2, 4, 5, 6, 7, 8, 9, 10];
 const ROLE_CARD = { "人狼": 1, "村人": 2, "占い師": 3, "霊媒師": 4, "騎士": 5, "狂人": 6 };
@@ -26,7 +26,7 @@ const store = { get(k, d) { try { return localStorage.getItem(k) ?? d; } catch {
 const newCode = () => Array.from({ length: 4 }, () => "ABCDEFGHJKLMNPQRSTUVWXYZ"[Math.floor(Math.random() * 24)]).join("");
 // その人の印。タブごと（同じタブなら読み込み直しても同じ＝つなぎ直しで同じ人として戻れる）
 const myKey = (() => { let k = ""; try { k = sessionStorage.getItem("moripa.pid") || ""; } catch {} if (!k) { k = "p" + Math.random().toString(36).slice(2, 10); try { sessionStorage.setItem("moripa.pid", k); } catch {} } return k; })();
-const face = (p, size = 46) => `<div class="face" style="width:${size}px;height:${size}px;font-size:${size * .43}px;background:${COLORS[(p?.color ?? 0) % 8]}">${esc((p?.name || "?").slice(0, 1))}</div>`;
+const face = (p, size = 46) => `<div class="face" style="width:${size}px;height:${size}px;font-size:${size * .43}px;background:${COLORS[(p?.color ?? 0) % COLORS.length]}">${esc((p?.name || "?").slice(0, 1))}</div>`;
 let wakeLock = null;
 async function keepAwake() { try { if ("wakeLock" in navigator && !wakeLock) { wakeLock = await navigator.wakeLock.request("screen"); wakeLock.addEventListener("release", () => { wakeLock = null; }); } } catch {} }
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && (host || guest)) keepAwake(); });
@@ -81,9 +81,9 @@ class Host {
       if (pid === this.me.id || (known && known.isBot)) { this.send(sid, { t: "notice", s: "この名前では入れません" }); return; }
       if (!known) {
         if (this.game) { this.send(sid, { t: "full", why: "いま遊んでいる最中です。終わるまで待ってね" }); return; }
-        if (this.players.length >= MAX_PLAYERS) { this.send(sid, { t: "full", why: "部屋がいっぱいです（8人まで）" }); return; }
+        if (this.players.length >= MAX_PLAYERS) { this.send(sid, { t: "full", why: "部屋がいっぱいです（16人まで）" }); return; }
         const used = new Set(this.players.map(p => p.color));
-        const want = +m.color; this.players.push({ id: pid, name, color: want >= 0 && want < 8 && !used.has(want) ? want : [...COLORS.keys()].find(i => !used.has(i)) ?? 0, isBot: false, botLevel: 2 });
+        const want = +m.color; this.players.push({ id: pid, name, color: want >= 0 && want < COLORS.length && !used.has(want) ? want : [...COLORS.keys()].find(i => !used.has(i)) ?? 0, isBot: false, botLevel: 2 });
       } else if (!this.game) known.name = name;
       this.sock[pid] = sid; this.broadcast(); this.matchReady(); return;
     }
@@ -429,7 +429,7 @@ function renderTop() {
     <div class="homebar">${soundBtnHTML()}<button class="iconbtn" id="settings" aria-label="設定">⚙️</button></div>
     <div class="homelogo"><img src="assets/logo.png" alt="もりもりパーティーゲーム（もりパ）" width="1000" height="367"></div>
     <p class="tagline">アプリなしで、目の前のみんなと。</p>
-    <div class="chips left"><span>URL を開くだけ</span><span>8台までつながる</span><span>ルールは絵で</span></div>
+    <div class="chips left"><span>URL を開くだけ</span><span>16人までつながる</span><span>ルールは絵で</span></div>
     <div class="namecard">
       <div class="row">${face({ name: name || "？", color: myColor }, 46)}<div class="grow"><small class="sub">あなたの名前</small><input id="name" type="text" maxlength="10" placeholder="名前" value="${esc(name)}"></div><span class="sub">✏️</span></div>
       <div class="colors">${COLORS.map((c, i) => `<button class="dot ${i === myColor ? "on" : ""}" data-color="${i}" style="background:${c}" aria-label="色 ${i + 1}"></button>`).join("")}</div>
@@ -579,7 +579,7 @@ function showRuleSheet(key, room) {
 /// 順番を決めるルーレット（アプリの RouletteOverlay）
 function showRoulette(m) {
   const n = Math.max(m.players.length, 1), slice = 360 / n, wi = Math.max(0, m.players.findIndex(p => p.id === m.winner));
-  const grad = m.players.map((p, i) => `${COLORS[p.color % 8]} ${i * slice}deg ${(i + 1) * slice}deg`).join(",");
+  const grad = m.players.map((p, i) => `${COLORS[p.color % COLORS.length]} ${i * slice}deg ${(i + 1) * slice}deg`).join(",");
   const d = document.createElement("div"); d.className = "roulette";
   d.innerHTML = `<div class="rarrow">▼</div><div class="rbox"><div class="rwheel" style="background:conic-gradient(${grad})">${m.players.map((p, i) => `<span style="transform:rotate(${(i + 0.5) * slice}deg) translateY(-90px)">${esc(p.name)}</span>`).join("")}</div>
     <div class="rhub">くるくる</div></div><div class="rtext">順番を決めています…</div>`;
