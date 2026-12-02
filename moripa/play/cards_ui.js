@@ -1,5 +1,6 @@
 // トランプの台（大富豪・ダウト・ページワン・セブンブリッジ・ババ抜き・ただのトランプ）。並べ方はアプリの TableScreen／〇〇Board に合わせる（12/2）。見た目は cards.css
 "use strict";
+import { confettiPop } from "./fx.js";
 import { SUITS, isRed, rankLabel } from "./core/common.js";
 import { DAIFUGO_RULE_LABELS as LABELS, defaultDaifugoRules } from "./core/cards.js";
 
@@ -7,7 +8,7 @@ export const DAIFUGO_RULE_LABELS = LABELS.map(l => [l.key, l.name, l.note]);
 export { defaultDaifugoRules };
 
 let selected = new Set(), handKey = "", wildFor = null;
-let hidden = false, lastTop = "";   // 手札をかくす（アプリの HideHandButton。押している間だけ見える）・最後に出た組
+let hidden = false, lastTop = "", lastHandN = 0, lastRanks = 0;   // 手札をかくす（アプリの HideHandButton。押している間だけ見える）・最後に出た組
 /// 新しく出た組だけ「バン！」と出す（選ぶたびの描き直しでは動かさない）
 const bang = top => { const key = top.map(c => c.id).join("-"); if (key === lastTop) return ""; lastTop = key; return "bang"; };
 // 紙のトランプの見た目（SVG。100×140 の札に、角の数字とマーク・本物と同じマークの並び・絵札の枠）
@@ -197,6 +198,12 @@ renderCards.bind = (v, room, { act, me }) => {
     resizeHooked = true; let t = 0;
     window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(() => { if (document.querySelector(".ct-dock")) rerender(); }, 150); });
   }
+  // 配る：手札がまとめて増えたら、上から1枚ずつ飛んでくる。上がった人が出たら紙吹雪
+  const nowN = v.myHand.length, fanEl = app.querySelector(".ct-fan");
+  if (fanEl && nowN > lastHandN + 3) { fanEl.querySelectorAll("[data-card]").forEach((el, i) => { el.style.animationDelay = `${i * 45}ms`; }); fanEl.classList.add("deal"); }
+  lastHandN = nowN;
+  if (v.ranking.length > lastRanks && lastRanks >= 0 && !v.over) { const who = v.ranking[v.ranking.length - 1]; confettiPop(who === me ? "上がり！" : `${by(who).name} 上がり！`); }
+  lastRanks = v.over ? -1 : v.ranking.length; if (!v.ranking.length) lastRanks = 0;
   app.querySelectorAll(".ct-fan [data-card]").forEach(el => el.onclick = () => {
     if (hidden) return;
     const id = +el.dataset.card;

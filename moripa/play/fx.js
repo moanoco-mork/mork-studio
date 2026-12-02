@@ -933,3 +933,17 @@ export const waitingHTML = safe(function (v, ctx) {
   if (sub.length) return `<div class="fx-answered"><b>答えた人</b>${sub.map(id => { const p = playerOf(v, id); return p ? avatar(p, 30) : ""; }).join("")}<span class="n">${sub.length}/${players.length}</span></div>`;
   return "";
 }, "");
+
+/// 軽い紙吹雪と大きな一言（transform と opacity だけで動かす。1.6秒で消える）
+const POP_COLORS = ["#FF5E94", "#FFD24A", "#4FE3F0", "#A88BFF", "#D8F536", "#FF9A3C"];
+export function confettiPop(text = "") {
+  if (!hasDOM) return;
+  const el = document.createElement("div"); el.className = "cpop"; el.setAttribute("aria-hidden", "true");
+  el.innerHTML = (text ? `<b>${esc(text)}</b>` : "") + Array.from({ length: 24 }, (_, i) => {
+    const a = (i / 24) * Math.PI * 2, d = 120 + (i * 37) % 90;
+    return `<i style="background:${POP_COLORS[i % 6]};--x:${Math.round(Math.cos(a) * d)}px;--y:${Math.round(Math.sin(a) * d - 60)}px;--r:${(i * 67) % 360}deg;animation-delay:${(i % 4) * 30}ms"></i>`;
+  }).join("");
+  document.body.appendChild(el);
+  try { Jingle.play(true); } catch {}
+  setTimeout(() => el.remove(), 1700);
+}

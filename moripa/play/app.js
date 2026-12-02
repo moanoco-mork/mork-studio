@@ -8,7 +8,7 @@ import { Werewolf } from "./core/party_werewolf.js";
 import { renderCards, DAIFUGO_RULE_LABELS, defaultDaifugoRules } from "./cards_ui.js";
 import { openSolo } from "./solo.js";
 import { RULES } from "./rules_data.js";
-import { fxOnView, fxReset, fxRevealCount, fxRevealAll, bigCountdownHTML, partyBandHTML, waitingHTML, secretCardHTML, bindSecretCard, reachBadgeHTML, soundBtnHTML, setSound } from "./fx.js";
+import { fxOnView, fxReset, fxRevealCount, fxRevealAll, bigCountdownHTML, partyBandHTML, waitingHTML, secretCardHTML, bindSecretCard, reachBadgeHTML, soundBtnHTML, setSound, confettiPop } from "./fx.js";
 
 const MAX_PLAYERS = 8;
 const COLORS = ["#FF7FAA", "#A88BFF", "#5FD3B0", "#FFA94D", "#5DB8FF", "#F2C94C", "#FF5E6C", "#34C3C9"];   // アプリと同じ（Theme.playerColors）
@@ -277,10 +277,23 @@ function show(m) {
 
 // ---------- 画面 ----------
 /// 画面が変わったときだけ、ふわっと出す（同じ画面の書き直しでは動かさない）
-let lastPhase = "", seenPlayers = new Set();
+let lastPhase = "", seenPlayers = new Set(), seenOnce = new Set(), overShown = false;
+/// 遊びが始まった瞬間の「スタート！」
+function startPop() { const d = document.createElement("div"); d.className = "startpop"; d.innerHTML = "<b>スタート！</b>"; document.body.appendChild(d); setTimeout(() => d.remove(), 1200); }
 function enterFx() {
   const key = screen.phase === "table" ? "table:" + (screen.view?.game || "") : screen.phase;
-  if (key !== lastPhase) { app.classList.remove("enter"); void app.offsetWidth; app.classList.add("enter"); lastPhase = key; }
+  if (key !== lastPhase) {
+    app.classList.remove("enter"); void app.offsetWidth; app.classList.add("enter");
+    clearTimeout(enterFx.t); enterFx.t = setTimeout(() => app.classList.remove("enter"), 900);   // 同じ画面の書き直しでは動かさない（12/2 モリオ「仮の人を足すたびに再読み込みが入るみたい」）
+    if (key.startsWith("table:") && !screen.view?.over) startPop();
+    lastPhase = key;
+  }
+  // 初めて出たものだけ動かす（発表・順位。描き直しでは動かさない）
+  app.querySelectorAll("[data-once]").forEach(e => { if (!seenOnce.has(e.dataset.once)) { e.classList.add("fresh"); seenOnce.add(e.dataset.once); } });
+  // 勝ち負けが決まった瞬間に紙吹雪
+  const v = screen.phase === "table" ? screen.view : null;
+  if (v?.over && !overShown) { overShown = true; const w = screen.room?.players.find(p => p.id === v.ranking[0]); if (w) confettiPop(`🏆 ${w.name}${v.party?.winLose ? " たちの勝ち！" : " の勝ち！"}`); }
+  if (v && !v.over) overShown = false;
   // 入ってきた人だけポンと出す
   app.querySelectorAll("[data-pid]").forEach(e => { if (!seenPlayers.has(e.dataset.pid)) { e.classList.add("newcomer"); seenPlayers.add(e.dataset.pid); } });
 }
@@ -546,7 +559,7 @@ function renderLobby(room) {
   const humans = room.players.filter(p => !p.isBot).length;
   app.innerHTML = `
     <div class="backrow"><button class="backbtn" id="lobbyback" aria-label="トップへ戻る">‹</button></div>
-    <div class="roombanner"><span class="dec">🎉</span><span class="dec">🎈</span><span class="dec">✨</span><span class="dec">🎊</span><span class="dec">⭐️</span><span class="dec">🎈</span>
+    <div class="roombanner" data-once="banner:${esc(room.code)}"><span class="dec">🎉</span><span class="dec">🎈</span><span class="dec">✨</span><span class="dec">🎊</span><span class="dec">⭐️</span><span class="dec">🎈</span>
       <b>${isHost ? "部屋を作ったよ！" : "部屋に入ったよ！"}</b><small>${isHost ? "みんなを呼ぼう。QR か URL で入れます" : "親が遊びを選ぶのを待とう"}</small></div>
     <div class="card center">
       <div class="sub">部屋の番号</div><div class="code">${esc(room.code)}</div>
@@ -653,8 +666,8 @@ function overHTML(v, room, isHost) {
   if (!v.over) return "";
   const by = id => room.players.find(p => p.id === id) || { name: "?", color: 0 };
   const sc = v.party?.scores || {}, winLose = v.party?.winLose;
-  return `<div class="card result"><div class="big">🏆</div><h2 class="center">${esc(by(v.ranking[0]).name)} ${winLose ? "たちの勝ち！" : "の勝ち！"}</h2>
-    ${v.ranking.map((id, i) => `<div class="rank"><b class="pos">${winLose ? (sc[id] ? "勝ち" : "負け") : (i + 1) + "位"}</b>${face(by(id), 36)}<span class="grow">${esc(by(id).name)}</span>${v.party && !winLose ? `<b>${sc[id] ?? 0}</b>` : ""}</div>`).join("")}
+  return `<div class="card result" data-once="result:${esc(room.code)}:${v.ranking.join("")}"><div class="big">🏆</div><h2 class="center">${esc(by(v.ranking[0]).name)} ${winLose ? "たちの勝ち！" : "の勝ち！"}</h2>
+    ${v.ranking.map((id, i) => `<div class="rank ${i === 0 ? "first" : ""}" data-once="over:${esc(room.code)}:${v.ranking.join("")}:${i}" style="--d:${i * 160}ms"><b class="pos">${winLose ? (sc[id] ? "勝ち" : "負け") : (i + 1) + "位"}</b>${face(by(id), 36)}<span class="grow">${esc(by(id).name)}</span>${v.party && !winLose ? `<b>${sc[id] ?? 0}</b>` : ""}</div>`).join("")}
     ${room.match ? `${isHost ? `<button class="btn" id="rematch">もう1回（同じメンバーで）</button>` : `<p class="wait">もう1回やるかは、部屋を作った人が決めます</p>`}<button class="btn ghost" id="leave">やめる</button>`
       : isHost ? `<button class="btn" id="again">待合室へ（次の遊びを選ぶ）</button>` : `<p class="wait">親の操作を待っています…</p>`}</div>`;
 }
@@ -666,7 +679,7 @@ function partyHTML(v, room, isHost) {
   const head = (P.headline || P.emoji) ? `<div class="headline">${P.emoji && P.input.t !== "drawing" ? `<div class="emoji">${esc(P.emoji)}</div>` : ""}<div>${esc(P.headline)}</div></div>` : "";
   const cd = P.timerEnd && COUNTDOWN[v.game] && P.input.t !== "drawing" ? bigCountdownHTML(P.timerEnd, ...COUNTDOWN[v.game]) : "";
   const n = fxRevealCount(v), shown = P.reveals.slice(0, n === Infinity ? P.reveals.length : n);
-  const reveals = shown.length ? `<div class="reveals">${shown.map(r => `<div class="rv">${r.player && by(r.player) ? face(by(r.player), 34) : ""}<div class="grow">${r.player && by(r.player) ? `<small class="sub">${esc(by(r.player).name)}</small><br>` : ""}<b>${nl(r.text)}</b>${r.sub ? `<div class="sub">${nl(r.sub)}</div>` : ""}${r.drawing !== null && r.drawing !== undefined ? `<canvas class="sk" data-sketch="${esc(r.drawing)}"></canvas>` : ""}</div></div>`).join("")}</div>
+  const reveals = shown.length ? `<div class="reveals">${shown.map((r, i) => `<div class="rv" data-once="rv:${esc(P.phase)}:${i}:${esc(String(r.text).slice(0, 12))}">${r.player && by(r.player) ? face(by(r.player), 34) : ""}<div class="grow">${r.player && by(r.player) ? `<small class="sub">${esc(by(r.player).name)}</small><br>` : ""}<b>${nl(r.text)}</b>${r.sub ? `<div class="sub">${nl(r.sub)}</div>` : ""}${r.drawing !== null && r.drawing !== undefined ? `<canvas class="sk" data-sketch="${esc(r.drawing)}"></canvas>` : ""}</div></div>`).join("")}</div>
     ${shown.length < P.reveals.length ? `<button class="linkbtn center block" id="revealall">全部めくる</button>` : ""}` : "";
   const next = P.hostNext && isHost ? `<button class="btn ghost" id="next">${esc(P.hostNext)}</button>` : "";
   return `${safe(() => partyBandHTML(v, ctx))}<div class="pill">${esc(P.phase)}</div>${cd}${head}${safe(() => secretCardHTML(v))}${inputHTML(P, room)}${safe(() => waitingHTML(v, ctx))}${reveals}${next}<p class="log">${esc(v.log)}</p>`;
