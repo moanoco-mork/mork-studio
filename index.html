@@ -133,6 +133,19 @@ footer ul{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-wrap:wrap;g
 .hero2 .body{margin:0 auto 10px}
 @media (max-width:980px){.hero.hero2{grid-template-columns:1fr;gap:20px}}
 @media (max-width:720px){.hero.hero2{display:flex;flex-direction:column;align-items:stretch}.hero.hero2 > .hero-logo{display:flex}.hero2 .hero-right .crowd{max-width:340px;margin:0 auto 4px}.hero2 .sub{font-size:19px}}
+/* もりパ Web 版の入り口（12/2 モリオ 案A・イロハのラフ） */
+.mpweb{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto 170px;gap:24px;align-items:center;margin:28px 0 56px;padding:24px 32px;border:3px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 var(--ink);background:linear-gradient(100deg,#ff5f9e 0%,#c45fc7 55%,#8a64f0 100%);color:#fff;text-decoration:none}
+.mpweb .mp-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.mpweb .mp-logo{width:220px;height:auto;display:block}
+.mpweb .mp-tag{background:#ffe066;color:var(--ink);border:3px solid var(--ink);border-radius:999px;padding:2px 16px;font-weight:900;font-size:15px;line-height:1.5}
+.mpweb .mp-h{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:30px;line-height:1.3;margin:12px 0 6px;letter-spacing:.02em;text-shadow:0 2px 0 rgba(38,43,51,.35)}
+.mpweb .mp-p{margin:0;font-weight:700;font-size:15px;line-height:1.7}
+.mpweb .mp-btn{display:inline-block;white-space:nowrap;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:999px;box-shadow:4px 4px 0 var(--ink);padding:14px 30px;font-weight:900;font-size:18px}
+.mpweb:hover .mp-btn{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.mpweb .mp-phone{width:150px;margin:-56px 0 -40px;transform:rotate(8deg);border:6px solid var(--ink);border-radius:24px;overflow:hidden;background:var(--ink);box-shadow:5px 5px 0 rgba(38,43,51,.5)}
+.mpweb .mp-phone img{display:block;width:100%;height:auto;border-radius:16px}
+@media (max-width:860px){.mpweb{grid-template-columns:minmax(0,1fr) 120px;padding:20px;gap:14px}.mpweb .mp-btnwrap{grid-column:1/2;grid-row:2}.mpweb .mp-phone{grid-column:2;grid-row:1/3;width:116px;margin:0}.mpweb .mp-logo{width:170px}.mpweb .mp-h{font-size:22px}.mpweb .mp-p{font-size:13px}.mpweb .mp-btn{font-size:16px;padding:11px 20px}}
+@media (max-width:420px){.mpweb{grid-template-columns:minmax(0,1fr) 96px}.mpweb .mp-phone{width:94px;border-width:4px;border-radius:18px}.mpweb .mp-logo{width:150px}.mpweb .mp-tag{font-size:12px;padding:1px 10px}}
 </style>
 <script src="apps.js"></script>
 <script src="staff.js"></script>
@@ -154,6 +167,16 @@ footer ul{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-wrap:wrap;g
       <p class="body"><span class="nw">オーナーのモルクが「こんなアプリがほしい」と言うと、</span><wbr><span class="nw">AI のスタッフたちが、</span><wbr><span class="nw">設計・デザイン・開発まで進めます。</span></p>
     </div>
   </section>
+
+  <a class="mpweb" href="moripa/play/" aria-label="もりもりパーティーゲーム Web 版をブラウザで遊ぶ">
+    <div class="mp-text">
+      <div class="mp-top"><img class="mp-logo" src="assets/moripa/web_logo.png" alt="もりもりパーティーゲーム" width="480" height="176"><span class="mp-tag">Web 版</span></div>
+      <p class="mp-h"><span style="display:inline-block">アプリなしで、</span><span style="display:inline-block">今すぐ遊べる</span></p>
+      <p class="mp-p">スマホでもパソコンでも、ブラウザで開くだけ。トランプ・人狼・お絵描きを、その場のみんなで。</p>
+    </div>
+    <div class="mp-btnwrap"><span class="mp-btn">ブラウザで遊ぶ →</span></div>
+    <div class="mp-phone" aria-hidden="true"><img src="assets/moripa/web_banner_screen.jpg" alt="" width="360" height="782" loading="lazy"></div>
+  </a>
 
   <section class="apps" id="apps">
     <div class="head"><h2>アプリ</h2><p class="sec-note" id="apps-note">新しい順に並べています。</p></div>
