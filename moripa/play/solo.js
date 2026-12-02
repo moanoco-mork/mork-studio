@@ -3,6 +3,7 @@
 "use strict";
 import { PENALTIES, FACES, POSES } from "./solo_data.js";
 import { RULES } from "./rules_data.js";
+import { soundOn, soundBtnHTML } from "./fx.js";
 
 const app = () => document.getElementById("app");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -20,7 +21,7 @@ export function setBg(name) {
 
 // ---------- 音（WebAudio で作る。泣き声だけアプリの録音） ----------
 let ac = null;
-const audio = () => { try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === "suspended") ac.resume(); } catch {} return ac; };
+const audio = () => { if (!soundOn()) return null; try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === "suspended") ac.resume(); } catch {} return ac; };
 function noise(dur, freq, gain = 0.4, type = "bandpass") {
   const a = audio(); if (!a) return;
   const b = a.createBuffer(1, a.sampleRate * dur, a.sampleRate), d = b.getChannelData(0);
@@ -41,11 +42,11 @@ const Jingle = {
   pop: () => { noise(0.5, 1400, 1.2, "lowpass"); tone(90, 0.3, 0.6, "square", 0.5); },
   heartbeat: () => { tone(60, 0.12, 0.7); setTimeout(() => tone(55, 0.12, 0.5), 160); },
   whimper: () => tone(700, 0.5, 0.18, "triangle", 1.4),
-  cry: () => { try { const s = new Audio("assets/solo/cry.m4a"); s.play(); onLeave(() => s.pause()); return s; } catch { return null; } },
+  cry: () => { if (!soundOn()) return null; try { const s = new Audio("assets/solo/cry.m4a"); s.play(); onLeave(() => s.pause()); return s; } catch { return null; } },
   fanfare: () => [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => tone(f, 0.25, 0.25, "triangle"), i * 110)),
   dun: () => { tone(110, 0.6, 0.5, "sawtooth", 0.9); setTimeout(() => tone(82, 0.9, 0.5, "sawtooth", 0.9), 260); },
 };
-const speak = t => { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "ja-JP"; u.rate = 1.05; speechSynthesis.speak(u); } catch {} };
+const speak = t => { if (!soundOn()) return; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "ja-JP"; u.rate = 1.05; speechSynthesis.speak(u); } catch {} };
 
 // ---------- 動き（揺れ・傾き）。iPhone は押したときに許可を聞く ----------
 async function askMotion() {
@@ -81,7 +82,7 @@ function nextMyOdai() {
 }
 
 // ---------- 画面の部品 ----------
-const header = (title, backTo = "menu") => `<div class="bar"><button class="mini wide" data-go="${backTo}">‹ もどる</button><b class="grow center">${esc(title)}</b><span style="width:60px"></span></div>`;
+const header = (title, backTo = "menu") => `<div class="bar"><button class="mini wide" data-go="${backTo}">‹ もどる</button><b class="grow center">${esc(title)}</b><span style="width:60px;text-align:right">${soundBtnHTML()}</span></div>`;
 /// はじめの説明（アプリの GameIntro）：ルールの絵を左右にめくる → 「負けた人は…」の帯 → はじめる！
 function intro(emoji, title, how, rules) {
   const cards = (RULES[rules] || []).filter(c => c[2] === "always");

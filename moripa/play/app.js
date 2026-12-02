@@ -8,7 +8,7 @@ import { Werewolf } from "./core/party_werewolf.js";
 import { renderCards, DAIFUGO_RULE_LABELS, defaultDaifugoRules } from "./cards_ui.js";
 import { openSolo } from "./solo.js";
 import { RULES } from "./rules_data.js";
-import { fxOnView, fxReset, fxRevealCount, fxRevealAll, bigCountdownHTML, partyBandHTML, waitingHTML, secretCardHTML, bindSecretCard, reachBadgeHTML } from "./fx.js";
+import { fxOnView, fxReset, fxRevealCount, fxRevealAll, bigCountdownHTML, partyBandHTML, waitingHTML, secretCardHTML, bindSecretCard, reachBadgeHTML, soundBtnHTML, setSound } from "./fx.js";
 
 const MAX_PLAYERS = 8;
 const COLORS = ["#FF7FAA", "#A88BFF", "#5FD3B0", "#FFA94D", "#5DB8FF", "#F2C94C", "#FF5E6C", "#34C3C9"];   // アプリと同じ（Theme.playerColors）
@@ -276,6 +276,15 @@ function show(m) {
 }
 
 // ---------- 画面 ----------
+/// 画面が変わったときだけ、ふわっと出す（同じ画面の書き直しでは動かさない）
+let lastPhase = "", seenPlayers = new Set();
+function enterFx() {
+  const key = screen.phase === "table" ? "table:" + (screen.view?.game || "") : screen.phase;
+  if (key !== lastPhase) { app.classList.remove("enter"); void app.offsetWidth; app.classList.add("enter"); lastPhase = key; }
+  // 入ってきた人だけポンと出す
+  app.querySelectorAll("[data-pid]").forEach(e => { if (!seenPlayers.has(e.dataset.pid)) { e.classList.add("newcomer"); seenPlayers.add(e.dataset.pid); } });
+}
+new MutationObserver(() => enterFx()).observe(app, { childList: true });
 function render() {
   const s = screen;
   if (s.phase === "solo") return;
@@ -344,7 +353,7 @@ function showSettings() {
     d.querySelector("#sclose").onclick = () => d.remove();
     d.onclick = e => { if (e.target === d) d.remove(); };
     d.querySelectorAll("[data-theme]").forEach(b => b.onclick = () => { store.set("moripa.theme", b.dataset.theme); applyTheme(); render(); draw(); });
-    d.querySelector("#snd").onchange = e => store.set("moripa.sound", e.target.checked ? "1" : "0");
+    d.querySelector("#snd").onchange = e => setSound(e.target.checked);
     d.querySelector("#showguide").onclick = () => { d.remove(); showGuide(); };
   };
   document.body.appendChild(d); draw();
@@ -359,7 +368,7 @@ function renderTop() {
   const myColor = +store.get("moripa.color", 0);
   const name = store.get("moripa.name", "");
   app.innerHTML = `
-    <div class="homebar"><button class="iconbtn" id="settings" aria-label="設定">⚙️</button></div>
+    <div class="homebar">${soundBtnHTML()}<button class="iconbtn" id="settings" aria-label="設定">⚙️</button></div>
     <div class="homelogo"><img src="assets/logo.png" alt="もりもりパーティーゲーム（もりパ）" width="1000" height="367"></div>
     <p class="tagline">アプリなしで、目の前のみんなと。</p>
     <div class="chips left"><span>URL を開くだけ</span><span>8台までつながる</span><span>ルールは絵で</span></div>
@@ -528,7 +537,7 @@ function renderLobby(room) {
   const isHost = !!host, g = gameInfo(room.gameKey);
   if (room.match) {
     app.innerHTML = `<div class="backrow"><button class="backbtn" id="lobbyback" aria-label="トップへ戻る">‹</button></div>${logo(true)}<div class="card center"><div class="big">🤝</div><h2>${esc(g?.name ?? "")}</h2><p class="sub">みんながそろったら始まります</p>
-      <div class="players" style="justify-content:center">${room.players.map(p => `<div class="chip">${face(p)}<span>${esc(p.name)}</span></div>`).join("")}</div></div>${noticeBar()}`;
+      <div class="players" style="justify-content:center">${room.players.map(p => `<div class="chip" data-pid="${esc(p.id)}">${face(p)}<span>${esc(p.name)}</span></div>`).join("")}</div></div>${noticeBar()}`;
     document.getElementById("lobbyback").onclick = isHost ? confirmClose : confirmLeave;
     return;
   }
@@ -547,7 +556,7 @@ function renderLobby(room) {
       <button class="btn ghost" id="copy">URL をコピー</button>
     </div>
     <h2>入った人（${room.players.length}/${MAX_PLAYERS}）</h2>
-    <div class="players">${room.players.map(p => `<div class="chip ${p.online ? "" : "off"}">${face(p)}<span>${esc(p.name)}${p.id === room.hostId ? "（親）" : ""}</span></div>`).join("")}</div>
+    <div class="players">${room.players.map(p => `<div class="chip ${p.online ? "" : "off"}" data-pid="${esc(p.id)}">${face(p)}<span>${esc(p.name)}${p.id === room.hostId ? "（親）" : ""}</span></div>`).join("")}</div>
     ${isHost ? `
       <h2>遊び</h2>
       <div class="tabs">${CATEGORIES.map(c => `<button class="tab ${c === lobbyTab ? "on" : ""}" data-tab="${c}">${c}</button>`).join("")}</div>
@@ -622,7 +631,7 @@ function renderTable(s) {
   clearInterval(tick);
   const v = s.view, room = s.room, isHost = !!host;
   const top = `<div class="gbar"><b>${esc(gameName(v.game))}</b>${v.party && v.party.rounds > 1 ? `<span class="sub">${v.party.round}/${v.party.rounds}</span>` : ""}
-    <span class="grow"></span><span id="clock" class="clock"></span>${isHost ? `<button class="quitbtn" id="quit">✕ やめる</button>` : `<button class="quitbtn small" id="leavegame">抜ける</button>`}<button class="morebtn" id="rulesbtn" aria-label="ルール">…</button></div>`;
+    <span class="grow"></span><span id="clock" class="clock"></span>${isHost ? `<button class="quitbtn" id="quit">✕ やめる</button>` : `<button class="quitbtn small" id="leavegame">抜ける</button>`}${soundBtnHTML()}<button class="morebtn" id="rulesbtn" aria-label="ルール">…</button></div>`;
   let body;
   if (v.party) body = partyHTML(v, room, isHost);
   else body = renderCards(v, room, { act, isHost, me: myId(), esc, face, reach: id => reachBadgeHTML(v, id) });

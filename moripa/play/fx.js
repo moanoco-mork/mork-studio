@@ -94,12 +94,18 @@ function fitWidth(el, min = 0.5) {
 let AC = null;
 const chans = {};
 const bufs = {};
-let soundPref = null;
-function soundOn() {
-  if (soundPref !== null) return soundPref;
+export function soundOn() {
   try { const s = localStorage.getItem("moripa.sound"); return !(s === "0" || s === "false" || s === "off"); } catch { return true; }
 }
-export function setSound(on) { soundPref = !!on; try { localStorage.setItem("moripa.sound", on ? "1" : "0"); } catch {} }
+export function setSound(on) {
+  try { localStorage.setItem("moripa.sound", on ? "1" : "0"); } catch {}
+  if (!on) { try { speechSynthesis.cancel(); } catch {} try { AC?.suspend(); } catch {} } else { try { AC?.resume(); } catch {} }
+  if (hasDOM) document.querySelectorAll("[data-snd]").forEach(b => { b.textContent = on ? "🔊" : "🔇"; b.setAttribute("aria-label", on ? "音を消す" : "音を出す"); });
+  if (hasDOM) dispatchEvent(new CustomEvent("moripa-sound", { detail: on }));
+}
+/// 音のオンオフのボタン（どの画面にも同じものを置く）
+export const soundBtnHTML = () => `<button class="sndbtn" data-snd aria-label="${soundOn() ? "音を消す" : "音を出す"}">${soundOn() ? "🔊" : "🔇"}</button>`;
+if (hasDOM) addEventListener("click", e => { const b = e.target.closest?.("[data-snd]"); if (b) { e.preventDefault(); setSound(!soundOn()); } }, true);
 function ac() {
   try {
     if (!AC) { const K = window.AudioContext || window.webkitAudioContext; if (!K) return null; AC = new K(); }
