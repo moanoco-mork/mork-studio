@@ -118,7 +118,7 @@ export class Werewolf {
   view(p) {
     const info = { round: this.day, scores: {} }, r = this.role[p], me = this.alive.has(p);
     let secret = `${r}：${NOTE[r]}`;
-    if (r === "人狼") secret += "\n仲間：" + this.players.map(q => q.id).filter(id => this.role[id] === "人狼" && id !== p).map(id => this.name(id)).join("・");
+    if (r === "人狼") { const mates = this.players.map(q => q.id).filter(id => this.role[id] === "人狼" && id !== p).map(id => this.name(id)); secret += mates.length ? "\n仲間：" + mates.join("・") : "\n人狼はあなた1人だけ"; }
     if (this.notes[p]?.length) secret += "\n" + this.notes[p].join("\n");
     if (!me && !this.isOver) secret += "\n（あなたは死んでしまった。静かに見守ろう）";
     info.secret = secret; info.card = r;

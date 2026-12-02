@@ -130,7 +130,8 @@
 .fx-face-f { position: absolute; inset: 0; transform: rotateY(180deg); }
 .fx-role .fx-flip { width: min(260px, 64vw, 42vh); }
 .fx-role .fx-face-b img, .fx-role .fx-face-f .fx-rcf { width: 100%; display: block; }
-.fx-role .fx-flip-in { filter: drop-shadow(0 0 10px rgba(0, 0, 0, .4)); }
+/* 影は面ごとに（札の箱に filter を付けると立体がつぶれて、めくっても裏のままになる）*/
+.fx-role .fx-face-b img, .fx-role .fx-face-f .fx-rcf { filter: drop-shadow(0 0 10px rgba(0, 0, 0, .4)); }
 .fx-role-text { font-size: 17px; font-weight: 800; color: #fff; min-height: 70px; line-height: 1.5; white-space: pre-line; max-width: 340px; }
 .fx-role-text span { opacity: 0; transition: opacity .3s; } .fx-role-text.on span { opacity: 1; transition-delay: .4s; }
 .fx-sec-card { width: 240px; height: 320px; }
