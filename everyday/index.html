@@ -15,6 +15,7 @@
 <style>
 :root{--ink:#262b33;--logo:#3d4f63;--muted:#5d6570;--bg:#f7f5ee;--card:#fff}
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 html,body{overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New",system-ui,sans-serif;line-height:1.8}
 img{max-width:100%;height:auto}
@@ -25,7 +26,8 @@ header{padding:16px 0;border-bottom:2px solid var(--ink)}
 .hero h1{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:40px;line-height:1.35;margin:0 0 12px}
 .hero h1 span{display:inline-block}
 .hero p{margin:0 0 22px;font-size:17px}
-.icons{display:flex;justify-content:center;gap:18px}
+.icons{display:flex;justify-content:center;gap:22px}
+.icons a{display:flex;flex-direction:column;align-items:center;gap:8px;width:96px;color:var(--ink);text-decoration:none;font-weight:900;font-size:13px;line-height:1.35}
 .icons img{width:72px;height:72px;border-radius:18px;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);background:#fff}
 .hero .free{display:inline-block;margin:30px 0 0;font-weight:900;background:#fff;border:3px solid var(--ink);border-radius:999px;padding:6px 20px}
 .app{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:center;background:var(--card);border:3px solid var(--ink);border-radius:20px;box-shadow:5px 5px 0 var(--ink);padding:24px;margin:0 0 28px}
@@ -34,8 +36,8 @@ header{padding:16px 0;border-bottom:2px solid var(--ink)}
 .scene{display:inline-block;font-weight:900;font-size:13px;color:#fff;border-radius:999px;padding:2px 14px;margin:0 0 8px}
 .app h2{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:28px;line-height:1.35;margin:0 0 10px}
 .app h2 span{display:inline-block}
-.nm{display:flex;gap:10px;align-items:center;font-weight:900;margin:0 0 10px}
-.nm img{width:36px;height:36px;border-radius:9px;border:2px solid var(--ink)}
+.nm{display:flex;gap:12px;align-items:center;font-weight:900;font-size:20px;margin:0 0 12px}
+.nm img{width:52px;height:52px;border-radius:13px;border:2px solid var(--ink)}
 .app ul{margin:0 0 16px;padding:0 0 0 1.2em}
 .app li{margin:3px 0}
 .btns{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
@@ -52,6 +54,7 @@ footer{border-top:2px solid var(--ink);padding:18px 0 40px;font-size:13px;color:
   .app .shot{max-width:210px;margin:0 auto}
   .app h2{font-size:23px}
   .icons img{width:60px;height:60px}
+  .icons{gap:12px}.icons a{width:84px;font-size:12px}
 }
 </style>
 </head><body>
@@ -60,16 +63,17 @@ footer{border-top:2px solid var(--ink);padding:18px 0 40px;font-size:13px;color:
 <section class="hero">
   <h1><span>毎日の移動を、</span><span>ちょっと便利に</span></h1>
   <p>おでかけを残す。寝過ごさない。日報をラクに。<br>移動にまつわる iPhone アプリ3本です。</p>
-  <div class="icons"><img src="../assets/tekuteku-icon.jpg" alt="てくてくダイヤリー"><img src="../assets/ekikan-icon.png" alt="駅間アラーム"><img src="../assets/nippo-icon.png" alt="てくてく営業日報"></div>
+  <div class="icons"><a href="#tekuteku"><img src="../assets/tekuteku-icon.jpg" alt=""><span>てくてく<br>ダイヤリー</span></a><a href="#ekikan"><img src="../assets/ekikan-icon.png" alt=""><span>駅間<br>アラーム</span></a><a href="#nippo"><img src="../assets/nippo-icon.png" alt=""><span>てくてく<br>営業日報</span></a></div>
   <p class="free">どれも無料で始められます</p>
 </section>
 
 <article class="app c-teku" id="tekuteku">
   <div class="shot"><img src="../apps-set/teku.jpg" alt="行った場所が地図に残る画面" loading="lazy"></div>
   <div>
+    <div class="nm"><img src="../assets/tekuteku-icon.jpg" alt="">てくてくダイヤリー</div>
     <span class="scene">おでかけを残す</span>
     <h2><span>歩いた道と行った場所が、</span><span>勝手に日記になる</span></h2>
-    <div class="nm"><img src="../assets/tekuteku-icon.jpg" alt="">てくてくダイヤリー</div>
+    
     <ul>
       <li>持ち歩くだけで、歩数と行った場所が自動で残ります</li>
       <li>写真や予定といっしょに、カレンダーで振り返れます</li>
@@ -82,9 +86,10 @@ footer{border-top:2px solid var(--ink);padding:18px 0 40px;font-size:13px;color:
 <article class="app c-eki" id="ekikan">
   <div class="shot"><img src="../apps-set/ekikan.jpg" alt="降りる駅までの様子が出る画面" loading="lazy"></div>
   <div>
+    <div class="nm"><img src="../assets/ekikan-icon.png" alt="">駅間アラーム</div>
     <span class="scene">寝過ごさない</span>
     <h2><span>降りる駅の手前で、</span><span>イヤホンにだけ鳴る</span></h2>
-    <div class="nm"><img src="../assets/ekikan-icon.png" alt="">駅間アラーム</div>
+    
     <ul>
       <li>電車でうとうとしても、降りる駅の手前で起こしてくれます</li>
       <li>アラームはイヤホンにだけ。まわりに迷惑をかけません</li>
@@ -97,9 +102,10 @@ footer{border-top:2px solid var(--ink);padding:18px 0 40px;font-size:13px;color:
 <article class="app c-nippo" id="nippo">
   <div class="shot"><img src="../apps-set/nippo.jpg" alt="今日の予定と移動距離と日報の下書きの画面" loading="lazy"></div>
   <div>
+    <div class="nm"><img src="../assets/nippo-icon.png" alt="">てくてく営業日報</div>
     <span class="scene">日報をラクに</span>
     <h2><span>予定と移動から、</span><span>日報の下書きができている</span></h2>
-    <div class="nm"><img src="../assets/nippo-icon.png" alt="">てくてく営業日報</div>
+    
     <ul>
       <li>カレンダーの予定と動いた距離から、下書きを自動で作ります</li>
       <li>見て直して、Slack・Teams・メールへ送るだけ</li>
