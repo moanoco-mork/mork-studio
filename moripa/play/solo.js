@@ -454,14 +454,44 @@ async function camera(k, again) {
   const frameText = `<div class="camframe">${esc(k.kind === "face" ? k.text : "？？？")}</div>`;
   step(`<div class="cammsg"><div class="sbig">📱</div><div class="stitle">まわりの人に<br>スマホを渡して！</div><button class="btn" id="ok">受け取った</button><button class="btn ghost" id="camclose">とじる</button></div>`,
     () => wrap.querySelector("#ok").onclick = open);
-  async function open() {
-    try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: facing }, audio: movie }); }
-    catch { step(`<div class="cammsg"><div class="stitle">カメラが使えませんでした</div><p class="ssub">ブラウザの設定でカメラを許可してね。<br>お題：${esc(label)}</p><button class="btn" id="camclose">とじる</button></div>`); return; }
+  /// 映っているか（真っ暗でないか）を、小さく写して確かめる
+  function lit(v) {
+    if (!v.videoWidth) return false;
+    try { const c = document.createElement("canvas"); c.width = 32; c.height = 32; const x = c.getContext("2d"); x.drawImage(v, 0, 0, 32, 32);
+      const d = x.getImageData(0, 0, 32, 32).data; let sum = 0; for (let i = 0; i < d.length; i += 4) sum += d[i] + d[i + 1] + d[i + 2]; return sum / (d.length / 4) > 12; } catch { return true; }
+  }
+  /// iPhone の外側のカメラは何台もあり（広角・超広角など）、最初に選ばれた物が真っ暗なことがある。
+  /// 映らなければ、ふつうの背面カメラを名前で選び直し、それでもだめなら内側に切りかえる（12/2 モリオ「アウトカメラが真っ暗」）
+  async function getStream(tryNo) {
+    const audio = movie;
+    if (facing === "user") return navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio });
+    if (tryNo === 0) return navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio });
+    const cams = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === "videoinput");
+    const back = cams.find(d => /^(back camera|背面カメラ)$/i.test(d.label.trim())) || cams.find(d => /back|背面|rear/i.test(d.label) && !/ultra|超広角|telephoto|望遠|dual|デュアル|triple|トリプル/i.test(d.label)) || cams.find(d => /back|背面|rear/i.test(d.label));
+    if (!back) throw new Error("no back camera");
+    return navigator.mediaDevices.getUserMedia({ video: { deviceId: { exact: back.deviceId } }, audio });
+  }
+  async function open(tryNo = 0) {
+    try { stream = await getStream(tryNo); }
+    catch {
+      if (facing === "environment" && tryNo < 1) return open(tryNo + 1);
+      if (facing === "environment") { facing = "user"; return open(0); }
+      step(`<div class="cammsg"><div class="stitle">カメラが使えませんでした</div><p class="ssub">ブラウザの設定でカメラを許可してね。<br>お題：${esc(label)}</p><button class="btn" id="camclose">とじる</button></div>`); return;
+    }
     step(`<video id="cv" playsinline autoplay muted></video>${frameText}<div class="camtop"><button class="mini wide" id="flipcam">カメラ切りかえ</button><button class="mini wide" id="camclose">とじる</button></div>
       <div class="cambottom"><div class="stitle">スタンバイOK？</div><button class="btn" id="shoot">OK！</button></div>`, () => {
-      wrap.querySelector("#cv").srcObject = stream;
-      wrap.querySelector("#flipcam").onclick = () => { stop(); facing = facing === "user" ? "environment" : "user"; open(); };
+      const v = wrap.querySelector("#cv");
+      v.muted = true; v.setAttribute("playsinline", ""); v.srcObject = stream;
+      v.play?.().catch(() => {});
+      wrap.querySelector("#flipcam").onclick = () => { stop(); facing = facing === "user" ? "environment" : "user"; open(0); };
       wrap.querySelector("#shoot").onclick = countdown;
+      // 真っ暗なら選び直す
+      if (facing === "environment") setTimeout(() => {
+        if (!document.body.contains(v) || lit(v)) return;
+        stop();
+        if (tryNo < 1) open(tryNo + 1);
+        else { facing = "user"; open(0); const t = document.createElement("div"); t.className = "toast"; t.textContent = "外側のカメラが映らないので、内側のカメラにしました"; document.body.appendChild(t); setTimeout(() => t.remove(), 3500); }
+      }, 1500);
     });
   }
   function countdown() {
