@@ -91,7 +91,7 @@ export function partyInfo(o) {
     phase: o.phase ?? "", headline: o.headline ?? "", emoji: o.emoji ?? "", secret: o.secret ?? "", card: o.card ?? null,
     input: o.input ?? { t: "none" }, submitted: o.submitted ?? [], reveals: o.reveals ?? [], scores: o.scores ?? {},
     round: o.round ?? 1, rounds: o.rounds ?? 1, hostNext: o.hostNext ?? null, timerEnd: o.timerEnd ?? null,
-    winLose: !!o.winLose, spotlight: o.spotlight ?? null, gained: o.gained ?? {},
+    winLose: !!o.winLose, spotlight: o.spotlight ?? null, gained: o.gained ?? {}, roster: o.roster ?? null,
   };
 }
 export const reveal = (player, text, sub = "", drawing = null) => ({ player, text, sub, drawing });

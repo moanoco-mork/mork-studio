@@ -296,3 +296,18 @@
     animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .08s !important; transition-delay: 0s !important;
   }
 }
+
+/* この回の役職（12/2 モリオ「役職の説明をカードが配られたときに確認できるように」）*/
+.fx-role { overflow-y: auto; }
+.fx-ros-more { width: min(360px, 92vw); margin: 10px auto 24px; color: #fff; text-align: left; }
+.fx-ros-more summary { cursor: pointer; font-weight: 800; font-size: 14px; text-align: center; padding: 10px; border: 1.5px solid #ffffff55; border-radius: 999px; list-style: none; }
+.fx-ros-more summary::-webkit-details-marker { display: none; }
+.fx-roster { display: grid; gap: 12px; margin-top: 10px; text-align: left; }
+.fx-ros-team > b { display: block; font-size: 13px; margin-bottom: 6px; }
+.fx-ros-row { display: flex; gap: 10px; align-items: center; padding: 6px 8px; border-radius: 12px; background: #ffffff12; margin-bottom: 6px; }
+.fx-ros-row.me { outline: 2px solid #D8F536; }
+.fx-ros-card { width: 46px; flex: none; } .fx-ros-card .fx-rcf img { width: 46px; display: block; } .fx-ros-card .fx-rcf em { display: none; }
+.fx-ros-txt { display: flex; flex-direction: column; gap: 2px; font-size: 12px; line-height: 1.45; color: #ffffffd9; }
+.fx-ros-txt b { font-size: 15px; color: #fff; } .fx-ros-txt small { font-size: 12px; margin-left: 4px; opacity: .8; } .fx-ros-txt i { font-style: normal; font-size: 11px; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: #D8F536; color: #241A5C; }
+.fx-rosterov { position: fixed; inset: 0; background: #0b0820ee; color: #fff; overflow-y: auto; padding: 24px 16px 40px; display: flex; flex-direction: column; align-items: center; }
+.fx-rosterov .fx-roster { width: min(420px, 100%); }

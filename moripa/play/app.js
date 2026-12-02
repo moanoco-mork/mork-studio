@@ -8,7 +8,7 @@ import { Werewolf } from "./core/party_werewolf.js";
 import { renderCards, DAIFUGO_RULE_LABELS, defaultDaifugoRules } from "./cards_ui.js";
 import { openSolo } from "./solo.js";
 import { RULES } from "./rules_data.js";
-import { fxOnView, fxReset, fxRevealCount, fxRevealAll, bigCountdownHTML, partyBandHTML, waitingHTML, secretCardHTML, bindSecretCard, reachBadgeHTML, soundBtnHTML, setSound, confettiPop } from "./fx.js";
+import { showRoster, fxOnView, fxReset, fxRevealCount, fxRevealAll, bigCountdownHTML, partyBandHTML, waitingHTML, secretCardHTML, bindSecretCard, reachBadgeHTML, soundBtnHTML, setSound, confettiPop } from "./fx.js";
 
 const MAX_PLAYERS = 16;   // Web 版は16人まで。遊びごとの上限は core/games.js の max
 const COLORS = ["#FF7FAA", "#A88BFF", "#5FD3B0", "#FFA94D", "#5DB8FF", "#F2C94C", "#FF5E6C", "#34C3C9", "#B07CFF", "#7ED957", "#FF8FD8", "#4A90E2", "#E8A33D", "#9C6B4E", "#00A88F", "#8E9AAF"];   // アプリと同じ（Theme.playerColors）
@@ -728,7 +728,7 @@ function partyHTML(v, room, isHost) {
   const reveals = shown.length ? `<div class="reveals">${shown.map((r, i) => `<div class="rv" data-once="rv:${esc(P.phase)}:${i}:${esc(String(r.text).slice(0, 12))}">${r.player && by(r.player) ? face(by(r.player), 34) : ""}<div class="grow">${r.player && by(r.player) ? `<small class="sub">${esc(by(r.player).name)}</small><br>` : ""}<b>${nl(r.text)}</b>${r.sub ? `<div class="sub">${nl(r.sub)}</div>` : ""}${r.drawing !== null && r.drawing !== undefined ? `<canvas class="sk" data-sketch="${esc(r.drawing)}"></canvas>` : ""}</div></div>`).join("")}</div>
     ${shown.length < P.reveals.length ? `<button class="linkbtn center block" id="revealall">全部めくる</button>` : ""}` : "";
   const next = P.hostNext && isHost ? `<button class="btn ghost" id="next">${esc(P.hostNext)}</button>` : "";
-  return `${safe(() => partyBandHTML(v, ctx))}<div class="pill">${esc(P.phase)}</div>${cd}${head}${safe(() => secretCardHTML(v))}${inputHTML(P, room)}${safe(() => waitingHTML(v, ctx))}${reveals}${next}<p class="log">${esc(v.log)}</p>`;
+  return `${safe(() => partyBandHTML(v, ctx))}<div class="pill">${esc(P.phase)}</div>${cd}${head}${safe(() => secretCardHTML(v))}${P.roster ? `<p class="center"><button class="linkbtn" id="roster">📖 この回の役職と説明</button></p>` : ""}${inputHTML(P, room)}${safe(() => waitingHTML(v, ctx))}${reveals}${next}<p class="log">${esc(v.log)}</p>`;
 }
 const safe = f => { try { return f() || ""; } catch (e) { console.error(e); return ""; } };
 function inputHTML(P, room) {
@@ -748,6 +748,7 @@ function bindParty(v) {
   const send = s => act({ t: "submit", s: String(s), token });
   const on = (id, f) => { const e = document.getElementById(id); if (e) e.onclick = f; };
   on("send", () => { const i = document.getElementById("ans"); if (i.value.trim()) send(i.value.trim()); });
+  on("roster", () => showRoster(P.roster, P.card));
   const ans = document.getElementById("ans"); if (ans) { ans.onkeydown = e => { if (e.key === "Enter" && !e.isComposing) document.getElementById("send").click(); }; }
   app.querySelectorAll("[data-choice]").forEach(b => b.onclick = () => send(b.dataset.choice));
   app.querySelectorAll("[data-vote]").forEach(b => b.onclick = () => send(b.dataset.vote));

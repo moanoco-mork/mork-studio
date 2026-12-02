@@ -38,7 +38,7 @@ import { Sketch, tokenOf as coreTokenOf } from "./core/common.js";
 const COLORS = ["#FF7FAA", "#A88BFF", "#5FD3B0", "#FFA94D", "#5DB8FF", "#F2C94C", "#FF5E6C", "#34C3C9", "#B07CFF", "#7ED957", "#FF8FD8", "#4A90E2", "#E8A33D", "#9C6B4E", "#00A88F", "#8E9AAF"];   // Theme.playerColors
 const INK = ["#2B2540", "#FF4D6D", "#3D8BFF", "#FFFFFF", "#8B5A2B", "#FFC83D", "#34C26B", "#FF8A2B", "#FF9EC8", "#9B6BFF", "#9AA0A6"];
 const C = { purple: "#8B5CF6", red: "#FF4D6D", pink: "#FF5E94", orange: "#FF9F40", blue: "#4F7CFF", green: "#22C38E" };
-const ROLE_CARD = { "人狼": 1, "村人": 2, "占い師": 3, "霊媒師": 4, "騎士": 5, "狂人": 6 };   // WerewolfCards.number
+const ROLE_CARD = { "人狼": 1, "村人": 2, "占い師": 3, "霊媒師": 4, "騎士": 5, "狂人": 6, "共有者": 7, "妖狐": 8 };   // WerewolfCards.number
 const REACH_GAMES = ["daifugo", "doubt", "pageone", "babanuki", "sevenbridge"];
 const ASSETS = (() => { try { return new URL("./assets/", import.meta.url).href; } catch { return "assets/"; } })();
 
@@ -691,12 +691,26 @@ export const showSecretReveal = safe(function (text, title = "✋ 画面を手�
 export const roleCardFaceHTML = role => `<span class="fx-rcf"><img src="${ASSETS}cards/ww_${ROLE_CARD[role] ?? 2}.png" alt="" draggable="false"><em>${esc(role)}</em></span>`;
 
 /// 始まり：伏せたカードを長押しでめくる（心臓の音×2 → ゆっくりめくる）。離すと裏へ
-export const showRoleReveal = safe(function (role, secret, onClose) {
+/// この回に入っている役職の一覧（カードの絵・数・説明。チームごと）。配られたときと遊び中に見られる
+const TEAM_LABEL = { "村": ["村人チーム", "#5FD3B0"], "人狼": ["人狼チーム", "#FF5E6C"], "妖狐": ["どちらでもない", "#5DB8FF"] };
+export const rosterHTML = safe(function (roster, mine) {
+  if (!roster?.length) return "";
+  return `<div class="fx-roster">${["村", "人狼", "妖狐"].filter(t => roster.some(r => r.team === t)).map(t => `<div class="fx-ros-team"><b style="color:${TEAM_LABEL[t][1]}">${TEAM_LABEL[t][0]}</b>
+    ${roster.filter(r => r.team === t).map(r => `<div class="fx-ros-row ${r.role === mine ? "me" : ""}"><span class="fx-ros-card">${roleCardFaceHTML(r.role)}</span>
+      <span class="fx-ros-txt"><b>${esc(r.role)}<small>×${r.count}</small>${r.role === mine ? `<i>あなた</i>` : ""}</b><span>${esc(r.note)}</span></span></div>`).join("")}</div>`).join("")}</div>`;
+}, "");
+export const showRoster = safe(function (roster, mine) {
+  const el = layer("roster", "fx-rosterov fx-z-role", `<h3>この回の役職</h3>${rosterHTML(roster, mine)}<button class="fx-btn">とじる</button>`);
+  if (!el) return;
+  el.querySelector(".fx-btn").onclick = () => el.close();
+});
+export const showRoleReveal = safe(function (role, secret, onClose, roster) {
   const el = layer("role", "fx-role fx-z-role",
     `<h3>✋ 画面を手で隠してね</h3><p class="fx-lead">カードを長押しすると、あなたの役職がわかる</p>
      <div class="fx-flip"><div class="fx-flip-in"><div class="fx-face-b"><img src="${ASSETS}cards/ww_0.png" alt="" draggable="false"></div><div class="fx-face-f">${roleCardFaceHTML(role)}</div></div></div>
      <div class="fx-role-text"><span>${nl(secret)}</span></div>
-     <button class="fx-btn" disabled>覚えた！</button>`);
+     <button class="fx-btn" disabled>覚えた！</button>
+     ${roster?.length ? `<details class="fx-ros-more"><summary>この回の役職と説明を見る（${roster.reduce((a, r) => a + r.count, 0)}人）</summary>${rosterHTML(roster, null)}</details>` : ""}`);
   if (!el) return;
   const btn = el.querySelector(".fx-btn"), text = el.querySelector(".fx-role-text");
   let beat2 = null;
@@ -758,7 +772,7 @@ function wwChanged(oldP, newP, v) {
   if (isNight(info) && info.round === 1) {
     // 1日目の夜＝始まり：まず役職をめくる（「覚えた！」で夜が来る）
     drop("nightfall", 0);
-    if (info.card) showRoleReveal(info.card, info.secret || info.card, () => { if (isNight(S.last?.party) && !S.last?.over) showNightFall(); });
+    if (info.card) showRoleReveal(info.card, info.secret || info.card, () => { if (isNight(S.last?.party) && !S.last?.over) showNightFall(); }, info.roster);
     else showNightFall();
   } else if (isNight(info) && oldP !== newP) {
     showNightFall();
@@ -807,7 +821,7 @@ export const showWerewolfFinale = safe(function (v, ctx, onDone) {
   if (ctx) S.ctx = ctx;
   const info = v?.party || {};
   const reveals = info.reveals || [];
-  const wolvesWin = String(info.headline || "").includes("人狼チーム");
+  const wolvesWin = String(info.headline || "").includes("人狼チーム"), foxWin = String(info.headline || "").includes("妖狐");
   const order = reveals.filter(r => r.text !== "人狼").concat(reveals.filter(r => r.text === "人狼"));
   const villagers = reveals.filter(r => r.text !== "人狼").length;
   const el = layer("finale", "fx-finale fx-z-finale",
@@ -833,8 +847,8 @@ export const showWerewolfFinale = safe(function (v, ctx, onDone) {
     await nap(2000); if (!el.isConnected) return;
     if (wolvesWin) el.classList.add("red");
     el.innerHTML = `<div class="fx-fin-end">${wolvesWin ? "" : burst("", Array.from({ length: 20 }, (_, i) => [["🎉", "✨", "🎊"][i % 3], (i * 53) % 340 - 170, (i * 97) % 600 - 320, 30]))}
-      <div class="fx-fin-emoji" style="text-shadow:0 0 30px ${wolvesWin ? "red" : "orange"}">${wolvesWin ? "🌕" : "🌅"}</div>
-      <div class="fx-fin-head" style="color:${wolvesWin ? "#FF3355" : "#FFD166"}">${esc(info.headline)}</div></div>`;
+      <div class="fx-fin-emoji" style="text-shadow:0 0 30px ${wolvesWin ? "red" : foxWin ? "#5DB8FF" : "orange"}">${wolvesWin ? "🌕" : foxWin ? "🦊" : "🌅"}</div>
+      <div class="fx-fin-head" style="color:${wolvesWin ? "#FF3355" : foxWin ? "#8FD6FF" : "#FFD166"}">${esc(info.headline)}</div></div>`;
     nextFrame(() => el.querySelector(".fx-fin-end")?.classList.add("in"));
     if (wolvesWin) Jingle.howl(); else Jingle.boom();
     await nap(2600); if (!el.isConnected) return;
