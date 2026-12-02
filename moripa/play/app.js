@@ -362,7 +362,7 @@ function showSettings() {
       <div class="card"><b>見た目</b><div class="seg">${[["auto", "スマホに合わせる"], ["light", "ライト"], ["dark", "ダーク"]].map(([v, l]) => `<button class="${m === v ? "on" : ""}" data-theme="${v}">${l}</button>`).join("")}</div></div>
       <div class="card"><label class="toggle"><span>効果音（テッテレー・ブッブー）</span><input type="checkbox" id="snd" ${snd ? "checked" : ""}></label></div>
       <div class="card"><button class="linkbtn" id="showguide">📖 遊び方をもう一度見る</button></div>
-      <p class="note">遊びのやりとりは、つなぐためだけの中継（Cloudflare）を通ります。中継は中身を保存しません。名前・答え・絵は、その部屋の人にだけ届き、遊び終われば残りません。アカウント登録も広告もありません。<br>© MORK STUDIO</p></div>`;
+      <p class="note">遊びのやりとりは、つなぐためだけの中継（Cloudflare）を通ります。中継は中身を保存しません。名前・答え・絵は、その部屋の人にだけ届き、遊び終われば残りません。アカウント登録はいりません。ほかの会社の広告はありません（MORK STUDIO のアプリの案内だけ）。<br>サイトの使われ方は Google アナリティクスで数えています（名前・答え・絵は送りません）。<br>© MORK STUDIO</p></div>`;
     d.querySelector("#sclose").onclick = () => d.remove();
     d.onclick = e => { if (e.target === d) d.remove(); };
     d.querySelectorAll("[data-theme]").forEach(b => b.onclick = () => { store.set("moripa.theme", b.dataset.theme); applyTheme(); render(); draw(); });
@@ -371,6 +371,27 @@ function showSettings() {
   };
   document.body.appendChild(d); draw();
 }
+
+// ---------- MORK STUDIO のほかのアプリ（12/2 モリオ「駅間とてくてくと日報の広告を」）----------
+// App Store の ct＝どこから来たか（App Store Connect の App アナリティクスの「キャンペーン」に出る）。pt＝提供元の番号（App Store Connect で確かめて入れる）
+const STORE_PT = "";
+const PROMOS = [
+  { app: "ekikan", name: "駅間アラーム", catch: "降りる駅の手前で、イヤホンにだけアラーム。寝過ごし防止に", icon: "assets/promo/ekikan-icon.png", store: "6833436198" },
+  { app: "tekuteku", name: "てくてくダイヤリー", catch: "歩いた歩数と行った場所が、カレンダーと日記に自動で残る", icon: "assets/promo/tekuteku-icon.jpg", store: "6834400667" },
+  { app: "nippo", name: "てくてく営業日報", catch: "予定と移動から、日報の下書き。見て直して送るだけ", icon: "assets/promo/nippo-icon.png", store: "6841345499" },
+];
+const storeURL = (p, place) => `https://apps.apple.com/jp/app/id${p.store}?${STORE_PT ? `pt=${STORE_PT}&` : ""}ct=moripa_web_${place}&mt=8`;
+function promoHTML(place, list = PROMOS) {
+  return `<div class="promos">${list.map(p => `<a class="promo" href="${storeURL(p, place)}" target="_blank" rel="noopener" data-promo="${p.app}" data-place="${place}">
+    <img src="${p.icon}" alt="" width="52" height="52" loading="lazy"><span class="grow"><b>${esc(p.name)}</b><small>${esc(p.catch)}</small></span><span class="get">見る</span></a>`).join("")}</div>`;
+}
+// 押されたら Google アナリティクスに「どの宣伝を・どこで」押したかを送る
+document.addEventListener("click", e => {
+  const a = e.target.closest?.("[data-promo]"); if (!a) return;
+  try { window.gtag?.("event", "promo_click", { app: a.dataset.promo, place: a.dataset.place, transport_type: "beacon" }); } catch {}
+}, true);
+let promoTurn = 0;
+const onePromo = place => promoHTML(place, [PROMOS[promoTurn++ % PROMOS.length]]);
 
 /// いま人気（アプリの PopularCard）
 const POPULAR = [["werewolf", "🌙", "#A88BFF"], ["contest", "🎨", "#F2C94C"], ["daifugo", "♠️", "#FF7FAA"]];
@@ -400,6 +421,7 @@ function renderTop() {
       <h3 class="poptitle">いま人気</h3>
       <div class="popular">${POPULAR.map(([k, e, tint]) => `<button class="poptile" data-pop="${k}" style="--tint:${tint}"><span class="pe">${e}</span><b>${esc(gameName(k))}</b><small>${people(k).replace("・人だけ", "")}</small></button>`).join("")}</div>`}
     <p class="center"><button class="linkbtn" id="howto">📖 遊び方</button></p>
+    ${code ? "" : `<h3 class="poptitle">MORK STUDIO のアプリ</h3>${promoHTML("home")}`}
     <p class="note">部屋を作った人のスマホが進行役です。遊んでいる間は画面を閉じないでね。ネットが必要です。<br>© MORK STUDIO</p>`;
   const nameOf = () => { const i = document.getElementById("name"), n = i.value.trim(); if (!n) { i.focus(); i.classList.add("need"); showNotice("名前を入れてね"); return null; } store.set("moripa.name", n); return n; };
   const backTop = () => { screen = { phase: "top" }; render(); };
@@ -669,7 +691,7 @@ function overHTML(v, room, isHost) {
   return `<div class="card result" data-once="result:${esc(room.code)}:${v.ranking.join("")}"><div class="big">🏆</div><h2 class="center">${esc(by(v.ranking[0]).name)} ${winLose ? "たちの勝ち！" : "の勝ち！"}</h2>
     ${v.ranking.map((id, i) => `<div class="rank ${i === 0 ? "first" : ""}" data-once="over:${esc(room.code)}:${v.ranking.join("")}:${i}" style="--d:${i * 160}ms"><b class="pos">${winLose ? (sc[id] ? "勝ち" : "負け") : (i + 1) + "位"}</b>${face(by(id), 36)}<span class="grow">${esc(by(id).name)}</span>${v.party && !winLose ? `<b>${sc[id] ?? 0}</b>` : ""}</div>`).join("")}
     ${room.match ? `${isHost ? `<button class="btn" id="rematch">もう1回（同じメンバーで）</button>` : `<p class="wait">もう1回やるかは、部屋を作った人が決めます</p>`}<button class="btn ghost" id="leave">やめる</button>`
-      : isHost ? `<button class="btn" id="again">待合室へ（次の遊びを選ぶ）</button>` : `<p class="wait">親の操作を待っています…</p>`}</div>`;
+      : isHost ? `<button class="btn" id="again">待合室へ（次の遊びを選ぶ）</button>` : `<p class="wait">親の操作を待っています…</p>`}</div>${onePromo("result")}`;
 }
 
 // 話す・描く遊び（PartyInfo の共通の画面。帯・秘密・答えた人・発表の順・大きな残り時間・ドンは fx.js＝アプリの PartyBoard／Hype）
