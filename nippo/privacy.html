@@ -36,6 +36,24 @@
 <p>ログインに必要な許可のしるし（トークン）は iPhone のキーチェーンにだけ保存し、運営者へ送ることはありません。Gmail で送るのは、利用者が「送る」を押した日報だけで、宛先は利用者が設定した相手だけです。送ったメールは、利用者の Gmail の「送信済み」に残ります。設定の「Google との連携をやめる」で、いつでも連携を止められます（Google アカウントの設定からも取り消せます）。</p>
 <p class="box">本アプリが Google API から受け取った情報の使用と、ほかのアプリへの転送は、<a href="https://developers.google.com/terms/api-services-user-data-policy">Google API サービスのユーザーデータに関するポリシー</a>（限定使用の要件を含む）に従います。Google から受け取った情報を、広告、販売、人による閲覧、AI の学習に使うことはありません。</p>
 
+<h3>4-1. Google ユーザーデータの保護</h3>
+<ul>
+<li>本アプリにはサーバーがありません。Google から受け取った情報（予定の件名・日時、カレンダーの名前と ID、Google アカウントのメールアドレス）は、利用者の iPhone と Google の間だけでやりとりし、運営者のサーバーには届きません。運営者を含め、人が見ることはありません。</li>
+<li>Google との通信は、すべて HTTPS（TLS）で暗号化しています。</li>
+<li>ログインは Google の画面で行い、パスワードを本アプリが受け取ることはありません（OAuth 2.0 と PKCE を使用）。許可は、カレンダーの読み取り専用と、メールの送信だけに絞っています。</li>
+<li>許可のしるし（トークン）は、iOS のキーチェーンに「この端末だけ」の設定で保存します。端末のロックと暗号化で守られ、iCloud の同期やほかの端末には移りません。</li>
+</ul>
+
+<h3>4-2. Google ユーザーデータの保持と削除</h3>
+<ul>
+<li><b>カレンダーの予定</b>：日報の下書きを作るたびに Google から読み、作り終えたら捨てます。予定そのものを別に保存することはありません。予定の件名は、日報の文の一部としてだけ残ります（利用者が手を入れた下書きと、送った日報の文。7. のとおり）。</li>
+<li><b>選んだカレンダーの ID</b>：設定として iPhone に保存します（iCloud で同期がオンのときは、利用者自身の iCloud にも）。</li>
+<li><b>メールアドレス</b>：設定の画面に「どのアカウントでつないでいるか」を出すために、iPhone の中だけに保存します。</li>
+<li><b>Gmail で送った日報</b>：利用者の Gmail の「送信済み」に残ります。消すときは Gmail から消してください。本アプリが Gmail の中のメールを読むことや、消すことはありません。</li>
+<li><b>連携をやめるとき</b>：設定の「Google との連携をやめる」を押すと、Google にトークンの取り消しを送り、iPhone のトークンとメールアドレスを、すぐに削除します。Google アカウントの「サードパーティのアクセス」（<a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a>）から取り消すこともできます。取り消したあとは、Google から新しく読むことはありません。</li>
+<li><b>すべて消すとき</b>：アプリを削除すると、端末の中のもの（キーチェーンのトークンを含む）が削除されます。iCloud に同期したもの（日報の文・選んだカレンダーの ID）は、設定の「iCloud のデータを消す」で削除できます。削除のお願いは、下のお問い合わせ先でも受け付けますが、運営者は利用者のデータを持っていないため、上の方法で利用者ご自身が消すことになります。</li>
+</ul>
+
 <h2>5. 日報の送信</h2>
 <p>日報・週報・月報は、利用者が「送る」を押したときだけ、利用者が設定した送り先へ iPhone から直接送られます。運営者のサーバーは通りません。</p>
 <ul>
@@ -69,7 +87,7 @@
 <h2>11. お問い合わせ</h2>
 <p>運営：MORK STUDIO<br>メール：<a href="mailto:mork-support@googlegroups.com">mork-support@googlegroups.com</a></p>
 <p>制定日：2026年12月1日</p>
-<p>改定日：2026年12月2日</p>
+<p>改定日：2026年12月3日</p>
 
 <hr>
 
@@ -98,6 +116,24 @@
 </ul>
 <p>The access token is stored only in your iPhone’s Keychain and is never sent to us. The App sends a report through Gmail only when you tap “Send”, and only to the recipients you set. Sent reports remain in your Gmail “Sent” folder. You can disconnect at any time with “Disconnect Google” in Settings (or from your Google Account settings).</p>
 <p class="box">The App’s use and transfer of information received from Google APIs to any other app will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. Information received from Google is never used for advertising, sold, read by humans, or used to train AI models.</p>
+
+<h3>4-1. Protection of Google user data</h3>
+<ul>
+<li>The App has no server. Information received from Google (event titles and times, calendar names and IDs, and your Google account email address) travels only between your iPhone and Google and never reaches our servers. No person, including us, reads it.</li>
+<li>All communication with Google is encrypted with HTTPS (TLS).</li>
+<li>You sign in on Google’s own page; the App never receives your password (OAuth 2.0 with PKCE). Access is limited to read-only calendar access and send-only email access.</li>
+<li>The access token is stored in the iOS Keychain with a “this device only” setting. It is protected by the device passcode and encryption, and is never synced to iCloud or other devices.</li>
+</ul>
+
+<h3>4-2. Retention and deletion of Google user data</h3>
+<ul>
+<li><b>Calendar events</b>: read from Google each time a report draft is built, and discarded once the draft is built. Events are not stored separately. Event titles remain only as part of report text (drafts you edited and reports you sent, see section 7).</li>
+<li><b>Selected calendar IDs</b>: stored as a setting on your iPhone (and in your own iCloud when iCloud sync is on).</li>
+<li><b>Email address</b>: stored only on your iPhone, to show which account is connected in Settings.</li>
+<li><b>Reports sent with Gmail</b>: remain in your Gmail “Sent” folder. To delete them, delete them in Gmail. The App never reads or deletes messages in your Gmail.</li>
+<li><b>Disconnecting</b>: tapping “Disconnect Google” in Settings sends a token revocation request to Google and immediately deletes the token and email address from your iPhone. You can also revoke access from your Google Account’s “Third-party connections” (<a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a>). After revocation, the App reads nothing more from Google.</li>
+<li><b>Deleting everything</b>: deleting the App deletes the data on the device, including the Keychain token. Data synced to iCloud (report text and selected calendar IDs) can be deleted with “iCloud のデータを消す” (delete iCloud data) in Settings. You can also contact us below, but because we hold none of your data, deletion is done by you with the steps above.</li>
+</ul>
 
 <h2>5. Sending reports</h2>
 <p>Reports are sent directly from your iPhone, only when you tap “Send”, to the destination you set. They never pass through our servers.</p>
@@ -132,5 +168,5 @@
 <h2>11. Contact</h2>
 <p>MORK STUDIO<br>Email: <a href="mailto:mork-support@googlegroups.com">mork-support@googlegroups.com</a></p>
 <p>Effective: December 1, 2026</p>
-<p>Updated: December 2, 2026</p>
+<p>Updated: December 3, 2026</p>
 </main></body></html>
