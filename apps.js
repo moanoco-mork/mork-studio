@@ -56,9 +56,9 @@ window.MORK_APPS = [
     genre: "ゲーム",
     catch: "ネットなしで、目の前のみんなの iPhone をつないで遊ぶパーティーゲーム集。",
     platforms: ["ios"],
-    status: "soon",
-    released: null,
-    appStore: null,
+    status: "released",
+    released: "2026-12-04",
+    appStore: "https://apps.apple.com/jp/app/id6842237376",
     icon: "assets/moripa-icon.png",
     color: "#5b2fb0"
   },
