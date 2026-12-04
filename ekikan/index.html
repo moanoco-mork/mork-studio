@@ -39,6 +39,7 @@ h1{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:54px;line-
 .soon{display:inline-block;font-weight:900;border:3px dashed var(--ink);border-radius:14px;padding:10px 20px;background:#fff}
 .phone{justify-self:center;max-width:300px;border:4px solid var(--ink);border-radius:34px;overflow:hidden;box-shadow:8px 8px 0 var(--app);background:#fff}
 .phone img{display:block}
+.phone.pv{position:relative}.phone video{display:block;width:100%;height:auto}.snd{position:absolute;right:10px;bottom:10px;font:700 12px/1 inherit;padding:7px 10px;border:2px solid var(--ink);border-radius:99px;background:#fff;color:var(--ink);cursor:pointer}
 section{padding:56px 0;border-top:2px solid var(--ink)}
 h2{font-weight:900;font-size:30px;line-height:1.4;margin:0 0 8px}
 .sec-lead{color:var(--muted);margin:0 0 28px}
@@ -92,7 +93,7 @@ footer a{color:var(--muted);margin-right:14px}
 <ul class="chips"><li>全国 約1万駅</li><li>地下鉄でも鳴る</li><li>広告なし</li><li>位置情報は iPhone の中だけ</li></ul>
 <a class="badge" href="https://apps.apple.com/jp/app/id6833436198"><img src="../assets/app-store-badge-ja.svg" alt="App Store からダウンロード"></a>
 </div>
-<div class="phone"><img src="../assets/ekikan/store_1_ride.jpg" alt="駅間アラームの画面" width="300"></div></div>
+<div class="phone pv"><video id="pv" src="../assets/ekikan/ekikan_pv.mp4" poster="../assets/ekikan/ekikan_pv_poster.jpg" width="300" height="533" autoplay muted loop playsinline preload="auto" aria-label="駅間アラームの紹介動画：電車で眠るツギハを、降りる駅の手前でイヤホンのアラームが起こす"></video><button type="button" class="snd" id="snd" aria-pressed="false">🔇 音を出す</button></div></div>
 
 <section><h2>こんな人に</h2><p class="sec-lead">駅間アラーム は、こんな場面で役に立ちます。</p><ul class="who"><li><b>朝の通勤・通学</b>ついうとうとしても、降りる駅の手前で起こします。</li><li><b>残業や飲み会帰りの終電</b>寝過ごせない夜に。音はイヤホンにだけ出ます。</li><li><b>初めて行く駅・遠くの駅</b>着く時刻を調べなくても、駅を選ぶだけ。</li><li><b>乗り換えのある移動</b>乗り換える駅の手前でも起こします。</li></ul></section>
 <section><h2>できること</h2>
@@ -110,4 +111,5 @@ footer a{color:var(--muted);margin-right:14px}
 <section class="faq" id="support"><h2>よくある質問・サポート</h2><details><summary>駅間アラームは、どんなアプリですか？</summary><p>電車で寝過ごさないための iPhone アプリです。降りる駅を選んでポケットに入れておくと、駅の手前でイヤホンにだけアラームを鳴らして起こします。全国の約1万駅（JR・私鉄・地下鉄・新幹線）に対応しています。</p></details><details><summary>着く時刻を調べて、アラームを合わせる必要はありますか？</summary><p>ありません。乗る駅と降りる駅を選んで「乗車してスタート」を押すだけです。在来線は駅の1km手前、新幹線は荷物を下ろす時間をみて10km手前で起こします。</p></details><details><summary>料金はかかりますか？</summary><p>10回まで無料で使えます。気に入ったら、一度の購入で回数無制限になります。買い切りで、サブスクではありません。広告もありません。</p></details><details><summary>位置情報は、どこかに送られますか？</summary><p>送りません。位置情報は iPhone の中だけで使います。</p></details><details><summary>イヤホンをしていないと、どうなりますか？</summary><p>周りの人に聞こえないよう、音は出さずに振動だけで知らせます。鳴っている途中でイヤホンが外れたときも、すぐに音を止めて振動だけにします。</p></details><details><summary>地下鉄やトンネルでも使えますか？</summary><p>位置情報が届かない間は、駅の間の距離から計算した時間で鳴らします。一度「降りた」を押すと実際にかかった時間を覚えるので、次からはもっと正確になります。</p></details><details><summary>音が小さい・聞こえません。</summary><p>アラームの音量は iPhone 本体の音量に対する割合です。本体の音量を上げてから、設定の「アラームの音」で音量を調整してください。</p></details><details><summary>購入を復元するには？</summary><p>設定画面の「購入」欄にある「購入を復元する」を押してください。</p></details><details><summary>対応している路線は？</summary><p>国土数値情報（鉄道データ）にもとづき、日本全国の JR・私鉄・地下鉄・新幹線の駅に対応しています。所要時間は時刻表ではなく目安です。</p></details><p style="margin-top:20px">不具合やご要望は、こちらへお送りください。お使いの端末と iOS のバージョンを書いていただけると助かります。<br>MORK STUDIO：<a href="mailto:morkstudio@icloud.com">morkstudio@icloud.com</a></p></section>
 <section class="cta"><h2>駅間アラーム</h2><p class="sec-lead">電車で眠ってしまっても、降りる駅の手前でイヤホンにだけアラームを鳴らして起こすiPhoneアプリ。地下鉄でも鳴る。全国約1万駅に対応。乗り換え・経路選び・ウィジェットにも対応。</p><a class="badge" href="https://apps.apple.com/jp/app/id6833436198"><img src="../assets/app-store-badge-ja.svg" alt="App Store からダウンロード"></a></section>
 <footer><a href="../">MORK STUDIO</a><a href="../team/">スタッフ紹介</a><a href="privacy.html">プライバシーポリシー</a><br>&copy; 2026 MORK STUDIO  <div class="ga-note">このサイトでは、アクセス数を知るために Google アナリティクス（Cookie）を使っています。個人を特定する情報は集めていません。</div>
-  </footer></div></body></html>
+  </footer></div><script>(function(){var v=document.getElementById("pv"),b=document.getElementById("snd");if(!v||!b)return;b.addEventListener("click",function(){v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play();}b.textContent=v.muted?"🔇 音を出す":"🔊 音を消す";b.setAttribute("aria-pressed",String(!v.muted));});if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");v.pause();}})();</script>
+</body></html>
