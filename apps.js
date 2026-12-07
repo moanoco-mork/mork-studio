@@ -11,9 +11,23 @@
    appStore  : App Store の URL。近日公開は null
    googlePlay: Google Play の URL（Android 版を出したら足す。無ければ省略）
    icon      : アイコン画像のパス。まだ無ければ null（アプリ名の頭文字の仮アイコンになる）
+   privacy   : プライバシーポリシーの場所（省略時は <id>/privacy.html）
    page      : false なら「くわしく見る」の頁がまだ無い（ボタンとフッターのリンクを出さない）
    color     : カードに少しだけ使うアプリの色（白い文字が 4.5:1 以上で読める濃さにする） */
 window.MORK_APPS = [
+  {
+    id: "pontabi",
+    name: "ポン旅 - 旅の超スタンプ帳",
+    genre: "旅行",
+    catch: "町を回ってスタンプ集め。日本地図が、自分の領地で埋まっていく。",
+    platforms: ["ios"],
+    status: "soon",
+    released: null,
+    appStore: null,
+    icon: "assets/pontabi-icon.png",
+    privacy: "pontabi/privacy/",
+    color: "#1f3766"
+  },
   {
     id: "nippo",
     name: "てくてく営業日報",
