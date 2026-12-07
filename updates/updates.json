@@ -5,37 +5,57 @@
    "name": "駅間アラーム",
    "icon": "assets/ekikan-icon.png",
    "color": "#3f766d",
-   "lang": "ja"
+   "lang": "ja",
+   "appId": "6833436198"
   },
   "railnap": {
    "name": "Railnap",
    "icon": "promo/railnap.png",
    "color": "#3f5f86",
-   "lang": "en"
+   "lang": "en",
+   "appId": "6837707874"
   },
   "tekuteku": {
    "name": "てくてくダイヤリー",
    "icon": "assets/tekuteku-icon.jpg",
    "color": "#23855c",
-   "lang": "ja"
+   "lang": "ja",
+   "appId": "6834400667"
   },
   "nippo": {
    "name": "てくてく営業日報",
    "icon": "assets/nippo-icon.png",
    "color": "#1f7a57",
-   "lang": "ja"
+   "lang": "ja",
+   "appId": "6841345499"
   },
   "moripa": {
    "name": "もりもりパーティーゲーム",
    "icon": "assets/moripa-icon.png",
    "color": "#5b2fb0",
-   "lang": "ja"
+   "lang": "ja",
+   "appId": "6842237376"
   },
   "boomole": {
    "name": "発破職人ブーモル",
    "icon": "assets/boomole-icon.jpg",
    "color": "#1e5ae6",
-   "lang": "ja"
+   "lang": "ja",
+   "appId": "6832903245"
+  },
+  "remindbox": {
+   "name": "RemindBox",
+   "icon": "assets/remindbox-icon.png",
+   "color": "#1f6b4f",
+   "lang": "ja",
+   "appId": ""
+  },
+  "mizutama": {
+   "name": "みずたまタウン",
+   "icon": "assets/mizutama-icon.jpg",
+   "color": "#1e5ae6",
+   "lang": "ja",
+   "appId": ""
   }
  },
  "items": [
