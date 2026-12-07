@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ポン旅 - 旅の超スタンプ帳｜町を回ってスタンプ集め、全国制覇へ</title>
-<meta name="description" content="旅先の名所・駅・道の駅・温泉で、その場でスタンプ。全国 1,892 の市区町村、6 万か所あまりのスポット。町を制覇して、日本地図を自分の領地で埋めていく iPhone アプリ。">
+<meta name="description" content="旅先の名所・駅・道の駅・温泉に行くだけで、スタンプが自動でたまる。全国 1,892 の市区町村、6 万か所あまりのスポット。町を制覇して、日本地図を自分の領地で埋めていく iPhone アプリ。">
 <link rel="canonical" href="https://mork-studio.net/pontabi/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="MORK STUDIO">
 <meta property="og:title" content="ポン旅 - 旅の超スタンプ帳"><meta property="og:description" content="旅先の町で、スタンプを集めよう。全国 1,892 の市区町村、6 万か所あまりのスポットで押せる iPhone アプリ。">
@@ -64,7 +64,7 @@ footer a{color:var(--muted);margin-right:14px}
 }
 @media (max-width:480px){.logo{font-size:16px}header nav a{margin-left:10px;font-size:13px;white-space:nowrap}}
 @media (max-width:420px){h1{font-size:30px}h2{font-size:24px}}
-</style><!-- Google tag (gtag.js) -->
+.gallery{display:flex;gap:16px;overflow-x:auto;padding:4px 4px 18px;scroll-snap-type:x mandatory}.gallery img{flex:none;width:220px;height:auto;border:3px solid var(--ink);border-radius:20px;scroll-snap-align:start;background:#fff}</style><!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-G6QLQ80EHX"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-G6QLQ80EHX');</script>
 </head>
@@ -73,15 +73,15 @@ footer a{color:var(--muted);margin-right:14px}
 <p class="crumb"><a href="../">ホーム</a> ＞ ポン旅</p>
 <div class="hero">
 <div class="app-id"><img src="../assets/pontabi-icon.png" alt="ポン旅のアイコン"><div><div class="nm">ポン旅 - 旅の超スタンプ帳</div><div class="gn">旅行・iPhone</div></div></div>
-<h1>旅先の町で、<br>ポンと押そう。</h1>
-<p class="lead">全国 1,892 の市区町村（政令市は区ごと）、6 万か所あまりのスポットで押せる、旅のスタンプ帳です。町のスポットを集めると「制覇」。日本地図が、自分の領地で埋まっていきます。</p>
-<ul class="chips"><li>名所・駅・道の駅・温泉・城・寺社</li><li>写真から昔の旅も</li><li>全国・県・今月のランキング</li></ul>
+<h1>旅先に行くだけで、<br>スタンプがたまる。</h1>
+<p class="lead">全国 1,892 の市区町村（政令市は区ごと）、6 万か所あまりのスポットで集める、旅のスタンプ帳です。スポットに5分ほどいれば、押さなくてもスタンプが自動でたまります。町のスポットを集めると「制覇」。日本地図が、自分の領地で埋まっていきます。</p>
+<ul class="chips"><li>押さなくても、自動でたまる</li><li>名所・駅・道の駅・温泉・城・寺社</li><li>写真から昔の旅も</li><li>全国・県・今月のランキング</li></ul>
 <p class="soon">App Store で近日公開</p>
 </div>
 
-<section><h2>できること</h2><p class="sec-lead">出かけて、押して、集める。旅のあとも、領地が残ります。</p>
+<section><h2>できること</h2><p class="sec-lead">出かけるだけで、たまっていく。旅のあとも、領地が残ります。</p>
 <div class="cards">
-<div class="card"><b>その場で押す</b>スポットに着いたら、ポンと押すだけ。町ごとに決まった数を集めると、その町は「制覇」です。</div>
+<div class="card"><b>行くだけで、たまる</b>スポットに5分ほどいると、押さなくてもスタンプが自動でたまります（最初からオン。設定で止められます）。その場でポンと押すこともできます。町ごとに決まった数を集めると、その町は「制覇」です。</div>
 <div class="card"><b>写真から押す</b>撮った写真やビデオの場所と日付から、行ったスポットのスタンプを押せます。昔の旅も、スタンプ帳にまとまります。</div>
 <div class="card"><b>領地が広がる</b>制覇した町で日本地図が塗られていきます。47 都道府県のマス、月ごとの増え方、称号で、旅の歩みが一目でわかります。</div>
 <div class="card"><b>県のスタンプ</b>県の町の半分を制覇すると銀、すべてで金の県スタンプ。</div>
@@ -89,9 +89,11 @@ footer a{color:var(--muted);margin-right:14px}
 <div class="card"><b>ランキング</b>ニックネームで、全国・県・今月のランキングに参加できます。設定でいつでも参加をやめられます。</div>
 </div></section>
 
+<section><h2>画面</h2><div class="gallery"><img src="../assets/pontabi/shot_1_map.jpg" alt="ポン旅の画面：地図の画面。いる町とスタンプの数" loading="lazy" width="220"><img src="../assets/pontabi/shot_2_stampbook.jpg" alt="ポン旅の画面：スタンプ帳。県のスタンプと町のスタンプ" loading="lazy" width="220"><img src="../assets/pontabi/shot_3_territory.jpg" alt="ポン旅の画面：実績。自分の領地の日本地図" loading="lazy" width="220"><img src="../assets/pontabi/shot_4_prefs.jpg" alt="ポン旅の画面：47 都道府県のマス" loading="lazy" width="220"><img src="../assets/pontabi/shot_5_plan.jpg" alt="ポン旅の画面：旅の計画。回るスポットと順番" loading="lazy" width="220"><img src="../assets/pontabi/shot_6_log.jpg" alt="ポン旅の画面：旅の記録。日ごとに行った町とスタンプ" loading="lazy" width="220"></div></section>
+
 <section class="faq" id="support"><h2>サポート</h2><p class="sec-lead">よくある質問です。解決しない時は、下のメールへどうぞ。</p>
-<details><summary>スタンプが押せません</summary><p>スポットのすぐ近くまで行くと押せます。位置情報の許可が「許可しない」になっていると押せません。iPhone の「設定」→「ポン旅」→「位置情報」で「使用中のみ」以上にしてください。</p></details>
-<details><summary>アプリを閉じていても、スタンプを付けたい</summary><p>アプリの設定で「自動で付ける」をオンにすると、スポットに5分以上いた時にスタンプが付きます。この時だけ、位置情報の許可を「常に」にしてください。</p></details>
+<details><summary>スタンプが押せません・たまりません</summary><p>スポットのすぐ近くまで行くと押せます。自動でたまるのは、スポットの範囲に5分以上いた時です。車や電車で時速20kmより速く動いている時・自宅から500m以内・いつもの場所・位置の誤差が大きい時は付きません。位置情報の許可が「許可しない」になっていると押せません。iPhone の「設定」→「ポン旅」→「位置情報」で「使用中のみ」以上にしてください。</p></details>
+<details><summary>アプリを閉じていても、スタンプをためたい</summary><p>「自動で付ける」は最初からオンです。位置情報の許可が「使用中のみ」の時は、アプリを開いている間にたまります。閉じていてもためたい時は、許可を「常に」にしてください（はじめてスタンプが付いたあとに一度だけ聞きます。アプリの設定の「閉じていても付ける」からも変えられます）。閉じている間の立ち寄りは、次にアプリを開いた時にスタンプになります。位置は iPhone の外に送りません。</p></details>
 <details><summary>写真からのスタンプが付きません</summary><p>撮影場所が記録された写真・ビデオだけが使えます。カメラの設定で位置情報がオフだった写真は使えません。</p></details>
 <details><summary>ランキングに出たくない</summary><p>アプリの設定で「ランキングに参加する」をオフにしてください。サーバーの記録はすべて削除されます。</p></details>
 <details><summary>ひどいニックネームを見つけた</summary><p>ランキングでその名前を長押しすると、通報と「見えなくする」ができます。運営者が24時間以内に確認します。</p></details>
