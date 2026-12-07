@@ -1,0 +1,449 @@
+{
+ "note": "MORK STUDIO の更新の帳面。ここに1件足して python -I ~/.claude/master-tools/top-page/updates_build.py を動かすと、トップの What's new・アプリのページの更新履歴・/updates/ に出る。ja/en は箇条書きの行。空なら「最初のバージョンを公開」。summary_ja を書くとトップの1行にそれを使う（無ければ1行目）。",
+ "apps": {
+  "ekikan": {
+   "name": "駅間アラーム",
+   "icon": "assets/ekikan-icon.png",
+   "color": "#3f766d",
+   "lang": "ja"
+  },
+  "railnap": {
+   "name": "Railnap",
+   "icon": "promo/railnap.png",
+   "color": "#3f5f86",
+   "lang": "en"
+  },
+  "tekuteku": {
+   "name": "てくてくダイヤリー",
+   "icon": "assets/tekuteku-icon.jpg",
+   "color": "#23855c",
+   "lang": "ja"
+  },
+  "nippo": {
+   "name": "てくてく営業日報",
+   "icon": "assets/nippo-icon.png",
+   "color": "#1f7a57",
+   "lang": "ja"
+  },
+  "moripa": {
+   "name": "もりもりパーティーゲーム",
+   "icon": "assets/moripa-icon.png",
+   "color": "#5b2fb0",
+   "lang": "ja"
+  },
+  "boomole": {
+   "name": "発破職人ブーモル",
+   "icon": "assets/boomole-icon.jpg",
+   "color": "#1e5ae6",
+   "lang": "ja"
+  }
+ },
+ "items": [
+  {
+   "app": "tekuteku",
+   "version": "1.1.0",
+   "date": "2026-12-07",
+   "ja": [
+    "日記に最初から入る記録を、つないだ「文章」でも書けるようにしました。設定の「記録の書き方」で「箇条書き」か「文章」かを選べます",
+    "設定に「日記を自動で書く」を足しました。オンにすると、アプリを開いたときに、まだ書いていない前の日までの日記を、アプリを入れた日まで遡って書いておきます。自分で書いた日はそのままです"
+   ],
+   "en": [
+    "Your day's record in the diary can now be written as connected sentences. Choose \"List\" or \"Sentences\" in Settings > Record style.",
+    "New \"Write diary automatically\" in Settings. When it’s on, opening the app writes entries for past days you haven’t written, back to the day you installed the app. Days you wrote yourself stay as they are."
+   ]
+  },
+  {
+   "app": "railnap",
+   "version": "1.1.5",
+   "date": "2026-12-06",
+   "ja": [],
+   "en": [
+    "Added NJ Transit rail lines in New Jersey, USA (164 stations)."
+   ]
+  },
+  {
+   "app": "moripa",
+   "version": "1.0.1",
+   "date": "2026-12-06",
+   "ja": [
+    "最初の説明の画面を、お使いの言語で表示するようにしました。細かな改善も行いました"
+   ],
+   "en": [
+    "The intro guide now shows screens in your language. Minor improvements."
+   ]
+  },
+  {
+   "app": "ekikan",
+   "version": "1.0.9",
+   "date": "2026-12-06",
+   "ja": [
+    "経路の候補の見出しを、乗る駅・乗り換える駅・降りる駅だけにして、見やすくしました",
+    "直通の経路を選んだとき、通り抜ける駅が乗り換え駅に見えていたのを直しました",
+    "直通の電車が途中で行き先の分かれる区間で、途中の駅で乗り換える経路も候補に出すようにしました",
+    "設定に「老眼モード」を足しました。字を大きく・太く・濃くします。経路の候補の字も大きくしました",
+    "線路が枝分かれする駅で、乗り換えが必要な経路を正しく案内するようにしました"
+   ],
+   "en": []
+  },
+  {
+   "app": "tekuteku",
+   "version": "1.0.9",
+   "date": "2026-12-04",
+   "ja": [
+    "アプリの画面に10の言語を足しました（オランダ語・スウェーデン語・デンマーク語・ポーランド語・フィンランド語・ノルウェー語・マレー語・ポルトガル語〈ブラジル・ポルトガル〉・中国語〈簡体字〉）",
+    "そのほかの言語の方には、位置などの許可のお願いも英語で出るようにしました"
+   ],
+   "en": [
+    "The app is now available in 10 more languages: Dutch, Swedish, Danish, Polish, Finnish, Norwegian, Malay, Portuguese (Brazil and Portugal), and Simplified Chinese.",
+    "For other languages, permission requests such as location now appear in English."
+   ]
+  },
+  {
+   "app": "tekuteku",
+   "version": "1.0.8",
+   "date": "2026-12-04",
+   "ja": [
+    "App Store のページを、各国の言葉で書き直しました。アプリの中身は変わりません"
+   ],
+   "en": [
+    "We rewrote the App Store page in more languages. The app itself is unchanged."
+   ]
+  },
+  {
+   "app": "railnap",
+   "version": "1.1.4",
+   "date": "2026-12-04",
+   "ja": [],
+   "en": [
+    "We added Dutch, Spanish (Spain) and Finnish to our App Store page. The app itself is unchanged."
+   ]
+  },
+  {
+   "app": "railnap",
+   "version": "1.1.3",
+   "date": "2026-12-04",
+   "ja": [],
+   "en": [
+    "We rewrote our App Store page for each country, in your language and with the lines near you."
+   ]
+  },
+  {
+   "app": "moripa",
+   "version": "1.0.0",
+   "date": "2026-12-04",
+   "ja": [],
+   "en": []
+  },
+  {
+   "app": "tekuteku",
+   "version": "1.0.6",
+   "date": "2026-12-03",
+   "ja": [
+    "「行った場所を追加」で、字を入れなくても近くのお店や駅が候補に出るようになりました",
+    "Swarm とつなげるようになりました（設定から。自分のチェックインを読みこむだけで、書きこみはしません）。チェックインしたお店は、家の近くでも別の滞在として並びます",
+    "書きかけの日記を閉じるとき、「捨てる」「書き続ける」を選べるようにしました",
+    "細かな修正"
+   ],
+   "en": [
+    "\"Add a place visited\" now suggests nearby shops and stations, no typing needed",
+    "Connect Swarm in Settings to bring in your check-ins (read only; nothing is posted). Places you check in to appear as their own visits, even near home",
+    "When you close an unfinished diary entry, you can now choose to discard it or keep writing",
+    "Minor fixes"
+   ]
+  },
+  {
+   "app": "railnap",
+   "version": "1.1.2",
+   "date": "2026-12-02",
+   "ja": [],
+   "en": [
+    "A short guide now shows how Railnap works the first time you open it",
+    "Updated train schedules for December"
+   ]
+  },
+  {
+   "app": "nippo",
+   "version": "1.0.0",
+   "date": "2026-12-02",
+   "ja": [],
+   "en": []
+  },
+  {
+   "app": "ekikan",
+   "version": "1.0.7",
+   "date": "2026-12-02",
+   "ja": [
+    "初めて開いたときに、使い方の説明が出るようになりました",
+    "設定の「使い方としくみ」から、説明をもう一度見られます"
+   ],
+   "en": []
+  },
+  {
+   "app": "railnap",
+   "version": "1.1.1",
+   "date": "2026-11-30",
+   "ja": [],
+   "en": [
+    "Fixed widgets not appearing in the widget list or showing no content",
+    "Now works on iPhones with iOS 17 or later",
+    "New \"Only trains running now\" switch, with a check before starting a through route outside service hours",
+    "Added \"More apps from MORK\" in Settings",
+    "Clearer route choices: tap a station along the way to transfer there"
+   ]
+  },
+  {
+   "app": "ekikan",
+   "version": "1.0.6",
+   "date": "2026-11-30",
+   "ja": [
+    "ウィジェットが一覧に出ない、中身が表示されない不具合を直しました",
+    "iOS 17 以降の iPhone で使えるようになりました",
+    "「今走っている電車だけ」の切り替えを追加しました。直通が走っていない時間にいつもの経路で始めるときは、確認します",
+    "設定に「MORK のほかのアプリ」を追加しました"
+   ],
+   "en": []
+  },
+  {
+   "app": "tekuteku",
+   "version": "1.0.5",
+   "date": "2026-11-29",
+   "ja": [
+    "日記のタブの一番上に、今週のまとめのさわりが出るようになりました。押すと週・月・年のまとめが読めます",
+    "週の終わりの夜、月の初め、年の終わりに、まとめができたことをお知らせします（設定でオン・オフ）",
+    "日記と記録が消えにくくなるよう、保存のしくみを強くしました",
+    "書きかけの日記を閉じるときに、捨ててよいか確かめるようにしました"
+   ],
+   "en": [
+    "The top of the Diary tab now shows a peek at this week's look-back. Tap it to read your weekly, monthly and yearly look-backs.",
+    "Get a notification when your look-back is ready: at the end of each week, the start of each month and the end of the year (turn it on or off in Settings).",
+    "Stronger saving, so your diary and records are much harder to lose.",
+    "You'll now be asked before an unsaved diary entry is discarded."
+   ]
+  },
+  {
+   "app": "ekikan",
+   "version": "1.0.5",
+   "date": "2026-11-29",
+   "ja": [
+    "湘南新宿ライン・相鉄線直通の経路（平塚→渋谷・新宿など）を、乗り換えなし（直通）で選べるようにしました",
+    "特急はるか・くろしおの経路（京都→関西空港など）と、おおさか東線の大阪駅を直しました",
+    "経路の候補を、通る駅の名前で表示するようにしました",
+    "「経路」の欄で途中の駅を押すと、そこで乗り換える経路にできます（同じ線のまま別の電車に乗るときも）",
+    "湘南新宿ライン・相鉄線直通は、終電のあとは直通の経路に出さないようにしました",
+    "実際には走っていない直通の経路（折り返しになる経路など）を出さないようにしました"
+   ],
+   "en": []
+  },
+  {
+   "app": "tekuteku",
+   "version": "1.0.4",
+   "date": "2026-11-28",
+   "ja": [
+    "備忘アプリ「RemindBox」と連携できるようになりました。設定の「RemindBox と連携」をオンにすると、RemindBox で知らせる日にした物が1日の画面に出ます（受け渡しは iPhone の中だけ）",
+    "細かな修正"
+   ],
+   "en": [
+    "New: Link with RemindBox. Turn on “Link with RemindBox” in Settings to see items with reminder dates from the RemindBox app on the day screen (everything stays on your iPhone)",
+    "Minor fixes"
+   ]
+  },
+  {
+   "app": "railnap",
+   "version": "1.1.0",
+   "date": "2026-11-28",
+   "ja": [],
+   "en": [
+    "Taiwan: Taipei, Taoyuan Airport, Kaohsiung, Taichung and New Taipei metro and light rail lines, plus Taiwan High Speed Rail",
+    "New “Use high-speed rail” switch for the Shinkansen and Taiwan High Speed Rail",
+    "Through trains: fewer false transfer alerts at line junctions (Korea, Singapore)",
+    "Search now finds every name at transfer stations (e.g. Taipei Main Station)",
+    "Faster launch and minor fixes"
+   ]
+  },
+  {
+   "app": "ekikan",
+   "version": "1.0.4",
+   "date": "2026-11-26",
+   "ja": [
+    "全国の「乗り換えなし（直通）」に対応しました。新快速、ロマンスカー、地下鉄と私鉄の直通、特急などで、同じ電車のまま別の線へ入るとき、途中の駅では起こさず、降りる駅の手前だけで起こします"
+   ],
+   "en": []
+  },
+  {
+   "app": "ekikan",
+   "version": "1.0.3",
+   "date": "2026-11-26",
+   "ja": [
+    "「経路を選ぶ」に「乗り換えなし（直通）」を加えました。小田急の相模大野や JR の御茶ノ水のように、同じ電車のまま別の線へ入る区間で、途中の駅では起こさず、降りる駅の手前だけで起こします"
+   ],
+   "en": []
+  },
+  {
+   "app": "railnap",
+   "version": "1.0",
+   "date": "2026-11-24",
+   "ja": [],
+   "en": []
+  },
+  {
+   "app": "boomole",
+   "version": "1.0.4",
+   "date": "2026-11-23",
+   "ja": [
+    "細かな使い勝手を整えました",
+    "いつも遊んでいただき、ありがとうございます"
+   ],
+   "en": [
+    "Minor improvements.",
+    "Thank you for playing!"
+   ]
+  },
+  {
+   "app": "ekikan",
+   "version": "1.0.2",
+   "date": "2026-11-22",
+   "ja": [
+    "「経路を選ぶ」で、乗り換えなしの経路も選べるようになりました（例：京急で上大岡⇄品川を乗り換えずに）。選んだ経路は、よく使う区間にもそのまま保存されます",
+    "都営地下鉄（浅草線・三田線・新宿線・大江戸線など）は、時刻表をもとに所要時間を見積もるようになりました。地下で位置が取れないときも、より正確に起こします",
+    "位置が途切れたときの起こし方を見直し、早く鳴りすぎることを減らしました"
+   ],
+   "en": []
+  },
+  {
+   "app": "tekuteku",
+   "version": "1.0.3",
+   "date": "2026-11-20",
+   "ja": [
+    "日記に、ヘルスケアの睡眠・運動・体重を入れられるようになりました（設定でオンにした項目だけ。記録はiPhoneの中だけで使います）",
+    "細かな修正"
+   ],
+   "en": [
+    "Your diary can now include sleep, workouts and weight from Health (only the items you turn on in Settings; the data stays on your iPhone)",
+    "Minor fixes"
+   ]
+  },
+  {
+   "app": "ekikan",
+   "version": "1.0.1",
+   "date": "2026-11-20",
+   "ja": [
+    "同じ区間を並んで走る線（京浜東北線と東海道線、横須賀線など）を見分けて、乗っている線に合わせて起こすようにしました",
+    "駅の屋根の下などで位置が取りにくいときに、早く鳴りすぎないようにしました",
+    "車やバスで駅へ向かうときに、電車に乗ったと間違えにくくしました",
+    "iPhone の音量が小さいときに、スタート前と乗車中にお知らせします",
+    "JR の路線を、ふだんの呼び方（京浜東北線・横須賀線など）で表示します",
+    "設定で文字の大きさを選べるようになりました",
+    "ロック画面に「駅の1km手前で起こします」など、起こす所を表示します",
+    "「乗車してスタート」を、降りる駅のすぐ下に移しました",
+    "新しく開業した駅を追加しました"
+   ],
+   "en": []
+  },
+  {
+   "app": "tekuteku",
+   "version": "1.0.2",
+   "date": "2026-11-19",
+   "ja": [
+    "文字の大きさに「最大」を追加しました",
+    "1日・2日の表示で、予定や行った場所の文字を大きくしました",
+    "説明の文言を見直しました"
+   ],
+   "en": [
+    "New \"Largest\" text size.",
+    "Larger text for events and visited places in the 1-day and 2-day views.",
+    "Revised some descriptions."
+   ]
+  },
+  {
+   "app": "ekikan",
+   "version": "1.0.0",
+   "date": "2026-11-17",
+   "ja": [],
+   "en": []
+  },
+  {
+   "app": "boomole",
+   "version": "1.0.3",
+   "date": "2026-11-17",
+   "ja": [
+    "ステージを全面的に作り直しました",
+    "■ 新しくなったところ",
+    "全100面を新しい建物に入れ替えました",
+    "細い柱の上に残った建物が倒れるなど、崩れ方がより自然になりました",
+    "手持ちの爆弾は「いちばん少ない数＋1個」です。少ない数で決めると高得点になります",
+    "爆弾を置くと、崩れ方の予想が見えるようになりました",
+    "時限爆弾の役目が変わりました。隣の家の上に落ちそうな部分を、落ちる途中で粉にできます。専用の面を10面入れました",
+    "新しいメダル「職人」：ヒントも予備も使わず、いちばん少ない数で星3つを取るともらえます。100個集めると、ブーモルハウスに良いことが起きます",
+    "モルミーちゃんが応援に来てくれます",
+    "■ これまで遊んでくれた方へ",
+    "面が入れ替わったため、前のバージョンの星・点数・メダルは、同じ番号の新しい面に付いたままになります",
+    "最初からやり直したいときは、最初の画面の右下にある「データの管理」→「クリア記録を全部消す」を2回押してください。どんぐりとブーモルハウスはそのまま残ります"
+   ],
+   "en": [
+    "Every stage has been rebuilt.",
+    "■ What's new",
+    "All 100 stages now have new buildings.",
+    "Collapses look more natural. A building left on a thin column now topples.",
+    "You get the fewest bombs needed plus one spare. Finish with the fewest for a top score.",
+    "Place a bomb to see a forecast of the collapse.",
+    "The Timer Bomb has a new job: it turns parts that would land on the house next door to dust as they fall. 10 stages are built around it.",
+    "New \"Craftsman\" medal: get 3 stars with the fewest bombs, using no hints and no spares. Collect 100 and something good happens to Boomole House.",
+    "Molmy now drops by to cheer you on.",
+    "■ If you played an earlier version",
+    "Because the stages were replaced, your old stars, scores and medals stay attached to the new stage with the same number.",
+    "To start over, tap \"Manage Data\" at the bottom right of the first screen, then tap \"Clear all clear records\" twice. Your acorns and Boomole House are kept."
+   ]
+  },
+  {
+   "app": "tekuteku",
+   "version": "1.0.1",
+   "date": "2026-11-15",
+   "ja": [
+    "アプリの名前を「てくてくダイヤリー」に変えました（ホーム画面では「てくてく」と表示されます）。記録や購入はそのまま引き継がれます"
+   ],
+   "en": [
+    "Minor improvements."
+   ]
+  },
+  {
+   "app": "tekuteku",
+   "version": "1.0.0",
+   "date": "2026-11-14",
+   "ja": [],
+   "en": []
+  },
+  {
+   "app": "boomole",
+   "version": "1.0.2",
+   "date": "2026-11-13",
+   "ja": [
+    "軽微な修正を行いました"
+   ],
+   "en": [
+    "Minor fixes and improvements."
+   ]
+  },
+  {
+   "app": "boomole",
+   "version": "1.0.1",
+   "date": "2026-11-13",
+   "ja": [
+    "ドイツ語表示で文字が画面からはみ出す問題を修正しました",
+    "ステージ説明の吹き出しが画面に収まるようにし、長い説明はスクロールして読めるようにしました",
+    "そのほか細かな表示を改善しました"
+   ],
+   "en": [
+    "Fixed text running off the screen in German.",
+    "Stage hint bubbles now fit on the screen, and longer hints can be scrolled.",
+    "Other small display improvements."
+   ]
+  },
+  {
+   "app": "boomole",
+   "version": "1.0.0",
+   "date": "2026-11-12",
+   "ja": [],
+   "en": []
+  }
+ ]
+}

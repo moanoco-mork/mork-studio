@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>すべての更新｜MORK STUDIO</title>
+<meta name="description" content="MORK STUDIO のアプリ（駅間アラーム・てくてくダイヤリー・てくてく営業日報・もりもりパーティーゲーム・発破職人ブーモル）の、新しいバージョンと更新履歴の一覧です。">
+<link rel="canonical" href="https://mork-studio.net/updates/">
+<link rel="icon" href="../assets/favicon.png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@400&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G6QLQ80EHX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-G6QLQ80EHX');</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "すべての更新｜MORK STUDIO", "url": "https://mork-studio.net/updates/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "MORK STUDIO", "url": "https://mork-studio.net/"}}</script>
+<style>
+:root{--surface:#fffdf3;--card:#fff;--ink:#262b33;--logo:#3d4f63;--muted:#5d6570;--link:#58708a;--rule:#e6e1cf}
+*{box-sizing:border-box}
+body{margin:0;background:var(--surface);color:var(--ink);font-family:"Zen Kaku Gothic New",system-ui,sans-serif;line-height:1.8}
+a{color:var(--link)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.nw{white-space:nowrap}
+/* ヘッダー */
+header.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:2px solid var(--ink);position:sticky;top:0;z-index:50;background:var(--surface)}
+[id]{scroll-margin-top:90px}
+.logo{font-family:"Dela Gothic One",sans-serif;font-size:22px;letter-spacing:.04em;color:var(--logo);text-decoration:none}
+header nav a{color:var(--ink);text-decoration:none;font-weight:700;margin-left:22px}
+/* ヒーロー（案A の見た目） */
+.hero{display:grid;grid-template-columns:minmax(0,525px) 1fr;gap:13px;align-items:center;padding:56px 0 48px}
+.big{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:96px;line-height:1;letter-spacing:.04em;color:var(--logo);margin:0}
+.hero .sub{font-weight:900;font-size:24px;line-height:1.45;margin:22px 0 10px}
+.hero .body{font-size:17px;max-width:32em;margin:0 0 26px}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;font-weight:900;text-decoration:none;border:3px solid var(--ink);border-radius:14px;padding:12px 22px;box-shadow:4px 4px 0 var(--ink);color:var(--ink);background:var(--card)}
+.btn.primary{background:var(--logo);color:#fff}
+/* 11/28 モリオの決定版（Figma 103:2・108:2）：2段の集合写真。後ろは山の形（まん中ヒビノ）、前は谷の形（まん中モルク） */
+.crowd{position:relative;aspect-ratio:350/338;width:100%;max-width:542px;justify-self:end}
+.crowd img{position:absolute;transform:translateX(-50%);width:auto;display:block}
+/* 数字とスタッフへの入口 */
+.team-sec{border-top:2px solid var(--ink);padding:56px 0 0}
+.apps-count{margin:-8px 0 28px}
+.staff{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:stretch;padding:0 0 64px}
+.count{display:flex;gap:14px}
+.count div{background:var(--card);border:3px solid var(--ink);border-radius:16px;box-shadow:5px 5px 0 var(--ink);padding:12px 18px;text-align:center;min-width:120px}
+.count b{display:block;font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:40px;line-height:1.1;color:var(--logo)}
+.count span{font-size:12px;font-weight:700;color:var(--muted)}
+.staff-link{display:flex;gap:18px;align-items:center;background:var(--logo);color:#fff;text-decoration:none;border:3px solid var(--ink);border-radius:16px;box-shadow:5px 5px 0 var(--ink);padding:14px 22px}
+.staff-link b{font-size:20px;font-weight:900}
+.faces{display:flex;flex:none}
+.faces svg{width:48px;height:48px;margin-right:-10px}
+/* アプリ一覧 */
+.apps{border-top:2px solid var(--ink);padding:56px 0 24px}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+h2{font-weight:900;font-size:30px;margin:0}
+.sec-note{color:var(--muted);margin:0;font-family:"M PLUS Rounded 1c",sans-serif}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px;list-style:none;margin:0;padding:0}
+.card{--app:#3d4f63;background:var(--card);border:3px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);display:flex;flex-direction:column;overflow:hidden}
+.card .band{height:10px;background:var(--app);border-bottom:3px solid var(--ink)}
+.card .body{padding:18px 18px 8px;flex:1}
+.card .top{display:flex;gap:14px;align-items:center}
+.card .icon{width:64px;height:64px;border-radius:15px;border:2px solid var(--ink);flex:none;object-fit:cover}
+.card .icon.ph{display:flex;align-items:center;justify-content:center;background:var(--app);color:#fff;font-weight:900;font-size:26px}
+.card h3{font-size:19px;font-weight:900;line-height:1.4;margin:12px 0 0}
+.meta{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:12px;font-weight:700;border-radius:8px;padding:0 8px;line-height:1.7}
+.chip.genre{background:var(--surface);border:1px solid var(--rule);color:var(--muted)}
+.chip.released{background:var(--app);color:#fff}
+.chip.soon{background:#fff;color:var(--ink);border:1px dashed var(--ink)}
+.card p{margin:12px 0 0;font-size:15px;line-height:1.7}
+.card .links{display:grid;gap:8px;padding:14px 18px 18px}
+.card .links a,.card .links span{text-align:center;font-weight:900;font-size:14px;border-radius:12px;padding:9px 12px;text-decoration:none;border:2px solid var(--ink);white-space:nowrap}
+/* 公式バッジ：高さ 44px（最小 40px）、周りにバッジの高さの 1/4 以上の余白 */
+.card .links .badge{display:block;border:0;padding:11px 0;text-align:left;justify-self:start;line-height:0}
+.card .links .badge img{height:44px;width:auto;display:block}
+.card .store{background:var(--ink);color:#fff}
+.card .wait{background:#fff;color:var(--muted);border-style:dashed !important}
+.card .sup{background:var(--surface);color:var(--ink)}
+/* X の最新の投稿 */
+.xposts{border-top:2px solid var(--ink);padding:56px 0 8px}
+.xgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;align-items:start}
+.xgrid .twitter-tweet{margin:0!important}
+/* 開発記 */
+.blog{margin:56px 0 64px;display:grid;grid-template-columns:1.2fr 1fr;border:3px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--ink);overflow:hidden;background:var(--card)}
+.blog .l{padding:36px}
+.blog .l p{margin-top:8px}
+.blog .r{background:var(--logo);color:#fff;padding:36px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.blog .r span{font-family:"M PLUS Rounded 1c",sans-serif;opacity:.9}
+.blog .r a{color:#fff;font-weight:900;font-size:20px}
+.blog .r span+a+span{margin-top:12px}
+footer{border-top:2px solid var(--ink);padding:28px 0 44px;font-size:14px;color:var(--muted)}
+footer ul{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px}
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr}
+  .crowd{margin:0 auto;max-width:420px;justify-self:center}
+  .staff{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  header nav{display:none}
+  .hero{padding:32px 0 36px;gap:24px}
+  .big{font-size:58px}
+  .hero .sub{font-size:21px}
+  .hero .body{font-size:16px}
+  .crowd{max-width:350px;margin-top:-5px}
+  .count{gap:10px}
+  .count div{min-width:0;flex:1;padding:10px 6px}
+  .count b{font-size:30px}
+  .staff-link .faces{display:none}
+  .blog{grid-template-columns:1fr}
+  .blog .l,.blog .r{padding:24px}
+}
+/* 幅 320px の画面で「STUDIO」がはみ出さないように */
+@media (max-width:360px){.big{font-size:48px}}
+.appstrip{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:480px}
+.appstrip a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px 10px;border:3px solid var(--ink);border-radius:14px;background:var(--card);box-shadow:4px 4px 0 var(--ink);text-decoration:none;color:var(--ink);font-weight:900;font-size:13px;line-height:1.3;text-align:center;white-space:nowrap}
+.appstrip img{width:52px;height:52px;border-radius:12px;display:block}
+.appstrip small{display:block;font-weight:400;font-size:11px;opacity:.7}
+.appstrip .nm{display:block;font-weight:900;max-width:100%}
+/* 11/28 イロハ：アプリが4つの時は、PC は1列に4つ（名前は2行まで折り返す）、スマホは2列×2段 */
+/* 11/28 モリオ「高さ揃えて」：並んだ札は同じ高さに */
+.appstrip li{display:flex}
+.appstrip li>a{flex:1;justify-content:flex-start}
+.appstrip.n4{grid-template-columns:repeat(4,minmax(0,1fr));max-width:525px}
+.appstrip.n4 a{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+.appstrip .nm{white-space:normal}
+@media (max-width:720px){
+  .appstrip.n4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  /* スマホは「ボタン → キャラの絵 → アプリの一覧」の順（Figma 108:2） */
+  .hero{display:flex;flex-direction:column;align-items:stretch}
+  .hero > div:first-child{display:contents}
+  .hero .crowd{order:1;align-self:center;margin-top:19px}
+  .hero .appstrip{order:2;margin-top:24px}
+}
+@media (max-width:720px){.appstrip{gap:10px}.appstrip a{font-size:12px;padding:10px 4px 8px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;line-height:1.35}.appstrip img{width:46px;height:46px}.appstrip small{display:none}}
+.langs{font-size:13px;color:var(--muted);margin:10px 0 0;display:flex;flex-wrap:wrap;gap:4px 8px}.langs a{color:var(--muted)}.langs b{color:var(--ink)}
+
+/* ヒーロー：左はロゴだけ・右に絵と文（12/1 モリオ） */
+.hero.hero2{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px;align-items:center}
+.hero.hero2 > .hero-logo{display:flex;justify-content:center;align-items:center}
+.hero2 .hero-right .crowd{max-width:330px;margin:0 auto 14px;justify-self:auto;order:0}
+.hero2 .hero-right{text-align:center}
+.hero2 .sub{font-size:26px;margin:10px 0 8px}
+.hero2 .body{margin:0 auto 10px}
+@media (max-width:980px){.hero.hero2{grid-template-columns:1fr;gap:20px}}
+@media (max-width:720px){.hero.hero2{display:flex;flex-direction:column;align-items:stretch}.hero.hero2 > .hero-logo{display:flex}.hero2 .hero-right .crowd{max-width:340px;margin:0 auto 4px}.hero2 .sub{font-size:19px}}
+/* もりパ Web 版の入り口（12/2 モリオ 案A・イロハのラフ） */
+.mpweb{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto 170px;gap:24px;align-items:center;margin:28px 0 56px;padding:24px 32px;border:3px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 var(--ink);background:linear-gradient(100deg,#ff5f9e 0%,#c45fc7 55%,#8a64f0 100%);color:#fff;text-decoration:none}
+.mpweb .mp-top{display:flex;align-items:center;gap:10px 12px;flex-wrap:wrap}
+.mpweb .mp-tags{display:flex;gap:8px;flex-wrap:wrap}
+.mpweb .mp-logo{width:330px;max-width:100%;height:auto;display:block}
+.mpweb .mp-tag{background:#ffe066;color:var(--ink);border:3px solid var(--ink);border-radius:999px;padding:2px 16px;font-weight:900;font-size:15px;line-height:1.5}
+.mpweb .mp-h{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:30px;line-height:1.3;margin:12px 0 6px;letter-spacing:.02em;text-shadow:0 2px 0 rgba(38,43,51,.35)}
+.mpweb .mp-h span,.mpweb .mp-p span{display:inline-block}
+.mpweb .mp-p{margin:0;font-weight:700;font-size:15px;line-height:1.7}
+.mpweb .mp-btn{display:inline-block;white-space:nowrap;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:999px;box-shadow:4px 4px 0 var(--ink);padding:14px 30px;font-weight:900;font-size:18px}
+.mpweb:hover .mp-btn{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.mpweb{grid-template-columns:minmax(0,1fr) auto 330px}
+.mpweb .mp-phones{position:relative;width:330px;height:200px}
+.mpweb .mp-phone{position:absolute;left:107px;top:-25px;width:116px;border:3px solid var(--ink);border-radius:12px;overflow:hidden;background:#fff;box-shadow:3px 3px 0 rgba(38,43,51,.4);transform-origin:50% 115%}
+.mpweb .mp-phone img{display:block;width:100%;height:auto}
+.mpweb .mp-l{z-index:3;transform:translateX(-64px) rotate(-12deg)}
+.mpweb .mp-r{z-index:1;transform:translateX(64px) rotate(12deg)}
+.mpweb .mp-c{z-index:2;transform:rotate(0deg)}
+@media (max-width:860px){.mpweb{grid-template-columns:minmax(0,1fr) 210px;padding:20px;gap:14px}.mpweb .mp-btnwrap{grid-column:1/2;grid-row:2}.mpweb .mp-phones{grid-column:2;grid-row:1/3;width:210px;height:200px}.mpweb .mp-phone{left:70px;top:22px;width:70px;border-width:2px;border-radius:9px}.mpweb .mp-l{transform:translateX(-40px) rotate(-10deg)}.mpweb .mp-r{transform:translateX(40px) rotate(10deg)}.mpweb .mp-logo{width:260px}.mpweb .mp-h{font-size:22px}.mpweb .mp-p{font-size:13px}.mpweb .mp-btn{font-size:16px;padding:11px 20px}}
+@media (max-width:560px){.mpweb{grid-template-columns:minmax(0,1fr) 150px;padding:18px 16px 20px;gap:10px}.mpweb .mp-text{grid-column:1/3;grid-row:1}.mpweb .mp-btnwrap{grid-column:1;grid-row:2;align-self:center}.mpweb .mp-phones{grid-column:2;grid-row:2;width:150px;height:120px;margin-top:4px}.mpweb .mp-phone{left:64px;top:4px;width:48px;border-width:2px;border-radius:7px}.mpweb .mp-l{transform:translateX(-30px) rotate(-10deg)}.mpweb .mp-r{transform:translateX(30px) rotate(10deg)}.mpweb .mp-logo{width:230px}.mpweb .mp-tag{font-size:12px;padding:1px 10px}.mpweb .mp-h{font-size:21px;margin-top:10px}.mpweb .mp-btn{font-size:14px;padding:9px 14px}}
+@media (max-width:440px){.mpweb{grid-template-columns:minmax(0,1fr)}.mpweb .mp-text{grid-column:1;grid-row:1}.mpweb .mp-phones{grid-column:1;grid-row:2;justify-self:center;width:220px;height:160px;margin:6px 0 0}.mpweb .mp-phone{left:79px;top:6px;width:62px}.mpweb .mp-l{transform:translateX(-46px) rotate(-10deg)}.mpweb .mp-r{transform:translateX(46px) rotate(10deg)}.mpweb .mp-btnwrap{grid-column:1;grid-row:3;justify-self:start}}
+
+
+.upd{list-style:none;margin:0;padding:0;background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);overflow:hidden}
+.upd li+li{border-top:1px solid var(--rule)}
+.upd a{display:grid;grid-template-columns:104px 300px 1fr 20px;gap:16px;align-items:center;padding:16px 24px;color:var(--ink);text-decoration:none}
+.upd a:hover{background:#fffbe8}
+.upd time{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.upd .nm{display:flex;gap:10px;align-items:center;min-width:0}
+.upd .nm img{width:36px;height:36px;border-radius:9px;border:2px solid var(--ink);flex:none;object-fit:cover}
+.upd .nm b{font-weight:900;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.upd .v{font-size:11px;font-weight:700;border:1px solid var(--rule);background:#fffdf3;border-radius:7px;padding:0 7px;white-space:nowrap;color:var(--muted)}
+.upd .t{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.upd .go{color:var(--link,#58708a);font-weight:900}
+@media (max-width:820px){
+ .upd a{grid-template-columns:auto 1fr;gap:4px 12px;padding:14px 16px}
+ .upd time{grid-column:1}.upd .nm{grid-column:2}.upd .t{grid-column:1/-1;white-space:normal}.upd .go{display:none}
+ .upd .nm b{font-size:15px}
+}
+
+.allupd{padding:48px 0 64px}
+.allupd h1{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:44px;line-height:1.2;margin:0 0 8px;color:var(--ink)}
+.allupd .lead{color:var(--muted);margin:0 0 24px}
+.filt{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px}
+.filt button{font:inherit;font-weight:700;font-size:14px;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:5px 16px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.filt button i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.filt button.on{background:var(--ink);color:#fff}
+.allupd .back{margin-top:32px}
+@media (max-width:820px){.allupd h1{font-size:32px}}
+</style></head><body><div class="wrap">
+<header class="top"><a class="logo" href="../">MORK STUDIO</a><nav><a href="../#apps">アプリ</a><a href="../team/">スタッフ</a></nav></header>
+<main class="allupd"><h1>すべての更新</h1>
+<p class="lead">MORK STUDIO のアプリの、新しいバージョンのお知らせを、新しい順に並べています。</p>
+<div class="filt" role="group" aria-label="アプリで絞る"><button type="button" class="on" data-f="">すべて</button><button type="button" data-f="ekikan"><i style="background:#3f766d"></i>駅間アラーム</button><button type="button" data-f="tekuteku"><i style="background:#23855c"></i>てくてくダイヤリー</button><button type="button" data-f="nippo"><i style="background:#1f7a57"></i>てくてく営業日報</button><button type="button" data-f="moripa"><i style="background:#5b2fb0"></i>もりもりパーティーゲーム</button><button type="button" data-f="boomole"><i style="background:#1e5ae6"></i>発破職人ブーモル</button></div>
+<ul class="upd" id="list"><li data-app="tekuteku"><a href="../tekuteku/#updates"><time datetime="2026-12-07">2026/12/07</time><span class="nm"><img src="../assets/tekuteku-icon.jpg" alt="" width="36" height="36" loading="lazy"><b>てくてくダイヤリー</b><span class="v">v1.1.0</span></span><span class="t">日記に最初から入る記録を、つないだ「文章」でも書けるようにしました。設定の「記録の書き方」で「箇条書き」か「文章」かを選べます</span><span class="go" aria-hidden="true">›</span></a></li><li data-app="moripa"><a href="../moripa/#updates"><time datetime="2026-12-06">2026/12/06</time><span class="nm"><img src="../assets/moripa-icon.png" alt="" width="36" height="36" loading="lazy"><b>もりもりパーティーゲーム</b><span class="v">v1.0.1</span></span><span class="t">最初の説明の画面を、お使いの言語で表示するようにしました。細かな改善も行いました</span><span class="go" aria-hidden="true">›</span></a></li><li data-app="ekikan"><a href="../ekikan/#updates"><time datetime="2026-12-06">2026/12/06</time><span class="nm"><img src="../assets/ekikan-icon.png" alt="" width="36" height="36" loading="lazy"><b>駅間アラーム</b><span class="v">v1.0.9</span></span><span class="t">経路の候補の見出しを、乗る駅・乗り換える駅・降りる駅だけにして、見やすくしました</span><span class="go" aria-hidden="true">›</span></a></li><li data-app="tekuteku"><a href="../tekuteku/#updates"><time datetime="2026-12-04">2026/12/04</time><span class="nm"><img src="../assets/tekuteku-icon.jpg" alt="" width="36" height="36" loading="lazy"><b>てくてくダイヤリー</b><span class="v">v1.0.9</span></span><span class="t">アプリの画面に10の言語を足しました（オランダ語・スウェーデン語・デンマーク語・ポーランド語・フィンランド語・ノルウェー語・マレー語・ポルトガル語〈ブラジル・ポルトガル〉・中国語〈簡体字〉）</span><span class="go" aria-hidden="true">›</span></a></li><li data-app="tekuteku"><a href="../tekuteku/#updates"><time datetime="2026-12-04">2026/12/04</time><span class="nm"><img src="../assets/tekuteku-icon.jpg" alt="" width="36" height="36" loading="lazy"><b>てくてくダイヤリー</b><span class="v">v1.0.8</span></span><span class="t">App Store のページを、各国の言葉で書き直しました。アプリの中身は変わりません</span><span class="go" aria-hidden="true">›</span></a></li><li data-app="moripa"><a href="../moripa/#updates"><time datetime="2026-12-04">2026/12/04</time><span class="nm"><img src="../assets/moripa-icon.png" alt="" width="36" height="36" loading="lazy"><b>もりもりパーティーゲーム</b><span class="v">v1.0.0</span></span><span class="t">最初のバージョンを公開しました</span><span class="go" aria-hidden="true">›</span></a></li><li data-app="tekuteku"><a href="../tekuteku/#updates"><time datetime="2026-12-03">2026/12/03</time><span class="nm"><img src="../assets/tekuteku-icon.jpg" alt="" width="36" height="36" loading="lazy"><b>てくてくダイヤリー</b><span class="v">v1.0.6</span></span><span class="t">「行った場所を追加」で、字を入れなくても近くのお店や駅が候補に出るようになりました</span><span class="go" aria-hidden="true">›</span></a></li><li data-app="nippo"><a href="../nippo/#updates"><time datetime="2026-12-02">2026/12/02</time><span class="nm"><img src="../assets/nippo-icon.png" alt="" width="36" height="36" loading="lazy"><b>てくてく営業日報</b><span class="v">v1.0.0</span></span><span class="t">最初のバージョンを公開しました</span><span class="go" aria-hidden="true">›</span></a></li><li data-app="ekikan"><a href="../ekikan/#updates"><time datetime="2026-12-02">2026/12/02</time><span class="nm"><img src="../assets/ekikan-icon.png" alt="" width="36" height="36" loading="lazy"><b>駅間アラーム</b><span class="v">v1.0.7</span></span><span class="t">初めて開いたときに、使い方の説明が出るようになりました</span><span class="go" aria-hidden="true">›</span></a></li><li data-app="ekikan"><a href="../ekikan/#updates"><time datetime="2026-11-30">2026/11/30</time><span class="nm"><img src="../assets/ekikan-icon.png" alt="" width="36" height="36" loading="lazy"><b>駅間アラーム</b><span class="v">v1.0.6</span></span><span class="t">ウィジェットが一覧に出ない、中身が表示されない不具合を直しました</span><span class="go" aria-hidden="true">›</span></a></li><li data-app="tekuteku"><a href="../tekuteku/#updates"><time datetime="2026-11-29">2026/11/29</time><span class="nm"><img src="../assets/tekuteku-icon.jpg" alt="" width="36" height="36" loading="lazy"><b>てくてくダイヤリー</b><span class="v">v1.0.5</span></span><span class="t">日記のタブの一番上に、今週のまとめのさわりが出るようになりました。押すと週・月・年のまとめが読めます</span><span class="go" aria-hidden="true">›</span></a></li><li data-app="ekikan"><a href="../ekikan/#updates"><time datetime="2026-11-29">2026/11/29</time><span class="nm"><img src="../assets/ekikan-icon.png" alt="" width="36" height="36" loading="lazy"><b>駅間アラーム</b><span class="v">v1.0.5</span></span><span class="t">湘南新宿ライン・相鉄線直通の経路（平塚→渋谷・新宿など）を、乗り換えなし（直通）で選べるようにしました</span><span class="go" aria-hidden="true">›</span></a></li><li data-app="tekuteku"><a href="../tekuteku/#updates"><time datetime="2026-11-28">2026/11/28</time><span class="nm"><img src="../assets/tekuteku-icon.jpg" alt="" width="36" height="36" loading="lazy"><b>てくてくダイヤリー</b><span class="v">v1.0.4</span></span><span class="t">備忘アプリ「RemindBox」と連携できるようになりました。設定の「RemindBox と連携」をオンにすると、RemindBox で知らせる日にした物が1日の画面に出ます（受け渡しは iPhone の中だけ）</span><span class="go" aria-hidden="true">›</span></a></li><li data-app="ekikan"><a href="../ekikan/#updates"><time datetime="2026-11-26">2026/11/26</time><span class="nm"><img src="../assets/ekikan-icon.png" alt="" width="36" height="36" loading="lazy"><b>駅間アラーム</b><span class="v">v1.0.4</span></span><span class="t">全国の「乗り換えなし（直通）」に対応しました。新快速、ロマンスカー、地下鉄と私鉄の直通、特急などで、同じ電車のまま別の線へ入るとき、途中の駅では起こさず、降りる駅の手前だけで起こします</span><span class="go" aria-hidden="true">›</span></a></li><li data-app="ekikan"><a href="../ekikan/#updates"><time datetime="2026-11-26">2026/11/26</time><span class="nm"><img src="../assets/ekikan-icon.png" alt="" width="36" height="36" loading="lazy"><b>駅間アラーム</b><span class="v">v1.0.3</span></span><span class="t">「経路を選ぶ」に「乗り換えなし（直通）」を加えました。小田急の相模大野や JR の御茶ノ水のように、同じ電車のまま別の線へ入る区間で、途中の駅では起こさず、降りる駅の手前だけで起こします</span><span class="go" aria-hidden="true">›</span></a></li><li data-app="boomole"><a href="../boomole/#updates"><time datetime="2026-11-23">2026/11/23</time><span class="nm"><img src="../assets/boomole-icon.jpg" alt="" width="36" height="36" loading="lazy"><b>発破職人ブーモル</b><span class="v">v1.0.4</span></span><span class="t">細かな使い勝手を整えました</span><span class="go" aria-hidden="true">›</span></a></li><li data-app="ekikan"><a href="../ekikan/#updates"><time datetime="2026-11-22">2026/11/22</time><span class="nm"><img src="../assets/ekikan-icon.png" alt="" width="36" height="36" loading="lazy"><b>駅間アラーム</b><span class="v">v1.0.2</span></span><span class="t">「経路を選ぶ」で、乗り換えなしの経路も選べるようになりました（例：京急で上大岡⇄品川を乗り換えずに）。選んだ経路は、よく使う区間にもそのまま保存されます</span><span class="go" aria-hidden="true">›</span></a></li><li data-app="tekuteku"><a href="../tekuteku/#updates"><time datetime="2026-11-20">2026/11/20</time><span class="nm"><img src="../assets/tekuteku-icon.jpg" alt="" width="36" height="36" loading="lazy"><b>てくてくダイヤリー</b><span class="v">v1.0.3</span></span><span class="t">日記に、ヘルスケアの睡眠・運動・体重を入れられるようになりました（設定でオンにした項目だけ。記録はiPhoneの中だけで使います）</span><span class="go" aria-hidden="true">›</span></a></li><li data-app="ekikan"><a href="../ekikan/#updates"><time datetime="2026-11-20">2026/11/20</time><span class="nm"><img src="../assets/ekikan-icon.png" alt="" width="36" height="36" loading="lazy"><b>駅間アラーム</b><span class="v">v1.0.1</span></span><span class="t">同じ区間を並んで走る線（京浜東北線と東海道線、横須賀線など）を見分けて、乗っている線に合わせて起こすようにしました</span><span class="go" aria-hidden="true">›</span></a></li><li data-app="tekuteku"><a href="../tekuteku/#updates"><time datetime="2026-11-19">2026/11/19</time><span class="nm"><img src="../assets/tekuteku-icon.jpg" alt="" width="36" height="36" loading="lazy"><b>てくてくダイヤリー</b><span class="v">v1.0.2</span></span><span class="t">文字の大きさに「最大」を追加しました</span><span class="go" aria-hidden="true">›</span></a></li><li data-app="ekikan"><a href="../ekikan/#updates"><time datetime="2026-11-17">2026/11/17</time><span class="nm"><img src="../assets/ekikan-icon.png" alt="" width="36" height="36" loading="lazy"><b>駅間アラーム</b><span class="v">v1.0.0</span></span><span class="t">最初のバージョンを公開しました</span><span class="go" aria-hidden="true">›</span></a></li><li data-app="boomole"><a href="../boomole/#updates"><time datetime="2026-11-17">2026/11/17</time><span class="nm"><img src="../assets/boomole-icon.jpg" alt="" width="36" height="36" loading="lazy"><b>発破職人ブーモル</b><span class="v">v1.0.3</span></span><span class="t">ステージを全面的に作り直しました</span><span class="go" aria-hidden="true">›</span></a></li><li data-app="tekuteku"><a href="../tekuteku/#updates"><time datetime="2026-11-15">2026/11/15</time><span class="nm"><img src="../assets/tekuteku-icon.jpg" alt="" width="36" height="36" loading="lazy"><b>てくてくダイヤリー</b><span class="v">v1.0.1</span></span><span class="t">アプリの名前を「てくてくダイヤリー」に変えました（ホーム画面では「てくてく」と表示されます）。記録や購入はそのまま引き継がれます</span><span class="go" aria-hidden="true">›</span></a></li><li data-app="tekuteku"><a href="../tekuteku/#updates"><time datetime="2026-11-14">2026/11/14</time><span class="nm"><img src="../assets/tekuteku-icon.jpg" alt="" width="36" height="36" loading="lazy"><b>てくてくダイヤリー</b><span class="v">v1.0.0</span></span><span class="t">最初のバージョンを公開しました</span><span class="go" aria-hidden="true">›</span></a></li><li data-app="boomole"><a href="../boomole/#updates"><time datetime="2026-11-13">2026/11/13</time><span class="nm"><img src="../assets/boomole-icon.jpg" alt="" width="36" height="36" loading="lazy"><b>発破職人ブーモル</b><span class="v">v1.0.2</span></span><span class="t">軽微な修正を行いました</span><span class="go" aria-hidden="true">›</span></a></li><li data-app="boomole"><a href="../boomole/#updates"><time datetime="2026-11-13">2026/11/13</time><span class="nm"><img src="../assets/boomole-icon.jpg" alt="" width="36" height="36" loading="lazy"><b>発破職人ブーモル</b><span class="v">v1.0.1</span></span><span class="t">ドイツ語表示で文字が画面からはみ出す問題を修正しました</span><span class="go" aria-hidden="true">›</span></a></li><li data-app="boomole"><a href="../boomole/#updates"><time datetime="2026-11-12">2026/11/12</time><span class="nm"><img src="../assets/boomole-icon.jpg" alt="" width="36" height="36" loading="lazy"><b>発破職人ブーモル</b><span class="v">v1.0.0</span></span><span class="t">最初のバージョンを公開しました</span><span class="go" aria-hidden="true">›</span></a></li></ul>
+<p class="back"><a class="btn" href="../">← MORK STUDIO のトップへ</a></p></main>
+<footer><div>お問い合わせ：<a href="mailto:morkstudio@icloud.com">morkstudio@icloud.com</a>　&copy; 2026 MORK STUDIO</div></footer>
+</div>
+<script>
+document.querySelectorAll('.filt button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.filt button').forEach(x=>x.classList.toggle('on',x===b));
+ const f=b.dataset.f;document.querySelectorAll('#list li').forEach(li=>li.hidden=!!f&&li.dataset.app!==f);
+}));
+</script></body></html>

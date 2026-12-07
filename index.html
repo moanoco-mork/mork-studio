@@ -209,7 +209,26 @@ footer ul{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-wrap:wrap;g
     <div class="head"><h2>X の最新の投稿</h2><p class="sec-note"><a href="https://x.com/mork_studio">@mork_studio をフォロー →</a></p></div>
     <div class="xgrid" id="xgrid"></div>
   </section>
-  <section class="blog">
+  <!--updates:start--><style>
+.upd{list-style:none;margin:0;padding:0;background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);overflow:hidden}
+.upd li+li{border-top:1px solid var(--rule)}
+.upd a{display:grid;grid-template-columns:104px 300px 1fr 20px;gap:16px;align-items:center;padding:16px 24px;color:var(--ink);text-decoration:none}
+.upd a:hover{background:#fffbe8}
+.upd time{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.upd .nm{display:flex;gap:10px;align-items:center;min-width:0}
+.upd .nm img{width:36px;height:36px;border-radius:9px;border:2px solid var(--ink);flex:none;object-fit:cover}
+.upd .nm b{font-weight:900;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.upd .v{font-size:11px;font-weight:700;border:1px solid var(--rule);background:#fffdf3;border-radius:7px;padding:0 7px;white-space:nowrap;color:var(--muted)}
+.upd .t{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.upd .go{color:var(--link,#58708a);font-weight:900}
+@media (max-width:820px){
+ .upd a{grid-template-columns:auto 1fr;gap:4px 12px;padding:14px 16px}
+ .upd time{grid-column:1}.upd .nm{grid-column:2}.upd .t{grid-column:1/-1;white-space:normal}.upd .go{display:none}
+ .upd .nm b{font-size:15px}
+}
+.whatsnew{border-top:2px solid var(--ink);padding:56px 0 48px}.whatsnew .more{margin-top:24px}</style><section class="whatsnew" id="whatsnew"><div class="head"><h2>What's new</h2><p class="sec-note">アプリの新しいバージョンのお知らせです。</p></div><ul class="upd"><li><a href="tekuteku/#updates"><time datetime="2026-12-07">2026/12/07</time><span class="nm"><img src="assets/tekuteku-icon.jpg" alt="" width="36" height="36" loading="lazy"><b>てくてくダイヤリー</b><span class="v">v1.1.0</span></span><span class="t">日記に最初から入る記録を、つないだ「文章」でも書けるようにしました。設定の「記録の書き方」で「箇条書き」か「文章」かを選べます</span><span class="go" aria-hidden="true">›</span></a></li><li><a href="moripa/#updates"><time datetime="2026-12-06">2026/12/06</time><span class="nm"><img src="assets/moripa-icon.png" alt="" width="36" height="36" loading="lazy"><b>もりもりパーティーゲーム</b><span class="v">v1.0.1</span></span><span class="t">最初の説明の画面を、お使いの言語で表示するようにしました。細かな改善も行いました</span><span class="go" aria-hidden="true">›</span></a></li><li><a href="ekikan/#updates"><time datetime="2026-12-06">2026/12/06</time><span class="nm"><img src="assets/ekikan-icon.png" alt="" width="36" height="36" loading="lazy"><b>駅間アラーム</b><span class="v">v1.0.9</span></span><span class="t">経路の候補の見出しを、乗る駅・乗り換える駅・降りる駅だけにして、見やすくしました</span><span class="go" aria-hidden="true">›</span></a></li><li><a href="tekuteku/#updates"><time datetime="2026-12-04">2026/12/04</time><span class="nm"><img src="assets/tekuteku-icon.jpg" alt="" width="36" height="36" loading="lazy"><b>てくてくダイヤリー</b><span class="v">v1.0.9</span></span><span class="t">アプリの画面に10の言語を足しました（オランダ語・スウェーデン語・デンマーク語・ポーランド語・フィンランド語・ノルウェー語・マレー語・ポルトガル語〈ブラジル・ポルトガル〉・中国語〈簡体字〉）</span><span class="go" aria-hidden="true">›</span></a></li><li><a href="tekuteku/#updates"><time datetime="2026-12-04">2026/12/04</time><span class="nm"><img src="assets/tekuteku-icon.jpg" alt="" width="36" height="36" loading="lazy"><b>てくてくダイヤリー</b><span class="v">v1.0.8</span></span><span class="t">App Store のページを、各国の言葉で書き直しました。アプリの中身は変わりません</span><span class="go" aria-hidden="true">›</span></a></li></ul><p class="more"><a class="btn" href="updates/">すべての更新を見る →</a></p></section>
+  <!--updates:end-->
+<section class="blog">
     <div class="l"><h2>開発記</h2><p class="sec-note">モルクが、AI のチームとアプリをつくる毎日を書いています。うまくいったことも、失敗も。</p></div>
     <div class="r"><span>ブログ（はてなブログ）</span><a href="https://mork-studio.hatenablog.com/">MORK STUDIO 開発記 →</a><span>note</span><a href="https://note.com/mork_studio">MORK STUDIO の note →</a><span>X（旧 Twitter）</span><a href="https://x.com/mork_studio">@mork_studio →</a></div>
   </section>
