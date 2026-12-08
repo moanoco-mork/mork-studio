@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ポン旅 旅のページ</title>
+<meta property="og:title" content="ポン旅で、一緒にスタンプを集めよう">
+<meta property="og:description" content="行った町を日本地図に塗っていく、旅のスタンプ帳">
+<style>
+body{font-family:system-ui,-apple-system,"Hiragino Sans",sans-serif;margin:0;background:#f5efe3;color:#1f2f4d;line-height:1.7}
+main{max-width:480px;margin:0 auto;padding:32px 18px 48px}
+h1{font-size:22px;margin:0}
+.sub{font-size:13px;color:#6b6457}
+.card{background:#fffaf0;border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.who{display:flex;align-items:center;gap:12px}
+.icon{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff;background:#1f3a68}
+.stats{display:flex;text-align:center;margin-top:10px}
+.stats div{flex:1}.stats b{display:block;font-size:24px;color:#1f3a68}
+.big{font-size:30px;font-weight:900;color:#d2462b}
+svg{width:100%;height:auto;display:block;background:#eef3f7;border-radius:12px}
+.chips span{display:inline-block;background:#fff;border:1px solid #e3d9c6;border-radius:999px;padding:2px 10px;margin:3px;font-size:13px}
+.trip{display:block;text-decoration:none;color:inherit}
+.btn{display:block;padding:16px;border-radius:14px;font-weight:700;font-size:18px;text-decoration:none;margin:12px 0;text-align:center}
+.open{background:#d2462b;color:#fff}.store{border:2px solid #1f3a68;color:#1f3a68}
+p.small{font-size:13px;color:#6b6457;text-align:center}
+</style>
+</head>
+<body>
+<main>
+  <div id="view"><p class="sub">読みこんでいます…</p></div>
+  <h2 style="font-size:18px;text-align:center;margin-top:28px">ポン旅で、一緒にスタンプを集めよう</h2>
+  <p class="small">行った町が日本地図に塗られていく、旅のスタンプ帳です。</p>
+  <a class="btn open" id="open" href="pontabi://u">ポン旅で開く</a>
+  <a class="btn store" href="https://apps.apple.com/jp/app/id6843644757">App Store でポン旅を入れる</a>
+  <p class="small">ポン旅を入れたあとは、もう一度このページの「ポン旅で開く」を押してください。この人をフォローできます。</p>
+</main>
+<script>
+// 名前・旅の名前は人が書いた字なので、textContent でだけ出す（HTML にしない）
+var API = "https://pontabi-ranking.moripa-relay.workers.dev";
+var ICONS = [["旅","#C8442B"],["城","#2C4672"],["寺","#C8442B"],["湯","#2A8C8C"],["駅","#3E8A4F"],["山","#5C7A35"],["港","#2F6EA8"],["ぽ","#8C5A2B"]];   // アプリと同じ
+var q = new URLSearchParams(location.search), pid = q.get("p") || "", tid = q.get("t") || "";
+var view = document.getElementById("view");
+function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function day(s) { var p = s.split("-"); return p.length == 3 ? p[0] + "/" + (+p[1]) + "/" + (+p[2]) : s; }
+function range(t) { return t.first == t.last ? day(t.first) : day(t.first) + " 〜 " + day(t.last); }
+function who(p) {
+  var ic = ICONS[p.icon] || ICONS[0], w = el("div", "who"), i = el("div", "icon", ic[0]), box = el("div");
+  i.style.background = ic[1]; i.style.fontWeight = "900";
+  box.appendChild(el("h1", null, p.nick)); w.appendChild(i); w.appendChild(box); return w;
+}
+function fail() { view.textContent = ""; view.appendChild(el("p", "sub", "このページは見られません。")); }
+async function json(u) { var r = await fetch(u); if (!r.ok) throw 0; return r.json(); }
+async function map(codes, card) {
+  if (!codes.length) return;
+  var shapes = await json("shapes.json"), on = new Set(codes), x0 = 180, x1 = 0, y0 = 90, y1 = 0;
+  codes.forEach(function (c) { (shapes[c] || []).forEach(function (ring) { ring.forEach(function (p) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); }); }); });
+  var pad = Math.max(x1 - x0, y1 - y0) * 0.25 + 0.15; x0 -= pad; x1 += pad; y0 -= pad; y1 += pad;
+  var k = 1000 / (x1 - x0), h = (y1 - y0) * k * 1.2, ns = "http://www.w3.org/2000/svg";
+  var svg = document.createElementNS(ns, "svg"); svg.setAttribute("viewBox", "0 0 1000 " + h.toFixed(0));
+  Object.keys(shapes).forEach(function (c) {
+    shapes[c].forEach(function (pts) { if (!pts.some(function (p) { return p[0] > x0 && p[0] < x1 && p[1] > y0 && p[1] < y1; })) return;
+      var path = document.createElementNS(ns, "path");
+      path.setAttribute("d", "M" + pts.map(function (p) { return ((p[0] - x0) * k).toFixed(1) + "," + ((y1 - p[1]) * k * 1.2).toFixed(1); }).join("L") + "Z");
+      path.setAttribute("fill", on.has(c) ? "#d2462b" : "#fffaf0"); path.setAttribute("stroke", "#c9bda6"); path.setAttribute("stroke-width", "1");
+      svg.appendChild(path);
+    });
+  });
+  card.appendChild(svg);
+}
+async function showTrip() {
+  var d = await json(API + "/v1/p/t?tid=" + encodeURIComponent(tid)), t = d.trip, names = await json("names.json");
+  view.textContent = "";
+  var c = el("div", "card"); c.appendChild(who(d.profile));
+  c.appendChild(el("h1", null, t.title)); c.appendChild(el("div", "sub", range(t)));
+  var b = el("div"); b.appendChild(el("span", "big", String(t.towns.length))); b.appendChild(document.createTextNode(" 町を制覇・スタンプ " + t.stamps.length)); c.appendChild(b);
+  view.appendChild(c);
+  var m = el("div", "card"); view.appendChild(m); await map(t.towns, m);
+  if (t.towns.length) {
+    var ch = el("div", "card chips");
+    t.towns.forEach(function (x) { var n = names[x]; if (n) ch.appendChild(el("span", null, n[0] + " " + n[1])); });
+    view.appendChild(ch);
+  }
+  document.getElementById("open").href = "pontabi://u?p=" + d.profile.pid;
+}
+async function showUser() {
+  var d = await json(API + "/v1/p/u?pid=" + encodeURIComponent(pid)), p = d.profile;
+  view.textContent = "";
+  var c = el("div", "card"); c.appendChild(who(p));
+  var s = el("div", "stats");
+  [[p.towns, "制覇した町"], [p.prefs, "都道府県"], [d.trips.length, "見せている旅"]].forEach(function (x) {
+    var e = el("div"); e.appendChild(el("b", null, x[0] < 0 ? "−" : String(x[0]))); e.appendChild(el("span", "sub", x[1])); s.appendChild(e);
+  });
+  c.appendChild(s); view.appendChild(c);
+  d.trips.slice(0, 10).forEach(function (t) {
+    var a = el("a", "card trip"); a.href = "./?t=" + t.tid;
+    a.appendChild(el("b", null, t.title)); a.appendChild(el("div", "sub", range(t) + "・スタンプ " + t.stamps.length + (t.towns.length ? "・" + t.towns.length + "町を制覇" : "")));
+    view.appendChild(a);
+  });
+  document.getElementById("open").href = "pontabi://u?p=" + p.pid;
+}
+if (/^[0-9a-f]{16}$/.test(tid)) showTrip().catch(fail);
+else if (/^[0-9a-f]{16}$/.test(pid)) showUser().catch(fail);
+else fail();
+</script>
+</body>
+</html>
