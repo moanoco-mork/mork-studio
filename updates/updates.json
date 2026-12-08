@@ -56,9 +56,23 @@
    "color": "#1e5ae6",
    "lang": "ja",
    "appId": "6837160341"
+  },
+  "pontabi": {
+   "name": "ポン旅 - 旅の超スタンプ帳",
+   "icon": "assets/pontabi-icon.png",
+   "color": "#1f3766",
+   "lang": "ja",
+   "appId": "6843644757"
   }
  },
  "items": [
+  {
+   "app": "pontabi",
+   "version": "1.0.0",
+   "date": "2026-12-08",
+   "ja": [],
+   "en": []
+  },
   {
    "app": "tekuteku",
    "version": "1.1.0",

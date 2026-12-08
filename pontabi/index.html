@@ -100,7 +100,7 @@ footer a{color:var(--muted);margin-right:14px}
 <h1>旅先に行くだけで、<br>スタンプがたまる。</h1>
 <p class="lead">全国 1,892 の市区町村（政令市は区ごと）、6 万か所あまりのスポットで集める、旅のスタンプ帳です。スポットに5分ほどいれば、押さなくてもスタンプが自動でたまります。町のスポットをいくつか集めると「制覇」。日本地図を自分の旅の履歴で染めていこう。</p>
 <ul class="chips"><li>押さなくても、自動でたまる</li><li>名所・駅・道の駅・温泉・城・寺社</li><li>写真から昔の旅も</li><li>全国・県・今月のランキング</li></ul>
-<p class="soon">App Store で近日公開</p>
+<a class="badge" href="https://apps.apple.com/jp/app/id6843644757"><img src="../assets/app-store-badge-ja.svg" alt="App Store からダウンロード"></a>
 </div>
 <div class="stage"><img class="pon" src="../assets/pontabi/pon_face.png" alt="" width="130" height="118"><div class="phone pv"><video id="pv" src="../assets/pontabi/reel_a.mp4" poster="../assets/pontabi/reel_a_poster.jpg" width="300" height="533" autoplay muted playsinline preload="auto" aria-label="ポン旅の紹介動画"></video><button type="button" class="snd" id="snd" aria-pressed="false">🔇 音を出す</button></div><ul class="dots" id="dots" aria-hidden="true"><li class="on"></li><li></li><li></li><li></li><li></li></ul></div>
 </div>
@@ -119,7 +119,7 @@ footer a{color:var(--muted);margin-right:14px}
 
 <section><h2>画面</h2><div class="gallery"><img src="../assets/pontabi/shot_1_map.jpg" alt="ポン旅の画面：地図の画面。いる町とスタンプの数" loading="lazy" width="220"><img src="../assets/pontabi/shot_2_stampbook.jpg" alt="ポン旅の画面：スタンプ帳。県のスタンプと町のスタンプ" loading="lazy" width="220"><img src="../assets/pontabi/shot_3_territory.jpg" alt="ポン旅の画面：実績。自分の領地の日本地図" loading="lazy" width="220"><img src="../assets/pontabi/shot_4_prefs.jpg" alt="ポン旅の画面：47 都道府県のマス" loading="lazy" width="220"><img src="../assets/pontabi/shot_5_plan.jpg" alt="ポン旅の画面：旅の計画。回るスポットと順番" loading="lazy" width="220"><img src="../assets/pontabi/shot_6_log.jpg" alt="ポン旅の画面：旅の記録。日ごとに行った町とスタンプ" loading="lazy" width="220"></div></section>
 
-<section><h2>料金</h2><dl class="spec"><dt>アプリ</dt><dd>無料（広告あり）</dd><dt>ポン旅プラス</dt><dd>1か月 ¥200・1年 ¥1,500（どちらも最初の1週間は無料）・買い切り ¥4,800</dd><dt>プラスでできること</dt><dd>広告なし・写真から取りこめる期間の区切りなし</dd></dl><p class="sec-lead" style="font-size:14px;margin-top:10px">日本の App Store の値段（税込み）。公開前のため、変わることがあります。</p></section>
+<section><h2>料金</h2><dl class="spec"><dt>アプリ</dt><dd>無料（広告あり）</dd><dt>ポン旅プラス</dt><dd>1か月 ¥200・1年 ¥1,500（どちらも最初の1週間は無料）・買い切り ¥4,800</dd><dt>プラスでできること</dt><dd>広告なし・写真から取りこめる期間の区切りなし</dd></dl><p class="sec-lead" style="font-size:14px;margin-top:10px">日本の App Store の値段（税込み）。</p></section>
 
 <section class="faq" id="support"><h2>サポート</h2><p class="sec-lead">よくある質問です。解決しない時は、下のメールへどうぞ。</p>
 <details><summary>スタンプが押せません・たまりません</summary><p>スポットのすぐ近くまで行くと押せます。自動でたまるのは、スポットの範囲に5分以上いた時です。車や電車で時速20kmより速く動いている時・自宅から500m以内・いつもの場所・位置の誤差が大きい時は付きません。位置情報の許可が「許可しない」になっていると押せません。iPhone の「設定」→「ポン旅」→「位置情報」で「使用中のみ」以上にしてください。</p></details>
@@ -135,6 +135,25 @@ footer a{color:var(--muted);margin-right:14px}
 <p><a href="terms/">利用規約</a>　<a href="privacy/">プライバシーポリシー</a>　<a href="open-data/">オープンデータ（敷地の形・ODbL）</a></p>
 <p class="sec-lead" style="font-size:14px">データの出典：国土交通省 国土数値情報（行政区域・鉄道・都市計画決定情報・市町村役場等）を加工して作成（CC BY 4.0）。© OpenStreetMap contributors（ODbL）。Wikidata（CC0）。地図は Apple の地図（MapKit）。</p>
 </section>
+<!--updates:start--><style>
+.hist .latest{background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);overflow:hidden;margin:0 0 14px}
+.hist .latest .band{height:10px;background:var(--app);border-bottom:3px solid var(--ink)}
+.hist .latest .in{padding:22px 24px 16px}
+.hist .vh{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.hist .vn{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:30px;line-height:1.1;color:var(--logo)}
+.hist time{font-size:13px;color:var(--muted)}
+.hist .new{background:var(--app);color:#fff;font-weight:900;font-size:12px;border-radius:8px;padding:1px 9px}
+.hist ul{margin:12px 0 0;padding:0 0 0 1.2em}.hist li{margin:0 0 6px}.hist li::marker{color:var(--app)}
+.hist details{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:10px 18px;margin:0 0 10px}
+.hist summary{cursor:pointer;list-style:none;display:flex;gap:12px;align-items:center}
+.hist summary::-webkit-details-marker{display:none}
+.hist summary::after{content:"+";margin-left:auto;color:var(--app);font-size:24px;line-height:1}
+.hist details[open] summary::after{content:"−"}
+.hist summary .vn{font-size:18px}
+.hist .rest{display:none}.hist .rest.show{display:block}
+.hist .morebtn{font:inherit;font-weight:900;font-size:14px;background:transparent;border:2px dashed var(--ink);border-radius:12px;padding:8px 18px;cursor:pointer;color:var(--ink)}
+</style><section class="hist" id="updates"><h2>更新履歴</h2><p class="sec-lead">ポン旅 - 旅の超スタンプ帳の、これまでのバージョンです。</p><div class="latest"><div class="band"></div><div class="in"><div class="vh"><span class="vn">1.0.0</span><time datetime="2026-12-08">2026/12/08</time><span class="new">最新</span></div><ul><li>最初のバージョンを公開しました</li></ul></div></div></section>
+<!--updates:end-->
 <footer><a href="../">MORK STUDIO</a><a href="../team/">スタッフ紹介</a><a href="privacy.html">プライバシーポリシー</a><br>&copy; 2026 MORK STUDIO  <div class="ga-note">このサイトでは、アクセス数を知るために Google アナリティクス（Cookie）を使っています。個人を特定する情報は集めていません。</div>
   </footer>
 </div><script>(function(){var v=document.getElementById("pv"),b=document.getElementById("snd"),d=document.querySelectorAll("#dots li");if(!v||!b)return;var L=["a","a2","b","c","d"],i=0;

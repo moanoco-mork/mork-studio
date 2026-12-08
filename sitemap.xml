@@ -2,7 +2,8 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://mork-studio.net/</loc><lastmod>2026-11-17</lastmod></url>
   <url><loc>https://mork-studio.net/moripa/</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://mork-studio.net/pontabi/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://mork-studio.net/pontabi/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://mork-studio.net/pr/press/pontabi/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://mork-studio.net/pontabi/privacy/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://mork-studio.net/pontabi/terms/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://mork-studio.net/pontabi/open-data/</loc><lastmod>2026-12-07</lastmod></url>
@@ -118,5 +119,5 @@
   <url><loc>https://mork-studio.net/team/it/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://mork-studio.net/team/ko/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://mork-studio.net/team/zh-Hant/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://mork-studio.net/updates/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://mork-studio.net/updates/</loc><lastmod>2026-12-08</lastmod></url>
 </urlset>

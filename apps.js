@@ -21,9 +21,9 @@ window.MORK_APPS = [
     genre: "旅行",
     catch: "町を回ってスタンプ集め。日本地図が、自分の領地で埋まっていく。",
     platforms: ["ios"],
-    status: "soon",
-    released: null,
-    appStore: null,
+    status: "released",
+    released: "2026-12-08",
+    appStore: "https://apps.apple.com/jp/app/id6843644757",
     icon: "assets/pontabi-icon.png",
     privacy: "pontabi/privacy/",
     color: "#1f3766"
