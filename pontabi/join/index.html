@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ポン旅 なかまの地図に入る</title>
+<meta property="og:title" content="ポン旅で、一緒に日本地図を塗ろう">
+<meta property="og:description" content="合言葉で「なかまの地図」に入れます">
+<style>
+body{font-family:system-ui,-apple-system,"Hiragino Sans",sans-serif;margin:0;background:#f5efe3;color:#1f2f4d;text-align:center;line-height:1.7}
+main{max-width:420px;margin:0 auto;padding:48px 20px}
+h1{font-size:22px;margin:0 0 8px}
+.code{font-size:44px;font-weight:900;letter-spacing:.12em;margin:20px 0;color:#1f3a68}
+.btn{display:block;padding:16px;border-radius:14px;font-weight:700;font-size:18px;text-decoration:none;margin:12px 0}
+.open{background:#d2462b;color:#fff}
+.store{border:2px solid #1f3a68;color:#1f3a68}
+p.small{font-size:13px;color:#6b6457}
+</style>
+</head>
+<body>
+<main>
+  <h1>ポン旅で、一緒に日本地図を塗ろう</h1>
+  <p>なかまの地図の合言葉</p>
+  <div class="code" id="code">------</div>
+  <a class="btn open" id="open" href="pontabi://join">ポン旅で開く</a>
+  <a class="btn store" href="https://apps.apple.com/jp/app/id6843644757">App Store でポン旅を入れる</a>
+  <p class="small">ポン旅を入れたあとは、もう一度このページの「ポン旅で開く」を押してください。<br>開かない時は、アプリの「実績」→「なかまの地図」→「合言葉で入る」に、上の合言葉を入れてください。</p>
+</main>
+<script>
+  // 合言葉は6けたの数字だけ受ける（ほかの字は出さない）
+  var c = new URLSearchParams(location.search).get("c") || "";
+  if (/^\d{6}$/.test(c)) {
+    document.getElementById("code").textContent = c;
+    document.getElementById("open").href = "pontabi://join?c=" + c;
+  }
+</script>
+</body>
+</html>
