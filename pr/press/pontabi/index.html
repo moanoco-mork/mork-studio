@@ -25,6 +25,17 @@ ol li,ul li{margin:6px 0}
 dl{display:grid;grid-template-columns:8em 1fr;gap:6px 12px;margin:0}
 dt{font-weight:700}dd{margin:0;overflow-wrap:anywhere}
 .badge img{height:52px;width:auto;margin-top:8px}
+.hero{margin:6px 0 24px;text-align:center}
+.hero img{width:min(300px,80%);height:auto;border-radius:22px;border:2px solid #262b33;background:#fff}
+.hero figcaption,.ft figcaption{font-size:13px;color:#5d6570;margin-top:6px}
+.ft{display:grid;grid-template-columns:1fr 200px;gap:18px;align-items:center;margin:14px 0 22px;padding-bottom:18px;border-bottom:1px dashed #d8cfb8}
+.ft h3{font-size:17px;margin:0 0 4px;color:#1f3766}.ft p{margin:0}
+.ft figure{margin:0;text-align:center}.ft figure img{width:100%;height:auto;border-radius:16px;border:2px solid #262b33;background:#fff}
+.pst{display:flex;gap:8px;margin-top:10px}.pst img{width:64px;height:64px}
+.kit{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:10px}
+.kit a{display:block;text-align:center;font-size:13px;text-decoration:none}
+.kit img{width:100%;height:150px;object-fit:contain;background:#fff;border:1px solid #d8cfb8;border-radius:10px;padding:6px;box-sizing:border-box}
+@media(max-width:600px){.ft{grid-template-columns:1fr}.ft figure img{width:min(240px,75%)}}
 footer{margin-top:48px;font-size:13px;color:#5d6570;border-top:1px solid #e6e1cf;padding-top:14px}
 </style></head><body><div class="wrap">
 <div class="top"><a class="logo" href="/">MORK STUDIO</a><a href="/pontabi/">ポン旅のページ</a></div>
@@ -32,15 +43,14 @@ footer{margin-top:48px;font-size:13px;color:#5d6570;border-top:1px solid #e6e1cf
 <p class="date">2026年12月8日　MORK STUDIO</p>
 <h1>行くだけでスタンプがたまる旅のスタンプ帳アプリ「ポン旅」を公開　全国1,892の市区町村・6万か所あまりのスポットでスタンプを集めて「全国制覇」へ</h1>
 <div class="app"><img src="/assets/pontabi-icon.png" alt="ポン旅のアイコン"><div><strong>ポン旅 - 旅の超スタンプ帳</strong><br><a class="badge" href="https://apps.apple.com/jp/app/id6843644757"><img src="/assets/app-store-badge-ja.svg" alt="App Store からダウンロード"></a></div></div>
+<figure class="hero"><img src="/assets/pontabi/shot_3_territory.jpg" alt="ポン旅の画面：制覇した町で塗られた日本地図" width="300"><figcaption>制覇した町で、日本地図が自分の色に塗られていきます</figcaption></figure>
 <p>MORK STUDIO は2026年12月8日、iPhone アプリ「ポン旅 - 旅の超スタンプ帳」を App Store で公開しました。名所・駅・道の駅・温泉・城・寺社など、全国6万か所あまりのスポットに5分ほどいるだけで、押さなくてもスタンプを自動で獲得できます。町のスポットを集めて「制覇」すると、日本地図が自分の旅の色に染まっていきます。</p>
 <h2>主な特長</h2>
-<ol>
-<li><strong>行くだけで、たまる</strong>：スポットに5分ほどいると自動でスタンプが獲得できます。その場で自分でポンとスタンプを押すこともできます。</li>
-<li><strong>写真から昔の旅も</strong>：過去に撮った写真やビデオの場所と日付からも、スポットのスタンプを獲得できます。</li>
-<li><strong>領地が広がる</strong>：制覇した町で日本地図が塗られます。47都道府県のマス、月ごとの増え方、称号で旅の歩みが一目でわかります。各都道府県の町の半分を制覇すると銀、すべてを制覇することで金の県スタンプを獲得できます。</li>
-<li><strong>ランキング</strong>：ニックネームで全国・都道府県・今月のランキングに参加できます。</li>
-<li><strong>旅の計画</strong>：行きたい町を選んで、回るスポットと順番を決めておけます。</li>
-</ol>
+<div class="ft"><div><h3>1. 行くだけで、たまる</h3><p>スポットに5分ほどいると自動でスタンプが獲得できます。その場で自分でポンとスタンプを押すこともできます。</p></div><figure><img src="/assets/pontabi/shot_1_map.jpg" alt="ポン旅の画面：地図の画面。いる町とスタンプの数" loading="lazy" width="200"></figure></div>
+<div class="ft"><div><h3>2. 写真から昔の旅も</h3><p>過去に撮った写真やビデオの場所と日付からも、スポットのスタンプを獲得できます。</p></div><figure><img src="/assets/pontabi/shot_6_log.jpg" alt="ポン旅の画面：旅の記録。日ごとに行った町とスタンプ" loading="lazy" width="200"></figure></div>
+<div class="ft"><div><h3>3. 領地が広がる</h3><p>制覇した町で日本地図が塗られます。47都道府県のマス、月ごとの増え方、称号で旅の歩みが一目でわかります。各都道府県の町の半分を制覇すると銀、すべてを制覇することで金の県スタンプを獲得できます。</p><div class="pst"><img src="/assets/pontabi/pref_nagano_gold.png" alt="長野県の金の県スタンプ" loading="lazy" width="64" height="64"><img src="/assets/pontabi/pref_tokyo_silver.png" alt="東京都の銀の県スタンプ" loading="lazy" width="64" height="64"><img src="/assets/pontabi/pref_kyoto_silver.png" alt="京都府の銀の県スタンプ" loading="lazy" width="64" height="64"><img src="/assets/pontabi/pref_okinawa_gold.png" alt="沖縄県の金の県スタンプ" loading="lazy" width="64" height="64"></div></div><figure><img src="/assets/pontabi/shot_2_stampbook.jpg" alt="ポン旅の画面：スタンプ帳。県のスタンプと町のスタンプ" loading="lazy" width="200"></figure></div>
+<div class="ft"><div><h3>4. ランキング</h3><p>ニックネームで全国・都道府県・今月のランキングに参加できます。</p></div><figure><img src="/assets/pontabi/shot_4_prefs.jpg" alt="ポン旅の画面：47都道府県のマス" loading="lazy" width="200"></figure></div>
+<div class="ft"><div><h3>5. 旅の計画</h3><p>行きたい町を選んで、回るスポットと順番を決めておけます。</p></div><figure><img src="/assets/pontabi/shot_5_plan.jpg" alt="ポン旅の画面：旅の計画。回るスポットと順番" loading="lazy" width="200"></figure></div>
 <h2>こんな人に</h2>
 <p>道の駅の看板を見ると、つい寄ってしまう人。カメラロールが旅の写真でパンパンな人。住んでいる県の町をひとつずつ制覇したい、地元愛が強めな人。</p>
 <h2>概要</h2>
@@ -52,9 +62,12 @@ footer{margin-top:48px;font-size:13px;color:#5d6570;border-top:1px solid #e6e1cf
 <dt>公式サイト</dt><dd><a href="https://mork-studio.net/pontabi/">https://mork-studio.net/pontabi/</a></dd>
 <dt>データの出典</dt><dd>国土交通省 国土数値情報（CC BY 4.0）・© OpenStreetMap contributors（ODbL）・Wikidata（CC0）</dd>
 </dl>
+<h2>画像（記事にお使いいただけます）</h2>
+<p>画像をクリックすると、元の大きさで開きます。</p>
+<div class="kit"><a href="/assets/pontabi-icon.png" target="_blank" rel="noopener"><img src="/assets/pontabi-icon.png" alt="アイコン" loading="lazy">アイコン</a><a href="/assets/pontabi/shot_1_map.jpg" target="_blank" rel="noopener"><img src="/assets/pontabi/shot_1_map.jpg" alt="地図の画面" loading="lazy">地図の画面</a><a href="/assets/pontabi/shot_2_stampbook.jpg" target="_blank" rel="noopener"><img src="/assets/pontabi/shot_2_stampbook.jpg" alt="スタンプ帳" loading="lazy">スタンプ帳</a><a href="/assets/pontabi/shot_3_territory.jpg" target="_blank" rel="noopener"><img src="/assets/pontabi/shot_3_territory.jpg" alt="領地の日本地図" loading="lazy">領地の日本地図</a><a href="/assets/pontabi/shot_4_prefs.jpg" target="_blank" rel="noopener"><img src="/assets/pontabi/shot_4_prefs.jpg" alt="47都道府県のマス" loading="lazy">47都道府県のマス</a><a href="/assets/pontabi/shot_5_plan.jpg" target="_blank" rel="noopener"><img src="/assets/pontabi/shot_5_plan.jpg" alt="旅の計画" loading="lazy">旅の計画</a><a href="/assets/pontabi/shot_6_log.jpg" target="_blank" rel="noopener"><img src="/assets/pontabi/shot_6_log.jpg" alt="旅の記録" loading="lazy">旅の記録</a><a href="/assets/pontabi/pon_face.png" target="_blank" rel="noopener"><img src="/assets/pontabi/pon_face.png" alt="マスコットのポン" loading="lazy">マスコットのポン</a></div>
 <h2>MORK STUDIO について</h2>
 <p>iPhone アプリを作る個人スタジオです。寝過ごし防止の「駅間アラーム」、歩数と行った場所の日記「てくてくダイヤリー」、パーティーゲーム集「もりもりパーティーゲーム」などをリリースしています。<br><a href="https://mork-studio.net/">https://mork-studio.net/</a></p>
 <h2>お問い合わせ</h2>
-<p>MORK STUDIO　<a href="mailto:support@mork-studio.net">support@mork-studio.net</a><br>画像・アイコンは<a href="/pontabi/">公式サイトのポン旅のページ</a>からお使いいただけます。</p>
+<p>MORK STUDIO　<a href="mailto:support@mork-studio.net">support@mork-studio.net</a><br>画像は上の「画像」の欄からお使いいただけます。動画は<a href="/pontabi/">公式サイトのポン旅のページ</a>でご覧いただけます。</p>
 <footer>&copy; 2026 MORK STUDIO</footer>
 </div></body></html>
