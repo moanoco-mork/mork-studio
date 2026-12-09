@@ -1,1 +1,1 @@
-{"applinks":{"details":[{"appIDs":["VYXX3BJZS6.jp.mork.tabistamp","VYXX3BJZS6.jp.mork.tabistamp.debug"],"components":[{"/":"/pontabi/join/*","comment":"ポン旅 なかまの地図の合言葉のリンク（本番と試しの版）"},{"/":"/pontabi/u/*","comment":"ポン旅 旅のページ・プロフィール（誘うリンク）"}]}]}}
+{"applinks":{"details":[{"appIDs":["VYXX3BJZS6.jp.mork.tabistamp"],"components":[{"/":"/pontabi/join/*","comment":"ポン旅 なかまの地図の合言葉のリンク（本番だけ。試しは外した 12/10）"},{"/":"/pontabi/u/*","comment":"ポン旅 旅のページ・プロフィール（誘うリンク）"}]}]}}
