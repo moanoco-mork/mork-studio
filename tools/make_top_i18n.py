@@ -21,14 +21,14 @@ T = {
  "MORK STUDIO は、モルクと AI のチームがアプリをつくる小さなスタジオです。": {
   "en": "MORK STUDIO is a small studio where Mork and a team of AI staff make apps.", "ko": "MORK STUDIO는 모르크와 AI 팀이 앱을 만드는 작은 스튜디오입니다.", "zh-Hant": "MORK STUDIO 是由 Mork 與 AI 團隊一起製作 App 的小工作室。",
   "de": "MORK STUDIO ist ein kleines Studio, in dem Mork mit einem KI-Team Apps entwickelt.", "es": "MORK STUDIO es un pequeño estudio donde Mork y un equipo de IA crean apps.", "fr": "MORK STUDIO est un petit studio où Mork crée des apps avec une équipe d’IA.", "it": "MORK STUDIO è un piccolo studio dove Mork crea app con un team di IA."},
- '>アプリ</a><a href="team/">スタッフ</a><a href="https://mork-studio.hatenablog.com/">開発記</a>': {
-  "en": '>Apps</a><a href="../team/">Team</a><a href="https://medium.com/@moanoco">Blog</a>',
-  "ko": '>앱</a><a href="../team/">스태프</a><a href="https://medium.com/@moanoco">블로그</a>',
-  "zh-Hant": '>App</a><a href="../team/">團隊</a><a href="https://medium.com/@moanoco">部落格</a>',
-  "de": '>Apps</a><a href="../team/">Team</a><a href="https://medium.com/@moanoco">Blog</a>',
-  "es": '>Apps</a><a href="../team/">Equipo</a><a href="https://medium.com/@moanoco">Blog</a>',
-  "fr": '>Apps</a><a href="../team/">Équipe</a><a href="https://medium.com/@moanoco">Blog</a>',
-  "it": '>App</a><a href="../team/">Team</a><a href="https://medium.com/@moanoco">Blog</a>'},
+ '>アプリ</a><a href="#whatsnew">What\'s new</a><a href="team/">スタッフ</a><a href="https://mork-studio.hatenablog.com/">開発記</a>': {
+  "en": '>Apps</a><a href="#whatsnew">What\'s new</a><a href="../team/">Team</a><a href="https://medium.com/@moanoco">Blog</a>',
+  "ko": '>앱</a><a href="#whatsnew">What\'s new</a><a href="../team/">스태프</a><a href="https://medium.com/@moanoco">블로그</a>',
+  "zh-Hant": '>App</a><a href="#whatsnew">What\'s new</a><a href="../team/">團隊</a><a href="https://medium.com/@moanoco">部落格</a>',
+  "de": '>Apps</a><a href="#whatsnew">What\'s new</a><a href="../team/">Team</a><a href="https://medium.com/@moanoco">Blog</a>',
+  "es": '>Apps</a><a href="#whatsnew">What\'s new</a><a href="../team/">Equipo</a><a href="https://medium.com/@moanoco">Blog</a>',
+  "fr": '>Apps</a><a href="#whatsnew">What\'s new</a><a href="../team/">Équipe</a><a href="https://medium.com/@moanoco">Blog</a>',
+  "it": '>App</a><a href="#whatsnew">What\'s new</a><a href="../team/">Team</a><a href="https://medium.com/@moanoco">Blog</a>'},
  'AI のチームで、<span class="nw">アプリを</span><span class="nw">つくっています。</span>': {
   "en": "We make apps with a team of AI.", "ko": "AI 팀과 함께 앱을 만들고 있습니다.", "zh-Hant": "我們和 AI 團隊一起製作 App。",
   "de": "Wir entwickeln Apps mit einem KI-Team.", "es": "Creamos apps con un equipo de IA.", "fr": "Nous créons des apps avec une équipe d’IA.", "it": "Creiamo app con un team di IA."},
@@ -158,6 +158,8 @@ def build(lang, ja, promo):
         if src not in h:
             raise SystemExit(f"見つからない文: {src[:40]}")
         h = h.replace(src, tr[lang])
+    # 12/9 お知らせ（プレスリリース）の区画は日本語のトップだけ
+    h = re.sub(r"<!--news:start-->.*?<!--news:end-->", "", h, flags=re.S)
     h = h.replace('<html lang="ja">', f'<html lang="{lang}">', 1)
     # パス：一つ下のフォルダから見る
     h = h.replace('<a class="logo" href="./">', '<a class="logo" href="./">')
