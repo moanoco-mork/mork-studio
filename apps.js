@@ -82,9 +82,9 @@ window.MORK_APPS = [
     genre: "仕事効率化",
     catch: "撮るだけで、忘れない。写真から日付を読み取って、その日にお知らせ。",
     platforms: ["ios"],
-    status: "soon",
-    released: null,
-    appStore: null,
+    status: "released",
+    released: "2026-12-10",
+    appStore: "https://apps.apple.com/jp/app/id6839297283",
     icon: "assets/remindbox-icon.png",
     color: "#1f6b4f"
   },
