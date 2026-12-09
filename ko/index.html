@@ -174,7 +174,26 @@ footer ul{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-wrap:wrap;g
     <div class="head"><h2>X 최신 게시물</h2><p class="sec-note"><a href="https://x.com/mork_studio_en">Follow @mork_studio_en →</a></p></div>
     <div class="xgrid" id="xgrid"></div>
   </section>
-  <section class="blog">
+  <!--updates:start--><style>
+.upd{list-style:none;margin:0;padding:0;background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);overflow:hidden}
+.upd li+li{border-top:1px solid var(--rule)}
+.upd a{display:grid;grid-template-columns:104px 300px 1fr 20px;gap:16px;align-items:center;padding:16px 24px;color:var(--ink);text-decoration:none}
+.upd a:hover{background:#fffbe8}
+.upd time{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.upd .nm{display:flex;gap:10px;align-items:center;min-width:0}
+.upd .nm img{width:36px;height:36px;border-radius:9px;border:2px solid var(--ink);flex:none;object-fit:cover}
+.upd .nm b{font-weight:900;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.upd .v{font-size:11px;font-weight:700;border:1px solid var(--rule);background:#fffdf3;border-radius:7px;padding:0 7px;white-space:nowrap;color:var(--muted)}
+.upd .t{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.upd .go{color:var(--link,#58708a);font-weight:900}
+@media (max-width:820px){
+ .upd a{grid-template-columns:auto 1fr;gap:4px 12px;padding:14px 16px}
+ .upd time{grid-column:1}.upd .nm{grid-column:2}.upd .t{grid-column:1/-1;white-space:normal}.upd .go{display:none}
+ .upd .nm b{font-size:15px}
+}
+.whatsnew{border-top:2px solid var(--ink);padding:56px 0 48px}</style><section class="whatsnew" id="whatsnew"><div class="head"><h2>What's new</h2><p class="sec-note">앱의 새 버전 소식입니다.</p></div><ul class="upd"><li><a href="../tekuteku/ko/"><time datetime="2026-12-07">2026/12/07</time><span class="nm"><img src="../assets/tekuteku-icon.jpg" alt="" width="36" height="36" loading="lazy"><b>데쿠테쿠 다이어리</b><span class="v">v1.1.0</span></span><span class="t" lang="en">Your day&#x27;s record in the diary can now be written as connected sentences. Choose &quot;List&quot; or &quot;Sentences&quot; in Settings &gt; Record style.</span><span class="go" aria-hidden="true">›</span></a></li><li><a href="../railnap/ko/"><time datetime="2026-12-06">2026/12/06</time><span class="nm"><img src="../promo/railnap.png" alt="" width="36" height="36" loading="lazy"><b>Railnap</b><span class="v">v1.1.5</span></span><span class="t" lang="en">Added NJ Transit rail lines in New Jersey, USA (164 stations).</span><span class="go" aria-hidden="true">›</span></a></li><li><a href="../moripa/ko/"><time datetime="2026-12-06">2026/12/06</time><span class="nm"><img src="../assets/moripa-icon.png" alt="" width="36" height="36" loading="lazy"><b>MoriPa</b><span class="v">v1.0.1</span></span><span class="t" lang="en">The intro guide now shows screens in your language. Minor improvements.</span><span class="go" aria-hidden="true">›</span></a></li><li><a href="../tekuteku/ko/"><time datetime="2026-12-04">2026/12/04</time><span class="nm"><img src="../assets/tekuteku-icon.jpg" alt="" width="36" height="36" loading="lazy"><b>데쿠테쿠 다이어리</b><span class="v">v1.0.9</span></span><span class="t" lang="en">The app is now available in 10 more languages: Dutch, Swedish, Danish, Polish, Finnish, Norwegian, Malay, Portuguese (Brazil and Portugal), and Simplified Chinese.</span><span class="go" aria-hidden="true">›</span></a></li><li><a href="../tekuteku/ko/"><time datetime="2026-12-04">2026/12/04</time><span class="nm"><img src="../assets/tekuteku-icon.jpg" alt="" width="36" height="36" loading="lazy"><b>데쿠테쿠 다이어리</b><span class="v">v1.0.8</span></span><span class="t" lang="en">We rewrote the App Store page in more languages. The app itself is unchanged.</span><span class="go" aria-hidden="true">›</span></a></li></ul></section>
+  <!--updates:end-->
+<section class="blog">
     <div class="l"><h2>개발기</h2><p class="sec-note">모르크가 AI 팀과 앱을 만드는 매일을 씁니다. 잘된 일도, 실패도.</p></div>
     <div class="r"><span>Medium (English)</span><a href="https://medium.com/@moanoco">MORK STUDIO on Medium →</a><span>X (English)</span><a href="https://x.com/mork_studio_en">@mork_studio_en →</a><span>note</span><a href="https://note.com/mork_studio">MORK STUDIO on note →</a></div>
   </section>
