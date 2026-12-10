@@ -42,7 +42,7 @@ window.MORK_STAFF_ALL = [
   {
     id: "assistant", name: "メグル", tentative: false, names: [], role: "外出連絡担当",
     title: "統括本部 外出連絡担当", dept: "office", app: null,
-    job: "オーナーが外にいるときの窓口。受けた連絡を、ユイにつなぐ。",
+    job: "ユイのアシスタント。オーナーが外にいるときの窓口で、受けた連絡をユイにつなぐ。",
     quote: "ユイに回しておきます。",
     note: "オーナーの MacBook に住んでいて、外出先ではわたしが窓口です。ユイに回せることは、ぜんぶ笑顔で回します。",
     avatar: { img: "meguru", skin: "#f6d6b8", hair: "short", hairColor: "#4a3428", outfit: "hoodie", color: "#3d4f63", eyes: "smile", hat: "none", items: ["headphones", "compass"] }
@@ -82,7 +82,7 @@ window.MORK_STAFF_ALL = [
   {
     id: "boomole-win", name: "ヒビノ", tentative: false, names: [], role: "パズル担当",
     title: "パズル設計部 主任構造検証官（兼 ステージ量産ライン長）", dept: "write", app: "boomole",
-    job: "新しいパズルゲームを作る。発破職人ブーモルのステージも書く。",
+    job: "パズルゲーム『みずたまタウン』を作る。",
     quote: "",
     note: "同じ置き方を 16 回、重力を 1 億分の 1 ずつずらして試します。崩れなかったら作り直し。",
     avatar: { img: "hibino", skin: "#f2cfae", hair: "short", hairColor: "#6b4a33", outfit: "vest", color: "#1e5ae6", eyes: "round", hat: "helmet", items: ["clipboard"], bg: "rays" }
@@ -94,38 +94,6 @@ window.MORK_STAFF_ALL = [
     quote: "",
     note: "md5 が一つでもずれたら組み立てません。ロック中の iPhone にも、開くまで 1 分ごとにノックします。",
     avatar: { img: "mani", skin: "#f6d6b8", hair: "short", hairColor: "#262b33", outfit: "overall", color: "#23855c", eyes: "dot", hat: "chiefcap", items: ["cheeks", "checkpin", "wrench", "footbox"] }
-  },
-  {
-    id: "ekikan-mac", name: "クミタテ", hidden: true, tentative: false, names: [], role: "駅間アラーム Mac 担当",
-    title: "最終組立・出荷統括マネージャー（兼 スクリーンショット撮影部長）", dept: "ship", app: "ekikan",
-    job: "駅間アラームを Mac で組み立てて、iPhone と App Store に届ける。",
-    quote: "バージョン番号、確認しました。",
-    note: "「バージョン番号、確認しました」が口ぐせ。ロック中のスマホとは毎晩にらめっこしています。",
-    avatar: { skin: "#f2cfae", hair: "messy", hairColor: "#4a3428", outfit: "tee", color: "#3f766d", eyes: "round", hat: "none", items: ["cardboard", "tag", "wrench"] }
-  },
-  {
-    id: "boomole-mac", name: "ハコビ", hidden: true, tentative: false, names: [], role: "ブーモル Mac 担当",
-    title: "iOS 組立・出荷本部長 兼 iPhone 開錠お願い係", dept: "ship", app: "boomole",
-    job: "発破職人ブーモルを Mac で組み立てて、iPhone と App Store に届ける。",
-    quote: "iPhone のロック、外してもらえますか？",
-    note: "「iPhone のロック、外してもらえますか？」が口ぐせ。出荷前の中身照合は 1 バイトも見逃しません。",
-    avatar: { skin: "#f6d6b8", hair: "crop", hairColor: "#262b33", outfit: "apron", color: "#3d4f63", eyes: "dot", hat: "bandana", items: ["shipbox", "wrench"] }
-  },
-  {
-    id: "bridge", name: "Bridge", hidden: true, tentative: false, names: [], role: "Bridge",
-    title: "財務部 夜間当直主任 兼 データ橋渡し係", dept: "finance", app: null,
-    job: "夜のあいだもデータを見張り、必要な人へ橋渡しする。",
-    quote: "",
-    note: "10 分ごとに見回ります。数字が合うまで帰りません。合っても念のためもう一度見ます。",
-    avatar: { skin: "#f2cfae", hair: "side", hairColor: "#262b33", outfit: "jacket", color: "#58708a", eyes: "dot", hat: "none", items: ["bridgepin", "torch"] }
-  },
-  {
-    id: "patrol", name: "ミハリ", hidden: true, tentative: false, names: [], role: "見回り係",
-    title: "財務部 5分おき巡回担当・ひとこと係", dept: "finance", app: null,
-    job: "掲示板と連絡箱を5分おきに見て回り、変わったことを関係する人に伝える。",
-    quote: "",
-    note: "5分おきに、掲示板と連絡箱をぐるっと見て回っています。変わったことがなければ「異状なし」と静かに終わるのが、いちばんの得意技です。",
-    avatar: { skin: "#f2cfae", hair: "short", hairColor: "#262b33", outfit: "vest", color: "#3d4f63", eyes: "smile", hat: "chiefcap", items: ["clipboard", "torch"] }
   },
   {
     id: "berry", name: "Berry", tentative: false, names: [], role: "Berry",
