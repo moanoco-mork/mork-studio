@@ -338,4 +338,5 @@ footer ul{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-wrap:wrap;g
   var w=document.createElement("script"); w.async=true; w.src="https://platform.twitter.com/widgets.js"; document.body.appendChild(w);
 })();
 </script>
+<script>/* 12/10 ほかのページから #whatsnew などに来たとき、あとから読み込まれる画像で位置がずれるので、2秒のあいだ見出しに合わせ直す（さわったら止める） */(function(){var h=location.hash.slice(1);if(!h)return;var t,stop=false,end=Date.now()+2500;function go(){if(stop)return;t=t||document.getElementById(h);if(t)t.scrollIntoView();}['wheel','touchstart','keydown'].forEach(function(e){addEventListener(e,function(){stop=true;},{passive:true,once:true});});if('ResizeObserver' in window){var ro=new ResizeObserver(function(){if(Date.now()<end)go();else ro.disconnect();});addEventListener('DOMContentLoaded',function(){ro.observe(document.body);go();});}addEventListener('load',go);setTimeout(go,2600);})();</script>
 </body></html>
