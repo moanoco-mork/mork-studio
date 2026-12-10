@@ -1,2 +1,2 @@
 /* トップに出す X の最新の投稿（~/.claude/master-tools/x/update_site_x.py が書く） */
-window.MORK_X = ["https://x.com/mork_studio/status/2130946871200014817", "https://x.com/mork_studio/status/2130913218730361215", "https://x.com/mork_studio/status/2130883013160653304"];
+window.MORK_X = ["https://x.com/mork_studio/status/2130992824195977343", "https://x.com/mork_studio/status/2130946871200014817", "https://x.com/mork_studio/status/2130913218730361215"];
