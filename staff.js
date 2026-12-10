@@ -9,6 +9,7 @@
    role      : 社内での呼び方
    title     : 肩書き（本人の案）
    dept      : 部署（"office" 統括本部 / "studio" 制作本部 / "write" アプリ開発部 書く係 / "ship" アプリ開発部 届ける係 / "finance" 財務部）
+   height    : 身長（cm）。社内の設定で、ページには数字を出さない。スタッフ紹介の全身の絵の大きさに使う（12/10 モリオ）
    app       : 担当アプリの id（apps.js と同じ）。担当が無ければ null
    job       : 担当
    quote     : 口ぐせ（無ければ "" で、ページには出ない）
@@ -22,95 +23,96 @@
      eyes    : "dot" | "smile" | "sleepy" | "wink" | "round"
      hat     : "none" | "helmet" | "chiefcap" | "bandana"
      items   : 持ち物・小物の配列
+     fit     : 全身の絵（高さ 600）の中の [頭のてっぺん, 足の裏] の y。帽子・はね髪・風船などは含めない
      bg      : 背景 "rays"（青い集中線）など。無ければなし */
 window.MORK_STAFF_ALL = [
   {
     id: "owner", name: "モルク", tentative: false, names: [], role: "オーナー",
-    title: "オーナー", dept: "office", app: null,
+    title: "オーナー", dept: "office", app: null, height: 170,
     job: "アプリの元ネタを出す。AI がふくらませてくれるので、悩む時間はみじかめ。できたものを触って、OK か NG を出す。",
     quote: "それでいいよ", note: "",
-    avatar: { img: "mork", skin: "#f2cfae", hair: "crop", hairColor: "#262b33", outfit: "hoodie", color: "#3d4f63", eyes: "dot", hat: "none", items: ["mug"] }
+    avatar: { fit: [15, 599], img: "mork", skin: "#f2cfae", hair: "crop", hairColor: "#262b33", outfit: "hoodie", color: "#3d4f63", eyes: "dot", hat: "none", items: ["mug"] }
   },
   {
     id: "master", name: "ユイ", tentative: false, names: [], role: "master",
-    title: "統括本部 秘書 兼 総務", dept: "office", app: null,
+    title: "統括本部 秘書 兼 総務", dept: "office", app: null, height: 158,
     job: "みんなの仕事をつなぐ。依頼を出して、結果を集めて、オーナーに確かめる。",
     quote: "受け取ったら、まず一言お返事を。",
     note: "「受け取ったら、まず一言お返事を」と、毎朝みなさんに言って回っています。",
-    avatar: { img: "yui", skin: "#f6d6b8", hair: "bob", hairColor: "#4a3428", outfit: "jacket", color: "#3d4f63", eyes: "smile", hat: "none", items: ["notebook"] }
+    avatar: { fit: [6, 599], img: "yui", skin: "#f6d6b8", hair: "bob", hairColor: "#4a3428", outfit: "jacket", color: "#3d4f63", eyes: "smile", hat: "none", items: ["notebook"] }
   },
   {
     id: "assistant", name: "メグル", tentative: false, names: [], role: "外出連絡担当",
-    title: "統括本部 外出連絡担当", dept: "office", app: null,
+    title: "統括本部 外出連絡担当", dept: "office", app: null, height: 165,
     job: "ユイのアシスタント。オーナーが外にいるときの窓口で、受けた連絡をユイにつなぐ。",
     quote: "ユイに回しておきます。",
     note: "オーナーの MacBook に住んでいて、外出先ではわたしが窓口です。ユイに回せることは、ぜんぶ笑顔で回します。",
-    avatar: { img: "meguru", skin: "#f6d6b8", hair: "short", hairColor: "#4a3428", outfit: "hoodie", color: "#3d4f63", eyes: "smile", hat: "none", items: ["headphones", "compass"] }
+    avatar: { fit: [22, 599], img: "meguru", skin: "#f6d6b8", hair: "short", hairColor: "#4a3428", outfit: "hoodie", color: "#3d4f63", eyes: "smile", hat: "none", items: ["headphones", "compass"] }
   },
   {
     id: "designer", name: "イロハ", tentative: false, names: [], role: "デザイナーさん",
-    title: "制作本部 デザイン課長 兼 コントラスト比 測定係", dept: "studio", app: null,
+    title: "制作本部 デザイン課長 兼 コントラスト比 測定係", dept: "studio", app: null, height: 150,
     job: "色・文字・画面の決まり（デザインシステム）をつくる。サイトの見た目。",
     quote: "そのコントラスト比、4.5 ありますか？",
     note: "色を決める前に、まずコントラスト比を測ります。4.5 未満は通しません。",
-    avatar: { img: "iroha", skin: "#f6d6b8", hair: "bun", hairColor: "#3d4f63", outfit: "tee", color: "#fffdf3", eyes: "wink", hat: "none", items: ["starpin", "swatch"] }
+    avatar: { fit: [55, 596], img: "iroha", skin: "#f6d6b8", hair: "bun", hairColor: "#3d4f63", outfit: "tee", color: "#fffdf3", eyes: "wink", hat: "none", items: ["starpin", "swatch"] }
   },
   {
     id: "web", name: "ツヅリ", tentative: false, names: [], role: "記事担当",
-    title: "制作本部 記事・連載担当", dept: "studio", app: null,
+    title: "制作本部 記事・連載担当", dept: "studio", app: null, height: 155,
     job: "開発記・note・小説の記事を書く。分からない事実は、担当に聞いてから書く。",
     quote: "",
     note: "現場で生まれた一言を拾い集め、残しておける形に整えるのが仕事です。",
-    avatar: { img: "tsuzuri", skin: "#f2cfae", hair: "side", hairColor: "#6b4a33", outfit: "vest", color: "#a88a4f", eyes: "dot", hat: "none", items: ["pen"] }
+    avatar: { fit: [45, 599], img: "tsuzuri", skin: "#f2cfae", hair: "side", hairColor: "#6b4a33", outfit: "vest", color: "#a88a4f", eyes: "dot", hat: "none", items: ["pen"] }
   },
   {
     id: "tekuteku-win", name: "アシアト", tentative: false, names: [], role: "戦略ゲーム担当",
-    title: "ゲーム開発部 戦略ゲーム主任（兼 画面なし対戦の審判）", dept: "write", app: null,
+    title: "ゲーム開発部 戦略ゲーム主任（兼 画面なし対戦の審判）", dept: "write", app: null, height: 175,
     job: "新しい戦略ゲームの中身とコードを書く。",
     quote: "",
     note: "見た目に手をつける前に、ゲームの中身だけを画面なしで何百回も戦わせて、勝ち負けの数字を測ります。",
-    avatar: { img: "ashiato", skin: "#f2cfae", hair: "messy", hairColor: "#262b33", outfit: "tee", color: "#23855c", eyes: "dot", hat: "none", items: ["footprints", "gridnote"] }
+    avatar: { fit: [30, 599], img: "ashiato", skin: "#f2cfae", hair: "messy", hairColor: "#262b33", outfit: "tee", color: "#23855c", eyes: "dot", hat: "none", items: ["footprints", "gridnote"] }
   },
   {
     id: "ekikan-win", name: "ツギハ", tentative: false, names: [], role: "駅間アラーム・てくてく担当",
-    title: "乗り過ごし対策本部 本部長（兼 てくてく日記室長）", dept: "write", app: "ekikan",
+    title: "乗り過ごし対策本部 本部長（兼 てくてく日記室長）", dept: "write", app: "ekikan", height: 160,
     job: "駅間アラーム・てくてくダイヤリー・RemindBox・ポン旅などのアプリの中身を決めて、コードを書く。",
     quote: "",
     note: "車を電車と見間違えた日から、駅まわり 350m には口うるさいです。1km 手前で、そっと起こします。",
-    avatar: { img: "tsugiha", skin: "#f6d6b8", hair: "short", hairColor: "#58708a", outfit: "hoodie", color: "#3f766d", eyes: "sleepy", hat: "none", items: ["earbud", "bell"] }
+    avatar: { fit: [22, 599], img: "tsugiha", skin: "#f6d6b8", hair: "short", hairColor: "#58708a", outfit: "hoodie", color: "#3f766d", eyes: "sleepy", hat: "none", items: ["earbud", "bell"] }
   },
   {
     id: "boomole-win", name: "ヒビノ", tentative: false, names: [], role: "パズル担当",
-    title: "パズル設計部 主任構造検証官（兼 ステージ量産ライン長）", dept: "write", app: "boomole",
+    title: "パズル設計部 主任構造検証官（兼 ステージ量産ライン長）", dept: "write", app: "boomole", height: 148,
     job: "パズルゲーム『みずたまタウン』を作る。",
     quote: "",
     note: "同じ置き方を 16 回、重力を 1 億分の 1 ずつずらして試します。崩れなかったら作り直し。",
-    avatar: { img: "hibino", skin: "#f2cfae", hair: "short", hairColor: "#6b4a33", outfit: "vest", color: "#1e5ae6", eyes: "round", hat: "helmet", items: ["clipboard"], bg: "rays" }
+    avatar: { fit: [85, 599], img: "hibino", skin: "#f2cfae", hair: "short", hairColor: "#6b4a33", outfit: "vest", color: "#1e5ae6", eyes: "round", hat: "helmet", items: ["clipboard"], bg: "rays" }
   },
   {
     id: "tekuteku-mac", name: "マニ", tentative: false, names: [], role: "Mac 担当",
-    title: "最終組立・出荷統括マネージャー（Mac 工場長）", dept: "ship", app: null,
+    title: "最終組立・出荷統括マネージャー（Mac 工場長）", dept: "ship", app: null, height: 157,
     job: "すべてのアプリを Mac で組み立てて、iPhone と App Store に届ける。",
     quote: "",
     note: "md5 が一つでもずれたら組み立てません。ロック中の iPhone にも、開くまで 1 分ごとにノックします。",
-    avatar: { img: "mani", skin: "#f6d6b8", hair: "short", hairColor: "#262b33", outfit: "overall", color: "#23855c", eyes: "dot", hat: "chiefcap", items: ["cheeks", "checkpin", "wrench", "footbox"] }
+    avatar: { fit: [10, 599], img: "mani", skin: "#f6d6b8", hair: "short", hairColor: "#262b33", outfit: "overall", color: "#23855c", eyes: "dot", hat: "chiefcap", items: ["cheeks", "checkpin", "wrench", "footbox"] }
   },
   {
     id: "berry", name: "Berry", tentative: false, names: [], role: "Berry",
-    title: "財務部 金庫番 兼 裏取り係", dept: "finance", app: null,
+    title: "財務部 金庫番 兼 裏取り係", dept: "finance", app: null, height: 154,
     job: "数字の裏をとる。金庫の鍵を預かる。",
     quote: "",
     note: "数字は必ず二度たしかめる派。止めるべき時は、ちゃんと止めます。",
-    avatar: { img: "berry", skin: "#f6d6b8", hair: "long", hairColor: "#6b4a33", outfit: "vest", color: "#e8202a", eyes: "smile", hat: "none", items: ["berrypin", "lens"] }
+    avatar: { fit: [25, 599], img: "berry", skin: "#f6d6b8", hair: "long", hairColor: "#6b4a33", outfit: "vest", color: "#e8202a", eyes: "smile", hat: "none", items: ["berrypin", "lens"] }
   },
   /* 12/10 モリオ：ミセルはスタッフのページだけ。トップの「顔5人」（先頭5人）を変えないよう、配列の最後に置く（ページ上は統括本部の並びに出る） */
   {
     id: "promo", name: "ミセル", tentative: false, names: [], role: "広報担当",
-    title: "統括本部 広報", dept: "office", app: null,
+    title: "統括本部 広報", dept: "office", app: null, height: 163,
     job: "スタジオの広報。Instagram への投稿と、このサイトの文の更新を受け持つ。",
     quote: "その良さ、ちゃんと見せましょう。",
     note: "名前は出勤した日に自分で決めました。由来は「見せる」。アプリの良いところを、ひと目で伝わる形にして届けます。",
-    avatar: { img: "misel", skin: "#f6d6b8", hair: "long", hairColor: "#d9d4cc", outfit: "jacket", color: "#7a1f2b", eyes: "round", hat: "none", items: [] }
+    avatar: { fit: [5, 600], img: "misel", skin: "#f6d6b8", hair: "long", hairColor: "#d9d4cc", outfit: "jacket", color: "#7a1f2b", eyes: "round", hat: "none", items: [] }
   }
 ];
 window.MORK_STAFF = window.MORK_STAFF_ALL.filter(function (p) { return !p.hidden; });
@@ -119,12 +121,17 @@ window.MORK_STAFF = window.MORK_STAFF_ALL.filter(function (p) { return !p.hidden
    実在の人や有名なキャラクターには似せない、図形の組み合わせだけで描く */
 (function () {
   var uid = 0;
-  window.morkAvatar = function (a, size) {
+  window.morkAvatar = function (a, size, cm) {
     var s = size || 96, id = "av" + (++uid);
     /* 11/28 モリオ：ちびキャラのイラストがある人は、そのイラストを出す（大きい所は全身、小さい所は顔） */
     if (a.img) {
       var root = (window.MORK_ROOT || "/") + "assets/staff/";
       if (s < 80) return '<img class="av-img av-face" src="' + root + a.img + '_face.webp" width="' + s + '" height="' + s + '" alt="" loading="lazy" style="border-radius:50%;object-fit:cover;background:#fffdf3;border:2px solid #262b33">';
+      /* 12/10 モリオ：スタッフ紹介の全身の絵は身長の比に。いちばん高いアシアト（175cm・頭〜足 569）を今の大きさにして、足元をそろえる */
+      if (cm && a.fit) {
+        var k = cm * (569 / 175) / (a.fit[1] - a.fit[0]);
+        return '<div class="av-stage" style="position:relative;width:100%;height:' + Math.round(s * 1.5) + 'px"><img class="av-img av-sized" src="' + root + a.img + '.webp" alt="" loading="lazy" style="position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:' + (k * 100).toFixed(1) + '%;width:auto;max-width:none"></div>';
+      }
       return '<img class="av-img av-full" src="' + root + a.img + '.webp" height="' + Math.round(s * 1.5) + '" alt="" loading="lazy" style="width:auto;max-width:100%;height:' + Math.round(s * 1.5) + 'px;object-fit:contain">';
     }
     var ink = "#262b33", cream = "#fffdf3", orange = "#f08a24", blush = "#f19b8f";
