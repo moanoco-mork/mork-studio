@@ -23,7 +23,7 @@
      eyes    : "dot" | "smile" | "sleepy" | "wink" | "round"
      hat     : "none" | "helmet" | "chiefcap" | "bandana"
      items   : 持ち物・小物の配列
-     fit     : 全身の絵（高さ 600）の中の [頭のてっぺん, 足の裏] の y。帽子・はね髪・風船などは含めない
+     fit     : 全身の絵（高さ 600）の描かれた所の [髪のてっぺん, 靴の底] の y。髪は入れる。ぴょんと立った1本毛・帽子・リボン・風船・筆などの持ち物は入れない（帽子の人は帽子の下の頭の高さ）
      bg      : 背景 "rays"（青い集中線）など。無ければなし */
 window.MORK_STAFF_ALL = [
   {
@@ -39,7 +39,7 @@ window.MORK_STAFF_ALL = [
     job: "みんなの仕事をつなぐ。依頼を出して、結果を集めて、オーナーに確かめる。",
     quote: "受け取ったら、まず一言お返事を。",
     note: "「受け取ったら、まず一言お返事を」と、毎朝みなさんに言って回っています。",
-    avatar: { fit: [6, 599], img: "yui", skin: "#f6d6b8", hair: "bob", hairColor: "#4a3428", outfit: "jacket", color: "#3d4f63", eyes: "smile", hat: "none", items: ["notebook"] }
+    avatar: { fit: [3, 599], img: "yui", skin: "#f6d6b8", hair: "bob", hairColor: "#4a3428", outfit: "jacket", color: "#3d4f63", eyes: "smile", hat: "none", items: ["notebook"] }
   },
   {
     id: "assistant", name: "メグル", tentative: false, names: [], role: "外出連絡担当",
@@ -55,7 +55,7 @@ window.MORK_STAFF_ALL = [
     job: "色・文字・画面の決まり（デザインシステム）をつくる。サイトの見た目。",
     quote: "そのコントラスト比、4.5 ありますか？",
     note: "色を決める前に、まずコントラスト比を測ります。4.5 未満は通しません。",
-    avatar: { fit: [55, 596], img: "iroha", skin: "#f6d6b8", hair: "bun", hairColor: "#3d4f63", outfit: "tee", color: "#fffdf3", eyes: "wink", hat: "none", items: ["starpin", "swatch"] }
+    avatar: { fit: [35, 596], img: "iroha", skin: "#f6d6b8", hair: "bun", hairColor: "#3d4f63", outfit: "tee", color: "#fffdf3", eyes: "wink", hat: "none", items: ["starpin", "swatch"] }
   },
   {
     id: "web", name: "ツヅリ", tentative: false, names: [], role: "記事担当",
@@ -63,7 +63,7 @@ window.MORK_STAFF_ALL = [
     job: "開発記・note・小説の記事を書く。分からない事実は、担当に聞いてから書く。",
     quote: "",
     note: "現場で生まれた一言を拾い集め、残しておける形に整えるのが仕事です。",
-    avatar: { fit: [45, 599], img: "tsuzuri", skin: "#f2cfae", hair: "side", hairColor: "#6b4a33", outfit: "vest", color: "#a88a4f", eyes: "dot", hat: "none", items: ["pen"] }
+    avatar: { fit: [5, 599], img: "tsuzuri", skin: "#f2cfae", hair: "side", hairColor: "#6b4a33", outfit: "vest", color: "#a88a4f", eyes: "dot", hat: "none", items: ["pen"] }
   },
   {
     id: "tekuteku-win", name: "アシアト", tentative: false, names: [], role: "戦略ゲーム担当",
@@ -71,7 +71,7 @@ window.MORK_STAFF_ALL = [
     job: "新しい戦略ゲームの中身とコードを書く。",
     quote: "",
     note: "見た目に手をつける前に、ゲームの中身だけを画面なしで何百回も戦わせて、勝ち負けの数字を測ります。",
-    avatar: { fit: [30, 599], img: "ashiato", skin: "#f2cfae", hair: "messy", hairColor: "#262b33", outfit: "tee", color: "#23855c", eyes: "dot", hat: "none", items: ["footprints", "gridnote"] }
+    avatar: { fit: [3, 599], img: "ashiato", skin: "#f2cfae", hair: "messy", hairColor: "#262b33", outfit: "tee", color: "#23855c", eyes: "dot", hat: "none", items: ["footprints", "gridnote"] }
   },
   {
     id: "ekikan-win", name: "ツギハ", tentative: false, names: [], role: "駅間アラーム・てくてく担当",
@@ -79,7 +79,7 @@ window.MORK_STAFF_ALL = [
     job: "駅間アラーム・てくてくダイヤリー・RemindBox・ポン旅などのアプリの中身を決めて、コードを書く。",
     quote: "",
     note: "車を電車と見間違えた日から、駅まわり 350m には口うるさいです。1km 手前で、そっと起こします。",
-    avatar: { fit: [22, 599], img: "tsugiha", skin: "#f6d6b8", hair: "short", hairColor: "#58708a", outfit: "hoodie", color: "#3f766d", eyes: "sleepy", hat: "none", items: ["earbud", "bell"] }
+    avatar: { fit: [20, 599], img: "tsugiha", skin: "#f6d6b8", hair: "short", hairColor: "#58708a", outfit: "hoodie", color: "#3f766d", eyes: "sleepy", hat: "none", items: ["earbud", "bell"] }
   },
   {
     id: "boomole-win", name: "ヒビノ", tentative: false, names: [], role: "パズル担当",
@@ -87,7 +87,7 @@ window.MORK_STAFF_ALL = [
     job: "パズルゲーム『みずたまタウン』を作る。",
     quote: "",
     note: "同じ置き方を 16 回、重力を 1 億分の 1 ずつずらして試します。崩れなかったら作り直し。",
-    avatar: { fit: [85, 599], img: "hibino", skin: "#f2cfae", hair: "short", hairColor: "#6b4a33", outfit: "vest", color: "#1e5ae6", eyes: "round", hat: "helmet", items: ["clipboard"], bg: "rays" }
+    avatar: { fit: [75, 599], img: "hibino", skin: "#f2cfae", hair: "short", hairColor: "#6b4a33", outfit: "vest", color: "#1e5ae6", eyes: "round", hat: "helmet", items: ["clipboard"], bg: "rays" }
   },
   {
     id: "tekuteku-mac", name: "マニ", tentative: false, names: [], role: "Mac 担当",
@@ -95,7 +95,7 @@ window.MORK_STAFF_ALL = [
     job: "すべてのアプリを Mac で組み立てて、iPhone と App Store に届ける。",
     quote: "",
     note: "md5 が一つでもずれたら組み立てません。ロック中の iPhone にも、開くまで 1 分ごとにノックします。",
-    avatar: { fit: [10, 599], img: "mani", skin: "#f6d6b8", hair: "short", hairColor: "#262b33", outfit: "overall", color: "#23855c", eyes: "dot", hat: "chiefcap", items: ["cheeks", "checkpin", "wrench", "footbox"] }
+    avatar: { fit: [3, 599], img: "mani", skin: "#f6d6b8", hair: "short", hairColor: "#262b33", outfit: "overall", color: "#23855c", eyes: "dot", hat: "chiefcap", items: ["cheeks", "checkpin", "wrench", "footbox"] }
   },
   {
     id: "berry", name: "Berry", tentative: false, names: [], role: "Berry",
@@ -103,7 +103,7 @@ window.MORK_STAFF_ALL = [
     job: "数字の裏をとる。金庫の鍵を預かる。",
     quote: "",
     note: "数字は必ず二度たしかめる派。止めるべき時は、ちゃんと止めます。",
-    avatar: { fit: [25, 599], img: "berry", skin: "#f6d6b8", hair: "long", hairColor: "#6b4a33", outfit: "vest", color: "#e8202a", eyes: "smile", hat: "none", items: ["berrypin", "lens"] }
+    avatar: { fit: [30, 599], img: "berry", skin: "#f6d6b8", hair: "long", hairColor: "#6b4a33", outfit: "vest", color: "#e8202a", eyes: "smile", hat: "none", items: ["berrypin", "lens"] }
   },
   /* 12/10 モリオ：ミセルはスタッフのページだけ。トップの「顔5人」（先頭5人）を変えないよう、配列の最後に置く（ページ上は統括本部の並びに出る） */
   {
@@ -112,7 +112,7 @@ window.MORK_STAFF_ALL = [
     job: "スタジオの広報。Instagram への投稿と、このサイトの文の更新を受け持つ。",
     quote: "その良さ、ちゃんと見せましょう。",
     note: "名前は出勤した日に自分で決めました。由来は「見せる」。アプリの良いところを、ひと目で伝わる形にして届けます。",
-    avatar: { fit: [5, 600], img: "misel", skin: "#f6d6b8", hair: "long", hairColor: "#d9d4cc", outfit: "jacket", color: "#7a1f2b", eyes: "round", hat: "none", items: [] }
+    avatar: { fit: [3, 600], img: "misel", skin: "#f6d6b8", hair: "long", hairColor: "#d9d4cc", outfit: "jacket", color: "#7a1f2b", eyes: "round", hat: "none", items: [] }
   }
 ];
 window.MORK_STAFF = window.MORK_STAFF_ALL.filter(function (p) { return !p.hidden; });
@@ -127,9 +127,9 @@ window.MORK_STAFF = window.MORK_STAFF_ALL.filter(function (p) { return !p.hidden
     if (a.img) {
       var root = (window.MORK_ROOT || "/") + "assets/staff/";
       if (s < 80) return '<img class="av-img av-face" src="' + root + a.img + '_face.webp" width="' + s + '" height="' + s + '" alt="" loading="lazy" style="border-radius:50%;object-fit:cover;background:#fffdf3;border:2px solid #262b33">';
-      /* 12/10 モリオ：スタッフ紹介の全身の絵は身長の比に。いちばん高いアシアト（175cm・頭〜足 569）を今の大きさにして、足元をそろえる */
+      /* 12/10 モリオ：スタッフ紹介の全身の絵は身長の比に。いちばん高いアシアト（175cm・頭〜足 596）を今の大きさにして、足元をそろえる */
       if (cm && a.fit) {
-        var k = cm * (569 / 175) / (a.fit[1] - a.fit[0]);
+        var k = cm * (596 / 175) / (a.fit[1] - a.fit[0]);
         return '<div class="av-stage" style="position:relative;width:100%;height:' + Math.round(s * 1.5) + 'px"><img class="av-img av-sized" src="' + root + a.img + '.webp" alt="" loading="lazy" style="position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:' + (k * 100).toFixed(1) + '%;width:auto;max-width:none"></div>';
       }
       return '<img class="av-img av-full" src="' + root + a.img + '.webp" height="' + Math.round(s * 1.5) + '" alt="" loading="lazy" style="width:auto;max-width:100%;height:' + Math.round(s * 1.5) + 'px;object-fit:contain">';
