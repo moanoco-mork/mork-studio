@@ -134,6 +134,15 @@ window.MORK_STAFF_ALL = [
     quote: "",
     note: "数字は必ず二度たしかめる派。止めるべき時は、ちゃんと止めます。",
     avatar: { img: "berry", skin: "#f6d6b8", hair: "long", hairColor: "#6b4a33", outfit: "vest", color: "#e8202a", eyes: "smile", hat: "none", items: ["berrypin", "lens"] }
+  },
+  /* 12/10 モリオ：ミセルはスタッフのページだけ。トップの「顔5人」（先頭5人）を変えないよう、配列の最後に置く（ページ上は統括本部の並びに出る） */
+  {
+    id: "promo", name: "ミセル", tentative: false, names: [], role: "広報担当",
+    title: "統括本部 広報", dept: "office", app: null,
+    job: "スタジオの広報。Instagram への投稿と、このサイトの文の更新を受け持つ。",
+    quote: "その良さ、ちゃんと見せましょう。",
+    note: "名前は出勤した日に自分で決めました。由来は「見せる」。アプリの良いところを、ひと目で伝わる形にして届けます。",
+    avatar: { img: "misel", skin: "#f6d6b8", hair: "long", hairColor: "#d9d4cc", outfit: "jacket", color: "#7a1f2b", eyes: "round", hat: "none", items: [] }
   }
 ];
 window.MORK_STAFF = window.MORK_STAFF_ALL.filter(function (p) { return !p.hidden; });
