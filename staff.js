@@ -74,7 +74,7 @@ window.MORK_STAFF_ALL = [
   {
     id: "ekikan-win", name: "ツギハ", tentative: false, names: [], role: "駅間アラーム・てくてく担当",
     title: "乗り過ごし対策本部 本部長（兼 てくてく日記室長）", dept: "write", app: "ekikan",
-    job: "駅間アラームとてくてくダイヤリーの中身を決めて、コードを書く。",
+    job: "駅間アラーム・てくてくダイヤリー・RemindBox・ポン旅などのアプリの中身を決めて、コードを書く。",
     quote: "",
     note: "車を電車と見間違えた日から、駅まわり 350m には口うるさいです。1km 手前で、そっと起こします。",
     avatar: { img: "tsugiha", skin: "#f6d6b8", hair: "short", hairColor: "#58708a", outfit: "hoodie", color: "#3f766d", eyes: "sleepy", hat: "none", items: ["earbud", "bell"] }
