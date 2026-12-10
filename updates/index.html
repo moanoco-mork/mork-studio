@@ -188,8 +188,9 @@ footer ul{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-wrap:wrap;g
 .filt button.on{background:var(--ink);color:#fff}
 .allupd .back{margin-top:32px}
 @media (max-width:820px){.allupd h1{font-size:32px}}
-</style></head><body><div class="wrap">
-<header class="top"><a class="logo" href="../"><img src="../assets/mork-logo-ink.png" alt="MORK STUDIO" width="209" height="40" style="display:block;height:40px;width:auto;max-width:52vw;object-fit:contain"></a><nav><a href="../#apps">アプリ</a><a href="../team/">スタッフ</a></nav></header>
+
+/* 12/10 ヘッダに What's new を足したので、スマホではトップと同じくメニューを2段目に */@media (max-width:560px){header.top{flex-wrap:wrap;row-gap:10px}header.top nav{display:flex;width:100%;justify-content:space-between}header.top nav a{margin-left:0}}</style></head><body><div class="wrap">
+<header class="top"><a class="logo" href="../"><img src="../assets/mork-logo-ink.png" alt="MORK STUDIO" width="209" height="40" style="display:block;height:40px;width:auto;max-width:52vw;object-fit:contain"></a><nav><a href="../#apps">アプリ</a><a href="../#whatsnew">What's new</a><a href="../team/">スタッフ</a><a href="https://mork-studio.hatenablog.com/">開発記</a></nav></header>
 <main class="allupd"><h1>すべての更新</h1>
 <p class="lead">MORK STUDIO のアプリの、新しいバージョンのお知らせを、新しい順に並べています。</p>
 <div class="filt" role="group" aria-label="アプリで絞る"><button type="button" class="on" data-f="">すべて</button><button type="button" data-f="ekikan"><i style="background:#3f766d"></i>駅間アラーム</button><button type="button" data-f="railnap"><i style="background:#3f5f86"></i>Railnap</button><button type="button" data-f="tekuteku"><i style="background:#23855c"></i>てくてくダイヤリー</button><button type="button" data-f="nippo"><i style="background:#1f7a57"></i>てくてく営業日報</button><button type="button" data-f="moripa"><i style="background:#5b2fb0"></i>もりもりパーティーゲーム</button><button type="button" data-f="boomole"><i style="background:#1e5ae6"></i>発破職人ブーモル</button><button type="button" data-f="remindbox"><i style="background:#1f6b4f"></i>RemindBox</button><button type="button" data-f="pontabi"><i style="background:#1f3766"></i>ポン旅 - 旅の超スタンプ帳</button></div>
