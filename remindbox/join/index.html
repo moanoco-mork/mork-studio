@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ファミリーボックスへの招待｜RemindBox</title>
+<style>body{font-family:system-ui,-apple-system,"Hiragino Sans",sans-serif;margin:0;line-height:1.7;color:#262b33;background:#f6fbf8}main{max-width:520px;margin:0 auto;padding:32px 20px 48px}h1{font-size:22px;font-weight:800;margin:8px 0 12px}.icon{width:72px;height:72px;border-radius:16px;display:block}.btn{display:block;text-align:center;background:#23855c;color:#fff;font-weight:800;font-size:18px;text-decoration:none;padding:16px;border-radius:14px;margin:20px 0 10px}.sub{display:block;text-align:center;color:#23855c;font-weight:700;text-decoration:none;padding:10px}.card{background:#fff;border:1px solid #cfe3d9;border-radius:14px;padding:14px 16px;margin-top:22px;font-size:14px;color:#4a525c}.err{color:#b23b2e;font-weight:700}small{color:#6b737d}</style>
+<link rel="icon" type="image/png" href="../../assets/favicon.png">
+</head>
+<body><main>
+<img class="icon" src="../../assets/remindbox-icon.png" alt="">
+<h1 id="t">ファミリーボックスに招待されています</h1>
+<p id="d">家族と同じ備忘と買い物リストを、RemindBox で一緒に使えます。下のボタンで RemindBox を開いてください。</p>
+<a class="btn" id="open" href="#">RemindBox で開く</a>
+<a class="sub" id="store" href="https://apps.apple.com/app/id6839297283">RemindBox を App Store で入れる</a>
+<div class="card" id="help">RemindBox がまだ入っていない時は、先に App Store で入れてから、もう一度このページのボタンを押してください。<br>開くと「ファミリーボックスに入りますか？」と出ます。iPhone の iCloud にサインインしている必要があります。<br><small>このページは、招待を RemindBox に渡すだけです。中身はどこにも送りません。</small></div>
+</main>
+<script>
+(function(){
+  var en = !/^ja/i.test(navigator.language || "");
+  if (en) {
+    document.documentElement.lang = "en";
+    document.title = "Family Box invitation | RemindBox";
+    t.textContent = "You're invited to a Family Box";
+    d.textContent = "Share reminders and a shopping list with your family in RemindBox. Tap the button below to open RemindBox.";
+    open.textContent = "Open in RemindBox";
+    store.textContent = "Get RemindBox on the App Store";
+    help.innerHTML = "If RemindBox isn't installed yet, get it from the App Store first, then come back and tap the button again.<br>RemindBox will ask “Join the Family Box?”. You need to be signed in to iCloud on your iPhone.<br><small>This page only passes the invitation to RemindBox. Nothing is sent anywhere else.</small>";
+  }
+  // 招待の iCloud のリンクは「#u=」の後ろ（# の後ろはサーバーに届かない）
+  var m = location.hash.match(/[#&]u=([^&]+)/), u = m ? decodeURIComponent(m[1]) : "";
+  if (!/^https:\/\/www\.icloud\.com\/share\/[A-Za-z0-9_\-]+(#.*)?$/.test(u)) {
+    open.style.display = "none";
+    d.className = "err";
+    d.textContent = en ? "This invitation link is incomplete. Please ask the sender to send it again." : "招待のリンクが途中で切れています。送った人に、もう一度送ってもらってください。";
+    return;
+  }
+  open.href = "remindbox://join?u=" + encodeURIComponent(u);
+})();
+</script>
+</body></html>
