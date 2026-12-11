@@ -15,13 +15,16 @@
 </main>
 <script>
 (function(){
+  // 要素は getElementById で取る（id="open" のままだと window.open に負けて、ボタンに行き先が入らなかった。12/12）
+  var $ = function(id){ return document.getElementById(id); };
+  var t = $("t"), d = $("d"), btn = $("open"), store = $("store"), help = $("help");
   var en = !/^ja/i.test(navigator.language || "");
   if (en) {
     document.documentElement.lang = "en";
     document.title = "Family Box invitation | RemindBox";
     t.textContent = "You're invited to a Family Box";
     d.textContent = "Share reminders and a shopping list with your family in RemindBox. Tap the button below to open RemindBox.";
-    open.textContent = "Open in RemindBox";
+    btn.textContent = "Open in RemindBox";
     store.textContent = "Get RemindBox on the App Store";
     help.innerHTML = "If RemindBox isn't installed yet, get it from the App Store first, then come back and tap the button again.<br>RemindBox will ask “Join the Family Box?”. You need to be signed in to iCloud on your iPhone.<br><small>This page only passes the invitation to RemindBox. Nothing is sent anywhere else.</small>";
   }
@@ -30,13 +33,13 @@
   var m = location.hash.match(/[#&]s=([A-Za-z0-9_\-]+)/), u = m ? "https://www.icloud.com/share/" + m[1] : "";
   if (!u) { var m2 = location.hash.match(/[#&]u=([^&]+)/); u = m2 ? decodeURIComponent(m2[1]) : ""; }
   if (!/^https:\/\/www\.icloud\.com\/share\/[A-Za-z0-9_\-]+(#.*)?$/.test(u)) {
-    open.style.display = "none";
+    btn.style.display = "none";
     d.className = "err";
     d.textContent = en ? "This invitation link is incomplete. Please ask the sender to send it again." : "招待のリンクが途中で切れています。送った人に、もう一度送ってもらってください。";
     return;
   }
   var id = u.replace(/^https:\/\/www\.icloud\.com\/share\//, "").replace(/#.*$/, "");
-  open.href = "remindbox://join?s=" + id;
+  btn.href = "remindbox://join?s=" + id;
 })();
 </script>
 </body></html>
