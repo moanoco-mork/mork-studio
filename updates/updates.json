@@ -500,7 +500,9 @@
    "ja": [
     "細かな改善をしました"
    ],
-   "en": [],
+   "en": [
+    "Minor improvements."
+   ],
    "auto": true
   },
   {
@@ -550,7 +552,9 @@
    "ja": [
     "画面の言語に、オランダ語・スウェーデン語・デンマーク語・ポーランド語・フィンランド語・ノルウェー語・マレー語・ポルトガル語（ブラジル・ポルトガル）・中国語（簡体字）を足しました。細かな点を直しました"
    ],
-   "en": [],
+   "en": [
+    "Added app languages: Dutch, Swedish, Danish, Polish, Finnish, Norwegian, Malay, Portuguese (Brazil and Portugal), and Simplified Chinese. Minor fixes."
+   ],
    "auto": true
   },
   {
@@ -589,7 +593,9 @@
    "ja": [
     "ロックされている月にも、その月に歩いた歩数と、行った場所の数が出るようにしました"
    ],
-   "en": [],
+   "en": [
+    "Locked months now show the steps you walked and the number of places you visited that month."
+   ],
    "auto": true
   },
   {
