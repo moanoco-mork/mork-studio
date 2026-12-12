@@ -627,6 +627,26 @@
    ],
    "en": [],
    "auto": true
+  },
+  {
+   "app": "ekikan",
+   "version": "1.1.1",
+   "date": "2026-12-13",
+   "ja": [
+    "細かな改善を行いました"
+   ],
+   "en": [],
+   "auto": true
+  },
+  {
+   "app": "railnap",
+   "version": "1.1.6",
+   "date": "2026-12-13",
+   "ja": [],
+   "en": [
+    "Added Santiago, Chile: all Metro de Santiago lines and the EFE Nos and Rancagua trains."
+   ],
+   "auto": true
   }
  ]
 }
