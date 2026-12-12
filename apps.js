@@ -56,7 +56,7 @@ window.MORK_APPS = [
     id: "railnap",
     name: "Railnap",
     genre: "ナビゲーション",
-    catch: "駅間アラームのアメリカ版。降りる駅の手前で、イヤホンにだけアラーム。",
+    catch: "駅間アラームの国際版。降りる駅の手前で、イヤホンにだけアラーム。",
     platforms: ["ios"],
     status: "released",
     released: "2026-11-24",
