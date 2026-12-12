@@ -16,6 +16,18 @@
    color     : カードに少しだけ使うアプリの色（白い文字が 4.5:1 以上で読める濃さにする） */
 window.MORK_APPS = [
   {
+    id: "miharu",
+    name: "居眠りミハル",
+    genre: "ナビゲーション",
+    catch: "スマホホルダーに置くだけ。運転中の眠気を、声でお知らせ。",
+    platforms: ["ios"],
+    status: "soon",
+    released: null,
+    appStore: null,
+    icon: "assets/miharu-icon.png",
+    color: "#5b4a9c"
+  },
+  {
     id: "pontabi",
     name: "ポン旅 - 旅の超スタンプ帳",
     genre: "旅行",

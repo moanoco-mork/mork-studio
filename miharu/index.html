@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>居眠りミハル｜運転中の眠気を声でお知らせする iPhone アプリ</title>
+<meta name="description" content="iPhone をスマホホルダーに置くだけ。画面の顔が運転するあなたを見守り、目を閉じたまま・あくび・下を向いたままなどに気づくと声で知らせます。無料。7人のキャラクターの声のボイスパックもあります。">
+<link rel="canonical" href="https://mork-studio.net/miharu/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="MORK STUDIO">
+<meta property="og:title" content="居眠りミハル｜運転中の眠気を声でお知らせする iPhone アプリ"><meta property="og:description" content="iPhone をスマホホルダーに置くだけ。画面の顔が運転するあなたを見守り、目を閉じたまま・あくび・下を向いたままなどに気づくと声で知らせます。無料。7人のキャラクターの声のボイスパックもあります。">
+<meta property="og:url" content="https://mork-studio.net/miharu/"><meta property="og:image" content="https://mork-studio.net/assets/miharu/og.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@mork_studio">
+<!-- 公開されたら：(1) ここに <meta name="apple-itunes-app" content="app-id=6846435878"> を足す (2) store:start〜end の2か所を App Store のバッジ https://apps.apple.com/jp/app/id6846435878 に替える (3) apps.js を released にする -->
+<link rel="icon" href="../assets/miharu-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "居眠りミハル", "operatingSystem": "iOS", "applicationCategory": "TravelApplication", "description": "iPhone をスマホホルダーに置くだけ。画面の顔が運転するあなたを見守り、目を閉じたまま・あくび・下を向いたままなどに気づくと声で知らせます。無料。7人のキャラクターの声のボイスパックもあります。", "url": "https://mork-studio.net/miharu/", "image": "https://mork-studio.net/assets/miharu-icon.png", "author": {"@type": "Organization", "name": "MORK STUDIO", "url": "https://mork-studio.net/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}</script>
+<style>:root{--app:#5b4a9c;--soft:#ece8fb;--bg:#faf8ff}
+:root{--ink:#262b33;--logo:#3d4f63;--muted:#5d6570;--card:#fff;--rule:#e6e1cf}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New",system-ui,sans-serif;line-height:1.85}
+a{color:var(--app)}
+img{max-width:100%;height:auto}
+.hero>*,.feat>*,.who li,.cards>*{min-width:0}
+html,body{overflow-x:clip}
+p,li,dd,summary{overflow-wrap:anywhere}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:2px solid var(--ink);position:sticky;top:0;z-index:50;background:var(--bg)}
+[id]{scroll-margin-top:90px}
+.logo{font-family:"Dela Gothic One",sans-serif;font-size:20px;letter-spacing:.04em;color:var(--logo);text-decoration:none}
+header nav a{color:var(--ink);text-decoration:none;font-weight:700;margin-left:18px;font-size:15px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}.crumb a{color:var(--muted)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:40px 0 56px}
+.app-id{display:flex;gap:16px;align-items:center}
+.app-id img{width:84px;height:84px;border-radius:20px;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.app-id .nm{font-weight:900;font-size:22px;line-height:1.3}.app-id .gn{font-size:13px;color:var(--muted)}
+h1{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:54px;line-height:1.2;letter-spacing:.02em;margin:26px 0 16px;color:var(--ink)}
+.lead{font-size:17px;margin:0 0 20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;padding:0;list-style:none}
+.chips li{background:var(--soft);border:2px solid var(--app);color:var(--ink);font-weight:700;font-size:13px;border-radius:999px;padding:2px 12px}
+.badge img{height:52px;width:auto}
+.soon{display:inline-block;font-weight:900;border:3px dashed var(--ink);border-radius:14px;padding:10px 20px;background:#fff}
+.phone{justify-self:center;max-width:300px;border:4px solid var(--ink);border-radius:34px;overflow:hidden;box-shadow:8px 8px 0 var(--app);background:#fff}
+.phone img{display:block}
+.phone.pv{position:relative}.phone video{display:block;width:100%;height:auto}.snd{position:absolute;right:10px;bottom:10px;font:700 12px/1 inherit;padding:7px 10px;border:2px solid var(--ink);border-radius:99px;background:#fff;color:var(--ink);cursor:pointer}
+section{padding:56px 0;border-top:2px solid var(--ink)}
+h2{font-weight:900;font-size:30px;line-height:1.4;margin:0 0 8px}
+.sec-lead{color:var(--muted);margin:0 0 28px}
+.who{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;list-style:none;margin:0;padding:0}
+.who li{background:var(--card);border:3px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:16px}
+.who b{display:block;font-size:17px;color:var(--app);margin-bottom:4px}
+.feat{display:grid;grid-template-columns:1fr 280px;gap:48px;align-items:center;padding:36px 0}
+.feat:nth-of-type(even){grid-template-columns:280px 1fr}
+.feat:nth-of-type(even) .shot{order:-1}
+.feat .tag{display:inline-block;background:var(--app);color:#fff;font-weight:900;font-size:13px;border-radius:8px;padding:0 10px;margin-bottom:6px}
+.feat h3{font-size:26px;font-weight:900;line-height:1.4;margin:0 0 10px}
+.feat p{margin:0 0 12px}
+.shot{border:3px solid var(--ink);border-radius:26px;overflow:hidden;box-shadow:6px 6px 0 var(--ink);background:#fff;margin:0}
+.shot img{display:block}.shot figcaption{font-size:12px;color:var(--muted);padding:6px 10px;border-top:2px solid var(--ink);background:var(--soft)}
+.gallery{display:flex;gap:16px;overflow-x:auto;padding:4px 4px 18px;scroll-snap-type:x mandatory}
+.gallery img{flex:none;width:220px;border:3px solid var(--ink);border-radius:20px;scroll-snap-align:start;background:#fff}
+.note{font-size:13px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{background:var(--card);border:3px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:18px}
+.card b{display:block;font-size:18px;margin-bottom:6px}
+.box{background:var(--soft);border:2px solid var(--app);border-radius:14px;padding:16px 18px}
+dl.spec{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0}dl.spec dt{font-weight:900}dl.spec dd{margin:0}
+.faq details{background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:12px 16px;margin:0 0 10px}
+.faq summary{font-weight:900;cursor:pointer}.faq p{margin:8px 0 0}
+.cta{text-align:center}
+footer{border-top:2px solid var(--ink);padding:28px 0 40px;font-size:14px;color:var(--muted)}
+footer a{color:var(--muted);margin-right:14px}
+@media (max-width:820px){
+ .hero{grid-template-columns:1fr;gap:28px;padding:28px 0 40px}h1{font-size:38px}
+ .who{grid-template-columns:1fr 1fr}
+ .feat,.feat:nth-of-type(even){grid-template-columns:1fr;gap:20px}.feat:nth-of-type(even) .shot{order:0}
+ .shot{max-width:280px;justify-self:center}
+ .phone{max-width:260px}
+ .app-id img{width:68px;height:68px}
+ header nav a{margin-left:12px;font-size:14px}
+}
+@media (max-width:480px){.logo{font-size:16px}header nav a{margin-left:10px;font-size:13px;white-space:nowrap}}
+@media (max-width:420px){.who{grid-template-columns:1fr}h1{font-size:32px}h2{font-size:24px}}
+
+/* 12/10 ヘッダに What's new を足したので、スマホではトップと同じくメニューを2段目に */@media (max-width:560px){header.top{flex-wrap:wrap;row-gap:10px}header.top nav{display:flex;width:100%;justify-content:space-between}header.top nav a{margin-left:0}}
+.alert{background:#fff4d6;border:3px solid var(--ink);border-radius:16px;padding:18px 22px}.alert b{font-size:18px}.alert ul{margin:8px 0 0;padding-left:1.2em}
+.credit{font-size:14px;line-height:2}</style><!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G6QLQ80EHX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-G6QLQ80EHX');</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "居眠りミハルは、どんなアプリですか？", "acceptedAnswer": {"@type": "Answer", "text": "運転中の眠気とよそ見に、気づく手助けをする iPhone アプリです。車のスマホホルダーに iPhone を置くと、画面の顔があなたを見守り、気になる様子があれば声で知らせます。"}}, {"@type": "Question", "name": "居眠り運転を防いでくれますか？", "acceptedAnswer": {"@type": "Answer", "text": "防ぐことを約束するものではありません。気づく手助けをするアプリで、見のがすこともあります。眠いと感じたら、安全な場所に止まって休んでください。"}}, {"@type": "Question", "name": "料金はかかりますか？", "acceptedAnswer": {"@type": "Answer", "text": "無料で使えます。無料の声（iPhone の読み上げ）でも、すべての見張りが使えます。7人のキャラクターの声に変えられるボイスパックは480円です。買い切りで、追加の料金はありません。"}}, {"@type": "Question", "name": "カメラの映像は、どこかに送られますか？", "acceptedAnswer": {"@type": "Answer", "text": "送りません。顔の動きは iPhone の中で数字として見るだけで、映像も数字も、保存も送信もしません。"}}, {"@type": "Question", "name": "音楽をかけたまま使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "使えます。話す時だけ音楽を小さくし、話し終えたら元に戻します。"}}, {"@type": "Question", "name": "おしゃべりを止められますか？", "acceptedAnswer": {"@type": "Answer", "text": "「警告だけ話す」にすると、おしゃべりや豆知識を止めて、注意の声だけにできます。"}}, {"@type": "Question", "name": "どの iPhone で使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "顔を見るために Face ID のカメラを使うので、Face ID のある iPhone でお使いください。"}}]}</script>
+</head>
+<body><div class="wrap">
+<header class="top"><a class="logo" href="../"><img src="../assets/mork-logo-ink.png" alt="MORK STUDIO" width="209" height="40" style="display:block;height:40px;width:auto;max-width:52vw;object-fit:contain"></a><nav><a href="../#apps">アプリ</a><a href="../#whatsnew">What's new</a><a href="../team/">スタッフ</a><a href="https://mork-studio.hatenablog.com/">開発記</a></nav></header>
+<p class="crumb"><a href="../">ホーム</a> ＞ 居眠りミハル</p>
+<div class="hero"><div>
+<div class="app-id"><img src="../assets/miharu-icon.png" alt="居眠りミハルのアイコン" width="84" height="84"><div><div class="nm">居眠りミハル</div><div class="gn">ナビゲーション・iPhone</div></div></div>
+<h1>眠気に、声をかける。</h1>
+<p class="lead">iPhone をスマホホルダーに置くだけ。画面の顔が運転するあなたを見守り、まぶたが重くなったり、スマホに目を落としたりしたら、声でそっと（ときにはしっかり）知らせます。年末年始の帰省や、長距離ドライブのお供に。</p>
+<ul class="chips"><li>無料</li><li>置くだけ</li><li>音楽をかけたままで</li><li>映像は保存も送信もしない</li></ul>
+<!--store:start--><span class="soon">App Store で近日公開</span><!--store:end-->
+</div>
+<div class="phone"><img src="../assets/miharu/hero.jpg" alt="居眠りミハルの画面：時計と地名の下で、顔がこちらを見ている" width="600" height="1308"></div></div>
+
+<section><h2>こんな時に、声をかけます</h2><p class="sec-lead">画面を見なくても、声で分かります。</p><ul class="who"><li><b>目を閉じたまま</b>ピピピの音のあと、しっかり起こします。</li><li><b>眠そう・あくび</b>まばたきが増えた時や、あくびが続く時は、休憩をすすめます。</li><li><b>下を向いたまま</b>スマホを見ているなど、下を向き続けると、前を見るよう声をかけます。</li><li><b>長い運転・速すぎ</b>1時間・2時間と走り続けた時、時速125kmを超えた時、急ブレーキの時にも。</li></ul></section>
+<section><h2>できること</h2>
+<div class="feat"><div><span class="tag">かんたん</span><h3>スマホホルダーに置くだけ</h3><p>iPhone を置いて「見張りをはじめる」を押すだけ。あとは画面の顔が見守ります。</p><p>iPhone のミュージックなどで音楽をかけたままで大丈夫。話す時だけ音楽を小さくし、話し終えたら元に戻します。</p></div><figure class="shot"><img src="../assets/miharu/store_1_hold.jpg" alt="見張り中の画面" loading="lazy" width="660" height="1434"><figcaption>見張り中の画面</figcaption></figure></div>
+<div class="feat"><div><span class="tag">表情</span><h3>きょろきょろ、にこにこ、ときどきジト目</h3><p>1時間走っても、同じしぐさをあまり見ないくらい、いろいろな表情があります。</p><p>じっくり眺めるのは、車を止めてからどうぞ。</p></div><figure class="shot"><img src="../assets/miharu/store_2_faces.jpg" alt="いろいろな表情" loading="lazy" width="660" height="1434"><figcaption>いろいろな表情</figcaption></figure></div>
+<div class="feat"><div><span class="tag">時計と地名</span><h3>時計と、今いる場所の地名を大きく</h3><p>時刻と地名を大きく出します。背景の色も選べます。</p></div><figure class="shot"><img src="../assets/miharu/store_4_clock.jpg" alt="明るい背景の画面" loading="lazy" width="660" height="1434"><figcaption>明るい背景の画面</figcaption></figure></div>
+</section>
+<section><h2>声は、7人のキャラクターから</h2><p class="sec-lead">ボイスパック（480円・買い切り）で、声を変えられます。話し方もセリフも1人ずつちがい、1人あたり約500のセリフを話します。</p>
+<ul class="who"><li><b>ずんだもん</b>「〜なのだ」の口ぐせで</li><li><b>四国めたん</b>お嬢さまの口調で</li><li><b>冥鳴ひまり</b>クールに</li><li><b>雨晴はう</b>やさしい看護師さん</li><li><b>黒沢冴白</b>俺様な話し方で</li><li><b>玄野武宏</b>アイドルのように</li><li><b>ちび式じい</b>執事のじいや</li><li><b>無料の声</b>iPhone の読み上げの声。すべての見張りが使えます。</li></ul>
+<p style="margin-top:24px">にぎやかなのが苦手な方は「警告だけ話す」に。おしゃべりや豆知識を止めて、注意の声だけにできます。</p></section>
+<section><h2>お使いになる前に</h2><div class="alert"><b>眠いと感じたら、止まって休むのがいちばんです。</b><ul><li>居眠りミハルは、眠気やよそ見に気づく手助けをするものです。居眠り運転や事故を防ぐことを約束するものではなく、見のがすこともあります。</li><li>眠いと感じたら、必ず安全な場所に止まって休んでください。</li><li>運転中は、画面を見たり触ったりしないでください。操作は止まっている時に。</li><li>iPhone は、運転のじゃまにならず、視界をさえぎらない場所に、しっかり固定してください。</li></ul></div></section>
+<section><h2>画面</h2><div class="gallery"><img src="../assets/miharu/store_1_hold.jpg" alt="スマホホルダーに置くだけ" loading="lazy" width="220" height="478"><img src="../assets/miharu/store_2_faces.jpg" alt="眠そうな時・よそ見の時は、表情と声でお知らせ" loading="lazy" width="220" height="478"><img src="../assets/miharu/store_3_voices.jpg" alt="7人のキャラの声" loading="lazy" width="220" height="478"><img src="../assets/miharu/store_4_clock.jpg" alt="時計と地名は大きく" loading="lazy" width="220" height="478"></div></section>
+<section><h2>料金</h2><div class="cards"><div class="card"><b>無料</b>すべての見張りが、無料の声（iPhone の読み上げ）で使えます。</div><div class="card"><b>ボイスパック 480円</b>7人のキャラクターの声に変えられます。買い切りで、追加の料金はありません。</div></div></section>
+<section><h2>プライバシー</h2><p>顔の動きは iPhone の中で数字として見るだけです。カメラの映像も、顔の動きの数字も、保存も送信もしません。地名を調べる時だけ、その地点の座標を Apple の地図サービスへ送ります。</p><p><a href="privacy.html">プライバシーポリシー</a></p><dl class="spec"><dt>対応</dt><dd>Face ID のある iPhone</dd><dt>配信</dt><dd>日本</dd><dt>カテゴリ</dt><dd>ナビゲーション</dd><dt>料金</dt><dd>無料。ボイスパックはアプリ内課金 480円の買い切り</dd></dl></section>
+<section class="faq" id="support"><h2>よくある質問・サポート</h2><details><summary>居眠りミハルは、どんなアプリですか？</summary><p>運転中の眠気とよそ見に、気づく手助けをする iPhone アプリです。車のスマホホルダーに iPhone を置くと、画面の顔があなたを見守り、気になる様子があれば声で知らせます。</p></details><details><summary>居眠り運転を防いでくれますか？</summary><p>防ぐことを約束するものではありません。気づく手助けをするアプリで、見のがすこともあります。眠いと感じたら、安全な場所に止まって休んでください。</p></details><details><summary>料金はかかりますか？</summary><p>無料で使えます。無料の声（iPhone の読み上げ）でも、すべての見張りが使えます。7人のキャラクターの声に変えられるボイスパックは480円です。買い切りで、追加の料金はありません。</p></details><details><summary>カメラの映像は、どこかに送られますか？</summary><p>送りません。顔の動きは iPhone の中で数字として見るだけで、映像も数字も、保存も送信もしません。</p></details><details><summary>音楽をかけたまま使えますか？</summary><p>使えます。話す時だけ音楽を小さくし、話し終えたら元に戻します。</p></details><details><summary>おしゃべりを止められますか？</summary><p>「警告だけ話す」にすると、おしゃべりや豆知識を止めて、注意の声だけにできます。</p></details><details><summary>どの iPhone で使えますか？</summary><p>顔を見るために Face ID のカメラを使うので、Face ID のある iPhone でお使いください。</p></details><p>そのほかのお問い合わせ：<a href="mailto:support@mork-studio.net">support@mork-studio.net</a></p></section>
+<section><h2>声のクレジット</h2><p class="credit">VOICEVOX:ずんだもん／VOICEVOX:四国めたん／VOICEVOX:冥鳴ひまり／VOICEVOX:雨晴はう／VOICEVOX:黒沢冴白／VOICEVOX:玄野武宏／VOICEVOX:ちび式じい</p></section>
+<section class="cta"><h2>居眠りミハル</h2><p class="sec-lead">運転中の眠気を声でお知らせ。</p><!--store:start--><span class="soon">App Store で近日公開</span><!--store:end--></section>
+<footer><a href="../">MORK STUDIO</a><a href="../team/">スタッフ紹介</a><a href="privacy.html">プライバシーポリシー</a><br>&copy; 2026 MORK STUDIO  <div class="ga-note">このサイトでは、アクセス数を知るために Google アナリティクス（Cookie）を使っています。個人を特定する情報は集めていません。</div>
+</footer></div>
+</body></html>
