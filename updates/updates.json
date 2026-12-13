@@ -647,6 +647,19 @@
     "Added Santiago, Chile: all Metro de Santiago lines and the EFE Nos and Rancagua trains."
    ],
    "auto": true
+  },
+  {
+   "app": "pontabi",
+   "version": "2.1.1",
+   "date": "2026-12-13",
+   "ja": [
+    "ランキングを「みんな」のタブに移しました。上の切りかえボタンも、大きく見やすくしました",
+    "ニックネームをまだ決めていない方に、ランキングへの参加を1回だけお聞きします",
+    "小さい画面やキーボードが出ている時も、ランキングの参加の画面をスクロールできるようにしました",
+    "通報のしくみを見直しました"
+   ],
+   "en": [],
+   "auto": true
   }
  ]
 }
