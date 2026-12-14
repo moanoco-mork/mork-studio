@@ -70,9 +70,9 @@ window.MORK_APPS = [
     genre: "ゲーム",
     catch: "水風船を割って、しずくを連鎖。ひからびた町に水を戻すパズル。",
     platforms: ["ios"],
-    status: "soon",
-    released: null,
-    appStore: null,
+    status: "released",
+    released: "2026-12-14",
+    appStore: "https://apps.apple.com/jp/app/apple-store/id6837160341?pt=129773337&ct=site&mt=8",
     icon: "assets/mizutama-icon.jpg",
     color: "#2f6fa8"
   },
