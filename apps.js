@@ -35,7 +35,7 @@ window.MORK_APPS = [
     platforms: ["ios"],
     status: "released",
     released: "2026-12-08",
-    appStore: "https://apps.apple.com/jp/app/id6843644757",
+    appStore: "https://apps.apple.com/jp/app/apple-store/id6843644757?pt=129773337&ct=site&mt=8",
     icon: "assets/pontabi-icon.png",
     privacy: "pontabi/privacy/",
     color: "#1f3766"
@@ -48,7 +48,7 @@ window.MORK_APPS = [
     platforms: ["ios"],
     status: "released",
     released: "2026-12-02",
-    appStore: "https://apps.apple.com/jp/app/id6841345499",
+    appStore: "https://apps.apple.com/jp/app/apple-store/id6841345499?pt=129773337&ct=site&mt=8",
     icon: "assets/nippo-icon.png",
     color: "#1f7a57"
   },
@@ -60,7 +60,7 @@ window.MORK_APPS = [
     platforms: ["ios"],
     status: "released",
     released: "2026-11-24",
-    appStore: "https://apps.apple.com/us/app/id6837707874",
+    appStore: "https://apps.apple.com/us/app/apple-store/id6837707874?pt=129773337&ct=site&mt=8",
     icon: "promo/railnap.png",
     color: "#3f5f86"
   },
@@ -84,7 +84,7 @@ window.MORK_APPS = [
     platforms: ["ios"],
     status: "released",
     released: "2026-12-04",
-    appStore: "https://apps.apple.com/jp/app/id6842237376",
+    appStore: "https://apps.apple.com/jp/app/apple-store/id6842237376?pt=129773337&ct=site&mt=8",
     icon: "assets/moripa-icon.png",
     color: "#5b2fb0"
   },
@@ -96,7 +96,7 @@ window.MORK_APPS = [
     platforms: ["ios"],
     status: "released",
     released: "2026-12-10",
-    appStore: "https://apps.apple.com/jp/app/id6839297283",
+    appStore: "https://apps.apple.com/jp/app/apple-store/id6839297283?pt=129773337&ct=site&mt=8",
     icon: "assets/remindbox-icon.png",
     color: "#1f6b4f"
   },
@@ -108,7 +108,7 @@ window.MORK_APPS = [
     platforms: ["ios"],
     status: "released",
     released: "2026-11-17",
-    appStore: "https://apps.apple.com/jp/app/id6833436198",
+    appStore: "https://apps.apple.com/jp/app/apple-store/id6833436198?pt=129773337&ct=site&mt=8",
     icon: "assets/ekikan-icon.png",
     color: "#3f766d"
   },
@@ -120,7 +120,7 @@ window.MORK_APPS = [
     platforms: ["ios"],
     status: "released",
     released: "2026-11-13",
-    appStore: "https://apps.apple.com/jp/app/id6834400667",
+    appStore: "https://apps.apple.com/jp/app/apple-store/id6834400667?pt=129773337&ct=site&mt=8",
     icon: "assets/tekuteku-icon.jpg",
     color: "#23855c"
   },
@@ -132,7 +132,7 @@ window.MORK_APPS = [
     platforms: ["ios"],
     status: "released",
     released: "2026-11-11",
-    appStore: "https://apps.apple.com/jp/app/id6832903245",
+    appStore: "https://apps.apple.com/jp/app/apple-store/id6832903245?pt=129773337&ct=site&mt=8",
     icon: "assets/boomole-icon.jpg",
     color: "#1e5ae6"
   }
