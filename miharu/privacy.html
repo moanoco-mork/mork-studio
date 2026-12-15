@@ -10,17 +10,25 @@
 <div class="wrap pwrap"><header class="top"><a class="logo" href="../"><img src="../assets/mork-logo-ink.png" alt="MORK STUDIO" width="209" height="40" style="display:block;height:40px;width:auto;max-width:52vw;object-fit:contain"></a><nav><a href="../#apps">アプリ</a><a href="../#whatsnew">What's new</a><a href="../team/">スタッフ</a><a href="https://mork-studio.hatenablog.com/">開発記</a></nav></header></div>
 <main><p style="font-size:13px;color:#5d6570;margin:0 0 8px"><a href="../" style="color:#5d6570">ホーム</a> ＞ <a href="./" style="color:#5d6570">居眠りミハル</a> ＞ プライバシーポリシー</p>
 <h1>プライバシーポリシー（居眠りミハル）</h1>
+<p class="lang"><a href="#en">English</a></p>
 <p>アプリ「居眠りミハル」（以下「本アプリ」）における利用者情報の取り扱いについて定めます。</p>
 
 <h2>1. 基本の考え方</h2>
 <p>本アプリは、運転する人の顔の動きを iPhone の中だけで見て、眠そうな様子やよそ見に気づいたときに声で知らせます。運営者はサーバーを持っておらず、利用者の情報を受け取ることはありません。アカウントの登録もありません。</p>
 
-<h2>2. カメラ（顔の動き）</h2>
-<p>見張りの間、iPhone の前面のカメラ（TrueDepth カメラ）と Apple の ARKit を使い、目の閉じ具合・顔の向き・口の開き具合などを数字として受け取ります。この数字は、眠そうか・よそ見をしているかをその場で判断するためだけに、iPhone の中で使います。</p>
+<h2>2. カメラと顔のデータ（TrueDepth）</h2>
+<p>見張りの間、iPhone の前面のカメラ（TrueDepth カメラ）と Apple の ARKit を使い、次の顔のデータを受け取ります。</p>
 <ul>
-<li>カメラの映像や写真は、保存も送信もしません。</li>
-<li>顔の動きの数字も、保存せず、外部へ送信しません。</li>
+<li>表情の値5つ：左右の目の閉じ具合、左右の目の下向き、口の開き具合</li>
+<li>顔の位置と向き</li>
+</ul>
+<p>使い道：眠そうな様子（目を閉じたまま・まばたきやあくびが多い）や、よそ見（下や横を向いたまま）にその場で気づいて、声で知らせるため。画面の顔の目を、運転する人の方へ向けるため。</p>
+<p>置き場所と期間：iPhone のアプリのメモリの中だけで使い、長くて直近10分ぶんを数字として持ちます。見張りをやめるか、アプリを閉じると消えます。iPhone の中にも保存しません。</p>
+<p>共有：外部へ送信せず、運営者を含むだれにも提供しません。</p>
+<ul>
+<li>カメラの映像や写真は、読み取りも保存も送信もしません。</li>
 <li>顔の形を覚えたり、人を見分けたりすることはありません。</li>
+<li>保存しないため、消す手続きは要りません。</li>
 </ul>
 
 <h2>3. 位置情報</h2>
@@ -44,9 +52,55 @@
 
 <h2>9. 改定</h2>
 <p>本ポリシーを変更する場合は、このページでお知らせします。</p>
-<p>制定：2026年12月12日</p>
+<p>制定：2026年12月12日<br>改定：2026年12月15日（2. カメラと顔のデータ を詳しくし、英語の全文を追加）</p>
 
 <h2>10. お問い合わせ</h2>
 <p>運営：MORK STUDIO<br>メール：<a href="mailto:support@mork-studio.net">support@mork-studio.net</a></p>
+
+<hr>
+<section id="en" lang="en">
+<h1>Privacy Policy (Inemuri Miharu)</h1>
+<p>This policy explains how the app "居眠りミハル" (Inemuri Miharu, "the App") handles user information.</p>
+
+<h2>1. Our approach</h2>
+<p>The App watches the driver's face movements only on the iPhone and speaks an alert when it notices signs of drowsiness or looking away. We do not run a server and do not receive any user information. There is no account registration.</p>
+
+<h2>2. Camera and face data (TrueDepth)</h2>
+<p>While monitoring is on, the app uses the front TrueDepth camera and Apple's ARKit to receive the following face data: five facial expression values (how closed each eye is, how far each eye looks down, and how open the mouth is) and the position and direction of the face.</p>
+<p>How we use it: to notice, in real time, signs of drowsiness or distraction, and to alert the driver by voice; and to make the on-screen character's eyes look toward the driver.</p>
+<p>Where it is kept and for how long: only in the app's memory on your iPhone, as numbers covering at most the last 10 minutes. It is deleted when you stop monitoring or close the app. It is never written to storage.</p>
+<p>Sharing: face data is never sent off your device and is never shared with anyone, including us.</p>
+<ul>
+<li>The app does not read, save, or send camera images or photos.</li>
+<li>It does not learn the shape of your face or identify anyone.</li>
+<li>Because nothing is saved, there is nothing to request for deletion.</li>
+</ul>
+
+<h2>3. Location</h2>
+<p>The App uses the iPhone's location to show the name of the current place on screen and to check whether the car is going too fast. Location and speed are not saved and are not sent to us.</p>
+<p>To look up the place name, the App sends the coordinates of that point to Apple's map service. Apple's privacy policy applies to that request.</p>
+
+<h2>4. Motion sensor</h2>
+<p>The App uses the iPhone's motion sensor (acceleration) to notice strong jolts such as hard braking. The values are used on the iPhone at that moment only, and are not saved or sent.</p>
+
+<h2>5. Microphone</h2>
+<p>The App does not use the microphone. The voices it speaks are audio files included in the App or the iPhone's text-to-speech.</p>
+
+<h2>6. Saved settings</h2>
+<p>Settings such as the chosen voice and background are saved only on the iPhone. They are removed when you delete the App.</p>
+
+<h2>7. In-app purchase</h2>
+<p>The voice pack is purchased through Apple's App Store. Neither the App nor we receive your payment information.</p>
+
+<h2>8. Sharing with third parties</h2>
+<p>We do not provide or sell user information to third parties.</p>
+
+<h2>9. Changes</h2>
+<p>If we change this policy, we will announce it on this page.</p>
+<p>Established: December 12, 2026<br>Revised: December 15, 2026 (section 2 expanded; English version added)</p>
+
+<h2>10. Contact</h2>
+<p>MORK STUDIO<br>Email: <a href="mailto:support@mork-studio.net">support@mork-studio.net</a></p>
+</section>
 </main>
 </body></html>
