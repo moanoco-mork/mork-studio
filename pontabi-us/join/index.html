@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Join a Friends Map | Stampmates</title>
+<meta property="og:title" content="Let's fill in the map together on Stampmates">
+<meta property="og:description" content="Join a Friends Map with this invite code">
+<style>
+body{font-family:system-ui,-apple-system,sans-serif;margin:0;background:#f5efe3;color:#1f2f4d;text-align:center;line-height:1.7}
+main{max-width:420px;margin:0 auto;padding:48px 20px}
+h1{font-size:22px;margin:0 0 8px}
+.code{font-size:44px;font-weight:900;letter-spacing:.12em;margin:20px 0;color:#1f3a68}
+.btn{display:block;padding:16px;border-radius:14px;font-weight:700;font-size:18px;text-decoration:none;margin:12px 0}
+.open{background:#d2462b;color:#fff}
+.store{border:2px solid #1f3a68;color:#1f3a68}
+p.small{font-size:13px;color:#6b6457}
+</style>
+</head>
+<body>
+<main>
+  <h1>Let's fill in the map together on Stampmates</h1>
+  <p>Friends Map invite code</p>
+  <div class="code" id="code">------</div>
+  <a class="btn open" id="open" href="stampmates://join">Open in Stampmates</a>
+  <a class="btn store" href="https://apps.apple.com/us/app/id6848287830?ct=site">Get Stampmates on the App Store</a>
+  <p class="small">After installing Stampmates, come back to this page and tap “Open in Stampmates” again.<br>If the app doesn’t open, go to Achievements → Friends Map → Join with Invite Code in the app, and enter the code above.<br>If you can’t find Friends Map, update Stampmates to the latest version on the App Store.</p>
+</main>
+<script>
+  // Accept only a 6-digit code (never show any other text)
+  var c = new URLSearchParams(location.search).get("c") || "";
+  if (/^\d{6}$/.test(c)) {
+    document.getElementById("code").textContent = c;
+    document.getElementById("open").href = "stampmates://join?c=" + c;
+  }
+</script>
+</body>
+</html>
