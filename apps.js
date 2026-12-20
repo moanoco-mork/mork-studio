@@ -85,7 +85,6 @@ window.MORK_APPS = [
     platforms: ["ios"],
     status: "released",
     released: "2026-12-04",
-    last: true, /* 12/21 モリオ「表示位置を一番下に」：遊ばれていないため */
     appStore: "https://apps.apple.com/jp/app/apple-store/id6842237376?pt=129773337&ct=site&mt=8",
     icon: "assets/moripa-icon.png",
     color: "#5b2fb0"
