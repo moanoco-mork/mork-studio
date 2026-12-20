@@ -13,6 +13,7 @@
    icon      : アイコン画像のパス。まだ無ければ null（アプリ名の頭文字の仮アイコンになる）
    privacy   : プライバシーポリシーの場所（省略時は <id>/privacy.html）
    page      : false なら「くわしく見る」の頁がまだ無い（ボタンとフッターのリンクを出さない）
+   last      : true なら、並びを一番下にする
    color     : カードに少しだけ使うアプリの色（白い文字が 4.5:1 以上で読める濃さにする） */
 window.MORK_APPS = [
   {
@@ -84,6 +85,7 @@ window.MORK_APPS = [
     platforms: ["ios"],
     status: "released",
     released: "2026-12-04",
+    last: true, /* 12/21 モリオ「表示位置を一番下に」：遊ばれていないため */
     appStore: "https://apps.apple.com/jp/app/apple-store/id6842237376?pt=129773337&ct=site&mt=8",
     icon: "assets/moripa-icon.png",
     color: "#5b2fb0"

@@ -216,6 +216,7 @@ footer ul{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-wrap:wrap;g
 
   /* 新しい順：近日公開（released なし）を先頭、そのあと公開日が新しい順 */
   apps.sort(function (a, b) {
+    if (!!a.last !== !!b.last) return a.last ? 1 : -1; /* last: true は一番下 */
     if (!a.released && !b.released) return 0;
     if (!a.released) return -1;
     if (!b.released) return 1;
