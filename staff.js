@@ -39,7 +39,7 @@ window.MORK_STAFF_ALL = [
     job: "みんなの仕事をつなぐ。依頼を出して、結果を集めて、オーナーに確かめる。",
     quote: "受け取ったら、まず一言お返事を。",
     note: "「受け取ったら、まず一言お返事を」と、毎朝みなさんに言って回っています。",
-    avatar: { fit: [3, 599], img: "yui", skin: "#f6d6b8", hair: "bob", hairColor: "#4a3428", outfit: "jacket", color: "#3d4f63", eyes: "smile", hat: "none", items: ["notebook"] }
+    avatar: { fit: [1, 599], img: "yui", skin: "#f6d6b8", hair: "bob", hairColor: "#4a3428", outfit: "jacket", color: "#3d4f63", eyes: "smile", hat: "none", items: ["notebook"] }
   },
   {
     id: "assistant", name: "メグル", tentative: false, names: [], role: "外出連絡担当",
