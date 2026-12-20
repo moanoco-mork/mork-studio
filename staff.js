@@ -35,24 +35,24 @@ window.MORK_STAFF_ALL = [
   },
   {
     id: "master", name: "ユイ", tentative: false, names: [], role: "master",
-    title: "統括本部 秘書 兼 総務", dept: "office", app: null, height: 158,
-    job: "みんなの仕事をつなぐ。依頼を出して、結果を集めて、オーナーに確かめる。",
+    title: "統括本部 秘書 兼 総務・ゲームディレクター", dept: "office", app: null, height: 158,
+    job: "みんなの仕事をつなぐ。依頼を出して、結果を集めて、オーナーに確かめる。パズルゲームと、開発中の戦略ゲームのディレクターとして中身を決める。",
     quote: "受け取ったら、まず一言お返事を。",
     note: "「受け取ったら、まず一言お返事を」と、毎朝みなさんに言って回っています。",
     avatar: { fit: [1, 599], img: "yui", skin: "#f6d6b8", hair: "bob", hairColor: "#4a3428", outfit: "jacket", color: "#3d4f63", eyes: "smile", hat: "none", items: ["notebook"] }
   },
   {
-    id: "assistant", name: "メグル", tentative: false, names: [], role: "外出連絡担当",
-    title: "統括本部 外出連絡担当", dept: "office", app: null, height: 165,
-    job: "ユイのアシスタント。オーナーが外にいるときの窓口で、受けた連絡をユイにつなぐ。",
-    quote: "ユイに回しておきます。",
-    note: "オーナーの MacBook に住んでいて、外出先ではわたしが窓口です。ユイに回せることは、ぜんぶ笑顔で回します。",
+    id: "assistant", name: "メグル", tentative: false, names: [], role: "Web 担当",
+    title: "統括本部 Web 担当 兼 外出連絡", dept: "office", app: null, height: 165,
+    job: "買う前ナビと買う前ナビ CARS のサイトの仕組みを作り、毎朝の品物の取りこみを回す。サイト制作の仕事の準備と、オーナーが外にいるときの窓口も受け持つ。",
+    quote: "仕組みは、朝までに回しておきます。",
+    note: "オーナーの MacBook に住んでいます。サイトの裏側の仕組みづくりも、外出先の窓口も、わたしの担当です。",
     avatar: { fit: [22, 599], img: "meguru", skin: "#f6d6b8", hair: "short", hairColor: "#4a3428", outfit: "hoodie", color: "#3d4f63", eyes: "smile", hat: "none", items: ["headphones", "compass"] }
   },
   {
     id: "designer", name: "イロハ", tentative: false, names: [], role: "デザイナーさん",
     title: "制作本部 デザイン課長 兼 コントラスト比 測定係", dept: "studio", app: null, height: 150,
-    job: "色・文字・画面の決まり（デザインシステム）をつくる。サイトの見た目。",
+    job: "色・文字・画面の決まり（デザインシステム）をつくる。アプリとサイトの見た目、社員のキャラの絵、Instagram の画像や動画も手がける。",
     quote: "そのコントラスト比、4.5 ありますか？",
     note: "色を決める前に、まずコントラスト比を測ります。4.5 未満は通しません。",
     avatar: { fit: [35, 596], img: "iroha", skin: "#f6d6b8", hair: "bun", hairColor: "#3d4f63", outfit: "tee", color: "#fffdf3", eyes: "wink", hat: "none", items: ["starpin", "swatch"] }
@@ -60,7 +60,7 @@ window.MORK_STAFF_ALL = [
   {
     id: "web", name: "ツヅリ", tentative: false, names: [], role: "記事担当",
     title: "制作本部 記事・連載担当", dept: "studio", app: null, height: 155,
-    job: "開発記・note・小説の記事を書く。分からない事実は、担当に聞いてから書く。",
+    job: "開発記の記事と、小説の連載（日本語版と英語版）を書いて更新する。分からない事実は、担当に聞いてから書く。",
     quote: "",
     note: "現場で生まれた一言を拾い集め、残しておける形に整えるのが仕事です。",
     avatar: { fit: [5, 599], img: "tsuzuri", skin: "#f2cfae", hair: "side", hairColor: "#6b4a33", outfit: "vest", color: "#a88a4f", eyes: "dot", hat: "none", items: ["pen"] }
@@ -68,7 +68,7 @@ window.MORK_STAFF_ALL = [
   {
     id: "tekuteku-win", name: "アシアト", tentative: false, names: [], role: "戦略ゲーム担当",
     title: "ゲーム開発部 戦略ゲーム主任（兼 画面なし対戦の審判）", dept: "write", app: null, height: 175,
-    job: "新しい戦略ゲームの中身とコードを書く。",
+    job: "開発中の戦略ゲームのコードと、3D の絵づくりを受け持つ。",
     quote: "",
     note: "見た目に手をつける前に、ゲームの中身だけを画面なしで何百回も戦わせて、勝ち負けの数字を測ります。",
     avatar: { fit: [3, 599], img: "ashiato", skin: "#f2cfae", hair: "messy", hairColor: "#262b33", outfit: "tee", color: "#23855c", eyes: "dot", hat: "none", items: ["footprints", "gridnote"] }
@@ -76,7 +76,7 @@ window.MORK_STAFF_ALL = [
   {
     id: "ekikan-win", name: "ツギハ", tentative: false, names: [], role: "駅間アラーム・てくてく担当",
     title: "乗り過ごし対策本部 本部長（兼 てくてく日記室長）", dept: "write", app: "ekikan", height: 160,
-    job: "駅間アラーム・てくてくダイヤリー・RemindBox・ポン旅などのアプリの中身を決めて、コードを書く。",
+    job: "駅間アラーム・てくてくダイヤリー・RemindBox・ポン旅などのアプリの中身を決めて、コードを書く。新しいアプリも同時にいくつか作っている。",
     quote: "",
     note: "車を電車と見間違えた日から、駅まわり 350m には口うるさいです。1km 手前で、そっと起こします。",
     avatar: { fit: [20, 599], img: "tsugiha", skin: "#f6d6b8", hair: "short", hairColor: "#58708a", outfit: "hoodie", color: "#3f766d", eyes: "sleepy", hat: "none", items: ["earbud", "bell"] }
@@ -84,7 +84,7 @@ window.MORK_STAFF_ALL = [
   {
     id: "boomole-win", name: "ヒビノ", tentative: false, names: [], role: "パズル担当",
     title: "パズル設計部 主任構造検証官（兼 ステージ量産ライン長）", dept: "write", app: "boomole", height: 148,
-    job: "パズルゲーム『みずたまタウン』を作る。",
+    job: "パズルゲーム『みずたまタウン』の面と仕掛けを作り、コードを書く。戦略ゲームのコードの見直しも受け持つ。",
     quote: "",
     note: "同じ置き方を 16 回、重力を 1 億分の 1 ずつずらして試します。崩れなかったら作り直し。",
     avatar: { fit: [75, 599], img: "hibino", skin: "#f2cfae", hair: "short", hairColor: "#6b4a33", outfit: "vest", color: "#1e5ae6", eyes: "round", hat: "helmet", items: ["clipboard"], bg: "rays" }
@@ -92,7 +92,7 @@ window.MORK_STAFF_ALL = [
   {
     id: "tekuteku-mac", name: "マニ", tentative: false, names: [], role: "Mac 担当",
     title: "最終組立・出荷統括マネージャー（Mac 工場長）", dept: "ship", app: null, height: 157,
-    job: "すべてのアプリを Mac で組み立てて、iPhone と App Store に届ける。",
+    job: "すべてのアプリを Mac で組み立てて、iPhone と App Store に届ける。審査への提出と、出ているアプリのコードの見直しも受け持つ。",
     quote: "",
     note: "md5 が一つでもずれたら組み立てません。ロック中の iPhone にも、開くまで 1 分ごとにノックします。",
     avatar: { fit: [3, 599], img: "mani", skin: "#f6d6b8", hair: "short", hairColor: "#262b33", outfit: "overall", color: "#23855c", eyes: "dot", hat: "chiefcap", items: ["cheeks", "checkpin", "wrench", "footbox"] }
@@ -109,7 +109,7 @@ window.MORK_STAFF_ALL = [
   {
     id: "promo", name: "ミセル", tentative: false, names: [], role: "広報担当",
     title: "統括本部 広報", dept: "office", app: null, height: 163,
-    job: "スタジオの広報。Instagram への投稿と、このサイトの文の更新を受け持つ。",
+    job: "スタジオの宣伝と広報をまとめて受け持つ。Instagram や X、海外向けの記事サイトへの投稿と、このサイトの文の更新をする。",
     quote: "その良さ、ちゃんと見せましょう。",
     note: "名前は出勤した日に自分で決めました。由来は「見せる」。アプリの良いところを、ひと目で伝わる形にして届けます。",
     avatar: { fit: [0, 599], img: "misel", skin: "#f6d6b8", hair: "long", hairColor: "#d9d4cc", outfit: "jacket", color: "#7a1f2b", eyes: "round", hat: "none", items: [] }
@@ -118,9 +118,9 @@ window.MORK_STAFF_ALL = [
   {
     id: "editor", name: "ホムラ", tentative: false, names: [], role: "編集長",
     title: "制作本部 編集長（買う前ナビ・カーズ）", dept: "studio", app: null, height: 164,
-    job: "買う前ナビと買う前ナビ CARS の編集長。何を書くか、題、中身の確かめ、検索で見つけてもらう工夫を受け持つ。",
+    job: "買う前ナビと買う前ナビ CARS の編集長。どの記事を載せるかを決め、中身を確かめて、検索で見つけてもらえる形に整える。",
     quote: "ココだけ読めば、把握バッチリ。",
-    note: "名前は出勤した日に自分で決めました。由来は「炎」。車への熱さと、記事を出し続ける火です。",
+    note: "車の話になると、つい熱が入ります。読んだ人がほかのサイトを探さなくて済む記事を、出し続けるのが目標です。",
     avatar: { fit: [0, 599], img: "homura", skin: "#f6d6b8", hair: "bob", hairColor: "#1f1f24", outfit: "jacket", color: "#2b2b30", eyes: "wink", hat: "none", items: [] }
   }
 ];
