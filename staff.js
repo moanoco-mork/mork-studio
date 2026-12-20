@@ -113,6 +113,15 @@ window.MORK_STAFF_ALL = [
     quote: "その良さ、ちゃんと見せましょう。",
     note: "名前は出勤した日に自分で決めました。由来は「見せる」。アプリの良いところを、ひと目で伝わる形にして届けます。",
     avatar: { fit: [3, 600], img: "misel", skin: "#f6d6b8", hair: "long", hairColor: "#d9d4cc", outfit: "jacket", color: "#7a1f2b", eyes: "round", hat: "none", items: [] }
+  },
+  /* 12/20 モリオ「ホムラをサイトに載せて」：買う前ナビとカーズの編集長。トップの「顔5人」を変えないよう最後に置く */
+  {
+    id: "editor", name: "ホムラ", tentative: false, names: [], role: "編集長",
+    title: "制作本部 編集長（買う前ナビ・カーズ）", dept: "studio", app: null, height: 164,
+    job: "買う前ナビと買う前ナビ CARS の編集長。何を書くか、題、中身の確かめ、検索で見つけてもらう工夫を受け持つ。",
+    quote: "ココだけ読めば、把握バッチリ。",
+    note: "名前は出勤した日に自分で決めました。由来は「炎」。車への熱さと、記事を出し続ける火です。",
+    avatar: { fit: [1, 599], img: "homura", skin: "#f6d6b8", hair: "bob", hairColor: "#1f1f24", outfit: "jacket", color: "#2b2b30", eyes: "wink", hat: "none", items: [] }
   }
 ];
 window.MORK_STAFF = window.MORK_STAFF_ALL.filter(function (p) { return !p.hidden; });
