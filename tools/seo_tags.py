@@ -28,7 +28,10 @@ PRIV = {"ja": "{}のプライバシーポリシー。アプリが使う情報と
         "pt-BR": "Política de privacidade de {}: quais informações o app usa e como são tratadas.",
         "ms": "Dasar privasi {}: maklumat yang digunakan oleh app dan cara ia dikendalikan.",
         "nb": "Personvernerklæring for {}: hvilke opplysninger appen bruker, og hvordan de behandles."}
-DESC = {"pontabi/terms/index.html": "iPhone アプリ「ポン旅」の利用規約です。Terms of Service for Pontabi.",
+DESC = {"pontabi-us/index.html": "Support for Stampmates: Travel Stamp Map, an iPhone app that collects stamps at temples, castles and sights you visit.",
+        "pontabi/open-data/index.html": "iPhone アプリ「ポン旅」がスタンプの範囲に使う、OpenStreetMap の敷地の形のデータ（ODbL）を公開しています。",
+        "railnap/open-data/index.html": "Open station data bundled in Railnap, published under the Open Database License (ODbL).",
+        "pontabi/terms/index.html": "iPhone アプリ「ポン旅」の利用規約です。Terms of Service for Pontabi.",
         "pontabi/open-data/index.html": "ポン旅が使っている、寺社・城・施設などの敷地の形のデータです。OpenStreetMap をもとに、ODbL で公開しています。",
         "railnap/open-data/index.html": "Open station data used by the Railnap app, derived from SNCF Voyageurs open data and published under the ODbL."}
 JA_NAME = {}
