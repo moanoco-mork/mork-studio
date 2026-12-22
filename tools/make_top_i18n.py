@@ -21,7 +21,7 @@ T = {
  "MORK STUDIO は、モルクと AI のチームがアプリをつくる小さなスタジオです。": {
   "en": "MORK STUDIO is a small studio where Mork and a team of AI staff make apps.", "ko": "MORK STUDIO는 모르크와 AI 팀이 앱을 만드는 작은 스튜디오입니다.", "zh-Hant": "MORK STUDIO 是由 Mork 與 AI 團隊一起製作 App 的小工作室。",
   "de": "MORK STUDIO ist ein kleines Studio, in dem Mork mit einem KI-Team Apps entwickelt.", "es": "MORK STUDIO es un pequeño estudio donde Mork y un equipo de IA crean apps.", "fr": "MORK STUDIO est un petit studio où Mork crée des apps avec une équipe d’IA.", "it": "MORK STUDIO è un piccolo studio dove Mork crea app con un team di IA."},
- '>アプリ</a><a href="#whatsnew">What\'s new</a><a href="team/">スタッフ</a><a href="https://mork-studio.hatenablog.com/">開発記</a>': {
+ '>アプリ</a><a href="#whatsnew">What\'s new</a><a href="team/">スタッフ</a><a href="https://note.com/mork_studio">開発記</a>': {
   "en": '>Apps</a><a href="#whatsnew">What\'s new</a><a href="../team/">Team</a><a href="https://medium.com/@moanoco">Blog</a>',
   "ko": '>앱</a><a href="#whatsnew">What\'s new</a><a href="../team/">스태프</a><a href="https://medium.com/@moanoco">블로그</a>',
   "zh-Hant": '>App</a><a href="#whatsnew">What\'s new</a><a href="../team/">團隊</a><a href="https://medium.com/@moanoco">部落格</a>',
@@ -63,7 +63,7 @@ T = {
  "モルクが、AI のチームとアプリをつくる毎日を書いています。うまくいったことも、失敗も。": {
   "en": "Mork writes about making apps with an AI team every day — the wins and the mistakes.", "ko": "모르크가 AI 팀과 앱을 만드는 매일을 씁니다. 잘된 일도, 실패도.", "zh-Hant": "Mork 記錄每天和 AI 團隊製作 App 的日常，成功和失敗都寫。",
   "de": "Mork schreibt über den Alltag beim App-Bauen mit einem KI-Team – Erfolge und Fehler.", "es": "Mork escribe sobre crear apps con un equipo de IA cada día: los aciertos y los errores.", "fr": "Mork raconte le quotidien de la création d’apps avec une équipe d’IA — réussites et erreurs.", "it": "Mork racconta ogni giorno come crea app con un team di IA: successi ed errori."},
- '<span>ブログ（はてなブログ）</span><a href="https://mork-studio.hatenablog.com/">MORK STUDIO 開発記 →</a><span>note</span><a href="https://note.com/mork_studio">MORK STUDIO の note →</a><span>X（旧 Twitter）</span><a href="https://x.com/mork_studio">@mork_studio →</a>': {
+ '<span>note</span><a href="https://note.com/mork_studio">MORK STUDIO 開発記（note）→</a><span>X（旧 Twitter）</span><a href="https://x.com/mork_studio">@mork_studio →</a>': {
   l: '<span>Medium (English)</span><a href="https://medium.com/@moanoco">MORK STUDIO on Medium →</a><span>X (English)</span><a href="https://x.com/mork_studio_en">@mork_studio_en →</a><span>note (Japanese)</span><a href="https://note.com/mork_studio">MORK STUDIO on note →</a>' for l in LANGS},
  '<div>X：<a href="https://x.com/mork_studio">@mork_studio</a>　note：<a href="https://note.com/mork_studio">mork_studio</a></div>': {
   l: '<div>X: <a href="https://x.com/mork_studio_en">@mork_studio_en</a>　Medium: <a href="https://medium.com/@moanoco">@moanoco</a></div>' for l in LANGS},

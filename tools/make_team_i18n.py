@@ -166,7 +166,7 @@ def build(lang, ja, pr):
         ("<title>スタッフ紹介｜MORK STUDIO</title>", f"<title>{u['title']}</title>"),
         ('content="MORK STUDIO ではこんな人が働いています。"', f'content="{u["desc"]}"'),
         ('<a class="logo" href="../">', '<a class="logo" href="../../' + lang + '/">'),
-        ('<a href="../#apps">アプリ</a><a href="./">スタッフ</a><a href="https://mork-studio.hatenablog.com/">開発記</a>', f'<a href="../../{lang}/#apps"' + u["nav"]),
+        ('<a href="../#apps">アプリ</a><a href="./">スタッフ</a><a href="https://note.com/mork_studio">開発記</a>', f'<a href="../../{lang}/#apps"' + u["nav"]),
         ('<p class="crumb"><a href="../">ホーム</a> ＞ スタッフ紹介</p>', f'<p class="crumb"><a href="../../{lang}/">{u["home"]}</a> ＞ {u["page"]}</p>'),
         ("<h1>スタッフ紹介</h1>", f"<h1>{u['h1']}</h1>"),
         ("<p>MORK STUDIO では、こんな人たちが働いています。人間はオーナーの 1 名だけで、ほかは全員 AI です。年中無休、残業代は出ていません。</p>", f"<p>{u['lead']}</p>"),
