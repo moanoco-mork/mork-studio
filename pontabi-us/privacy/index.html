@@ -15,14 +15,14 @@
 <h2>1. The short version</h2>
 <ul>
 <li>We do not ask for or receive your name, email address, phone number or street address. Sign in with Apple is set up so that Apple does not give us your name or email.</li>
-<li>Your location, your photos and their location data, and your home location stay on your iPhone. We never send them to our servers.</li>
+<li>Your iPhone’s GPS location, your photo library and its location data, and your home location are never sent to our servers.</li>
 <li>What goes to our servers is what the online features need: your nickname, counts, the stamps and counties you back up, and anything you choose to post or share.</li>
 <li>Stampmates is for people aged 13 and older. Children under 13 cannot create an account (section 10).</li>
 <li>We do not sell your personal information for money (section 11).</li>
 </ul>
 
 <h2>2. Location</h2>
-<p>The App uses your iPhone’s location to stamp nearby spots, to fill in the county you are in, and (only when Auto-stamp is on and you allow “Always”) to stamp a spot when your iPhone reports that you stayed there for a while, even when the App is closed. Location is processed only on your iPhone and is never sent to us.</p>
+<p>The App uses your iPhone’s location to stamp nearby spots, to fill in the county you are in, and (only when Auto-stamp is on and you allow “Always”) to stamp a spot when your iPhone reports that you stayed there for a while, even when the App is closed. Your GPS location is never sent to us.</p>
 <p>If you set a home location, it is saved only on your iPhone. You can mark “everyday places” (such as your commute) so they are not auto-stamped; these are also saved only on your iPhone.</p>
 <p>Maps and place search use Apple’s map service (MapKit). When you open a route in Google Maps, the starting point (your home or your current location) and the spots on the route are passed to Google. When you open a route in Apple Maps, they are passed to Apple. Their own privacy policies apply.</p>
 
@@ -56,6 +56,7 @@
 <ul>
 <li>a random ID made by the App and a secret token (separate from the ranking ID);</li>
 <li>the group’s name and icon (if the leader chooses a photo, that photo), and the nickname you use in the group;</li>
+<li>when you join a group or ask to join one, whether you have Stampmates Plus;</li>
 <li>the counties you have visited and the date you first visited each one (for users without Stampmates Plus, the group map shows only the past year);</li>
 <li>posts in “Friends’ Activity”: preset messages, text you write, and up to one photo per post. When you post “I’m back”, you can choose to add the state you visited. “Go on a Trip” does not send where you are going;</li>
 <li>trip plans you choose to show to the group: the plan’s name, county, spots and their order, and, if set, the start date and number of nights. Only members of the group can see them;</li>
@@ -85,7 +86,13 @@
 <h3>5-5. Push notifications</h3>
 <p>If you allow notifications, the App sends your device’s push token to our server, linked to your account, together with which kinds of notifications you want (likes, replies, follows, join requests, questions, group invites, group posts). Notifications are delivered through Apple Push Notification service, and can include another user’s nickname and the start of their post. You can turn each kind off in the App, or turn off notifications in iPhone Settings. Tokens are deleted when you delete your account.</p>
 
-<h3>5-6. Moderation and server logs</h3>
+<h3>5-6. Daily usage count</h3>
+<p>To count how many people use the App, once a day when you open it, the App sends a random ID made by the App, whether you have Stampmates Plus and which plan, and your state card count and theme. This is not linked to your account, nickname or location, and is deleted after 400 days.</p>
+
+<h3>5-7. Spot descriptions</h3>
+<p>When you open the description of a spot, the App sends that spot’s ID to our server to get the text.</p>
+
+<h3>5-8. Moderation and server logs</h3>
 <p>We review reported nicknames, profiles, posts, replies, trips and groups. Content may be hidden automatically after several reports and before our review (see the <a href="../terms/">Terms of Service</a>). Reports about profiles, notes, replies and public trips stop counting after 30 days and are then removed.</p>
 <p>To prevent abuse, the server limits how often each network address can make requests. Like any server, Cloudflare may keep short-term technical logs of requests (such as IP address and time). We use these only for security and abuse prevention.</p>
 
@@ -94,17 +101,18 @@
 <p>When you choose Instagram or TikTok, the App saves the video, copies the caption to the clipboard, and opens that app (for TikTok, using TikTok’s sharing kit). The App never posts by itself; you decide whether to post inside that app. We do not receive any information about your Instagram or TikTok account. Meta’s and TikTok’s privacy policies apply to what you share there.</p>
 
 <h2>7. Ads</h2>
-<p>If you do not have Stampmates Plus, the App shows a banner ad from Google AdMob. To show ads, AdMob’s software collects information from your device, such as your IP address, device type, operating system and app information, and how you interact with the ads. The App does not ask for permission to track you (App Tracking Transparency) and does not give AdMob access to your advertising identifier (IDFA). We never pass your location, the places you visited, or your photos to AdMob.</p>
+<p>If you do not have Stampmates Plus, the App shows a banner ad from Google AdMob. To show ads, AdMob’s software collects information from your device, such as your IP address, device type, operating system and app information, and how you interact with the ads. The App does not ask for permission to track you (App Tracking Transparency) and does not give AdMob access to your advertising identifier (IDFA). We never pass the places you visited or your photos to AdMob. If you allow location access, AdMob’s software may also collect your approximate location in versions before 1.2.1. Version 1.2.1 and later turn this off. In any version, AdMob may estimate your general location from your IP address.</p>
 <p>Where the law requires it (for example, in the European Economic Area, the UK and Switzerland), a consent form from Google is shown before ads are loaded. Google’s handling of this information is described in Google’s Privacy Policy (<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>) and at <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a>.</p>
 
 <h2>8. App usage counts (Firebase)</h2>
-<p>To learn how many people install and use the App, for example after seeing an ad for the App, we use Google Firebase (Google Analytics). It receives that the App was opened for the first time, the days and number of times it is used, the App and iOS versions, the device model, general region, and an app-instance ID created by Firebase. It does not receive your name, email, location, visited places, stamps, photos, plans or nickname. It does not use the advertising identifier (IDFA), and the App does not ask for permission to track you. See Google’s Privacy Policy (<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>).</p>
+<p>To learn how many people install and use the App, for example after seeing an ad for the App, we use Google Firebase (Google Analytics). It receives that the App was opened for the first time, the days and number of times it is used, the App and iOS versions, the device model, general region, and an app-instance ID created by Firebase. It also receives that you made a trip video and which share or post button you tapped (not the video itself), and records of in-app purchases (product ID, name and price). It does not receive your name, email, your iPhone’s GPS location, visited places, stamps, photos, plans or nickname. It does not use the advertising identifier (IDFA), and the App does not ask for permission to track you. See Google’s Privacy Policy (<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>).</p>
 
 <h2>9. Who receives information</h2>
 <p>Besides the ads, analytics, map and social media services above, we use these service providers, who process information on our behalf and not for their own purposes:</p>
 <ul>
 <li><strong>Cloudflare</strong> (Workers, D1 database, R2 storage and Workers AI): runs our server, stores the data in section 4 and 5, and checks photos.</li>
 <li><strong>Apple</strong>: Sign in with Apple, push notifications, in-app purchases, and maps.</li>
+<li><strong>Slack</strong>: when someone submits a report, we use Slack to alert our team. The alert contains the type of report, the ID of the reported content or user, the reason, the time, and whether the content was hidden. It does not include what users wrote, nicknames, or who submitted the report.</li>
 <li><strong>GitHub</strong> (GitHub Pages): hosts our website, mork-studio.net. When the App opens, it reads a small file from our website to check whether an update is needed. No personal information is sent, but as with any website request the host may log your IP address.</li>
 </ul>
 <p>We may also disclose information if required by law, or to protect the safety of users or others. We are based in Japan, and our service providers may process information in the United States and other countries.</p>
@@ -126,12 +134,12 @@
 <tr><td>Identifiers</td><td>Random IDs made by the App, the one-way form of your Apple user ID, push token, IP address (in logs and to ad and analytics providers), Firebase app-instance ID</td><td>Cloudflare, Apple, Google</td></tr>
 <tr><td>Things you post</td><td>Nickname, icon and photos, notes, replies, group posts, intro texts, join requests</td><td>Cloudflare; shown to other users</td></tr>
 <tr><td>Activity in the App</td><td>Backed-up stamps and visited counties, public trips, counts, likes, follows, blocks, reports, dates of use, ad interactions</td><td>Cloudflare, Google</td></tr>
-<tr><td>Coarse location you share</td><td>Counties and states in your backup, public trips and Friends Map; your home state if you show it</td><td>Cloudflare; shown to others where described above</td></tr>
-<tr><td>Purchases</td><td>Whether you have Stampmates Plus (handled by Apple)</td><td>Apple</td></tr>
+<tr><td>Location you share</td><td>Spots you stamped, with dates, in your backup and public trips; counties and states in your backup, public trips and Friends Map; your home state if you show it</td><td>Cloudflare; shown to others where described above</td></tr>
+<tr><td>Purchases</td><td>Whether you have Stampmates Plus and which plan; records of in-app purchases (payments are handled by Apple)</td><td>Apple, Cloudflare, Google</td></tr>
 </table>
-<p>We use this information only to provide the App’s features, keep it safe, show ads, and understand how many people use it. We do not collect precise location (your GPS location stays on your iPhone), and we do not use sensitive personal information to infer characteristics about you.</p>
+<p>We use this information only to provide the App’s features, keep it safe, show ads, and understand how many people use it. We never receive your iPhone’s GPS location. If you back up or share stamps, we receive which spots you visited and when, which can show precise places you have been. We do not use sensitive personal information to infer characteristics about you.</p>
 <h3 id="choices">Selling and sharing</h3>
-<p>We do not sell personal information for money. We do not knowingly sell or share the personal information of anyone under 16. Some state laws may treat the information that Google AdMob collects to show ads (section 7) as “sharing” for cross-context behavioral advertising. Subscribing to Stampmates Plus turns off ads, so no information is collected for ads. You can opt out at any time: in the App, open Settings and tap “Your Privacy Choices”. Where it is available, this opens Google’s privacy form, where you can choose not to have your information sold or shared for ads. If you prefer, email us and we will help. Subscribing to Stampmates Plus also turns off ads.</p>
+<p>We do not sell personal information for money. We do not knowingly sell or share the personal information of anyone under 16. Some state laws may treat the information that Google AdMob collects to show ads (section 7) as “sharing” for cross-context behavioral advertising. Subscribing to Stampmates Plus turns off ads. Starting with version 1.2.1, the App also does not start Google’s ad software when you open the App with Plus active. In earlier versions, that software may start and send device information to Google even though no ads are shown. You can opt out at any time: in the App, open Settings and tap “Your Privacy Choices”. Where it is available, this opens Google’s privacy form, where you can choose not to have your information sold or shared for ads. If you prefer, email us and we will help. Subscribing to Stampmates Plus also turns off ads.</p>
 <h3>Your rights</h3>
 <ul>
 <li><strong>Know and access:</strong> ask what personal information we have about you and get a copy.</li>
@@ -148,7 +156,7 @@
 <li><strong>Account and backup:</strong> kept until you delete your account (Settings → Delete Account). Deleting your account deletes your account, backup, profile, public trips, notes, replies, likes, follows, blocks, invites, profile photo and push tokens from our server.</li>
 <li><strong>Rankings:</strong> kept while you take part. Turning off “Join Rankings” deletes your ranking data (dates of use are handled as in section 5-1). Deleting your account does not turn rankings off, so please turn them off first if you want this data removed.</li>
 <li><strong>Friends Map:</strong> kept while you are in the group. When you leave, your counties, posts, photos and shared plans are deleted. When the last member leaves, or the leader disbands the group, all group data is deleted. Each group keeps only its newest 200 posts, and post photos are deleted after 60 days. Deleting your account does not remove you from your group, so please leave the group first if you want this data removed.</li>
-<li><strong>Reports and abuse-prevention counters:</strong> as described in sections 5-2 and 5-6; daily request counters are deleted after 7 days.</li>
+<li><strong>Reports and abuse-prevention counters:</strong> as described in sections 5-2 and 5-8; daily request counters are deleted after 7 days.</li>
 </ul>
 <p>If you cannot delete something in the App, contact us (section 15).</p>
 
@@ -160,5 +168,5 @@
 
 <h2>15. Contact</h2>
 <p>Operator: MORK STUDIO<br>Email: <a href="mailto:support@mork-studio.net">support@mork-studio.net</a></p>
-<p>Effective: December 20, 2026</p>
+<p>Effective: December 20, 2026<br>Updated: December 23, 2026 (added the daily usage count, and more detail about location, ads, analytics and purchases)</p>
 </main></body></html>
