@@ -63,6 +63,13 @@
    "color": "#1f3766",
    "lang": "ja",
    "appId": "6843644757"
+  },
+  "pontabi-us": {
+   "name": "Stampmates: Travel Stamp Map",
+   "icon": "assets/pontabi-icon.png",
+   "color": "#1f3766",
+   "lang": "en",
+   "appId": "6848287830"
   }
  },
  "items": [
@@ -805,6 +812,19 @@
     "細かい不具合を直しました"
    ],
    "en": [],
+   "auto": true
+  },
+  {
+   "app": "pontabi-us",
+   "version": "1.1.1",
+   "date": "2026-12-23",
+   "ja": [],
+   "en": [
+    "While your trip video is being made, Thunk plays the drum and shows how far along it is",
+    "Rankings now show up faster",
+    "Fixed text being cut off at the top of the map when the text size is set to Extra Large",
+    "Bug fixes"
+   ],
    "auto": true
   }
  ]
