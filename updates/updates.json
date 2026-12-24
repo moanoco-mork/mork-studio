@@ -874,6 +874,33 @@
     "Bug fixes."
    ],
    "auto": true
+  },
+  {
+   "app": "pontabi",
+   "version": "2.3.3",
+   "date": "2026-12-24",
+   "ja": [
+    "「2026年のまとめ動画」に、写真を60枚まで入れられるようになりました。選んだ分だけ長くなり、いちばん長くて90秒ほどです",
+    "「おまかせで選ぶ」を押すと、どの月からも同じくらい写真を選びます",
+    "2025年以前のまとめ動画も、スタンプがあれば作れます",
+    "アプリを開いた時に、ランキングやお知らせが新しくならないことがある不具合を直しました"
+   ],
+   "en": [],
+   "auto": true
+  },
+  {
+   "app": "pontabi-us",
+   "version": "1.2.2",
+   "date": "2026-12-24",
+   "ja": [],
+   "en": [
+    "Your year-in-review video now fits up to 60 photos. The more you pick, the longer it gets, up to about 90 seconds.",
+    "Tap \"Pick for Me\" to choose photos evenly from every month.",
+    "You can also make videos for past years.",
+    "Ads no longer use your iPhone's location.",
+    "Fixed the time overlapping the ribbon on some stamps in Trip Summary."
+   ],
+   "auto": true
   }
  ]
 }
