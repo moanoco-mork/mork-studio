@@ -954,6 +954,27 @@
     "You can now send your trip videos straight to TikTok. Make a video of your trip and tap the TikTok button."
    ],
    "auto": true
+  },
+  {
+   "app": "remindbox",
+   "version": "1.3.4",
+   "date": "2026-12-25",
+   "ja": [
+    "iCloud から届いた備忘も、この iPhone でお知らせするようにしました",
+    "購入の確認と、細かい所を直しました"
+   ],
+   "en": [],
+   "auto": true
+  },
+  {
+   "app": "pontabi-us",
+   "version": "1.2.4",
+   "date": "2026-12-25",
+   "ja": [],
+   "en": [
+    "Fixed an issue where Plus sometimes didn't turn on right after purchase."
+   ],
+   "auto": true
   }
  ]
 }
