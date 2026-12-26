@@ -261,7 +261,7 @@ footer ul{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-wrap:wrap;g
 <button class="btn primary" id="cf-send">送信する</button><p class="say" id="cf-say" role="status" aria-live="polite"></p></form></section>
 <script>(function(){var f=document.getElementById('cf'),say=document.getElementById('cf-say'),b=document.getElementById('cf-send'),id=null,token='',on=false,MAIL='support@mork-studio.net';
 /* 書き始めた時だけ、迷惑送信を防ぐ仕組み（Turnstile）を読み込む */
-window.cfReady=function(){id=turnstile.render('#cf-ts',{sitekey:'0x4AAAAAAGvos5kg5NMsGWfq',action:'app_contact',language:'ja',callback:function(t){token=t},'expired-callback':function(){token=''},'error-callback':function(){token=''}})};
+window.cfReady=function(){id=turnstile.render('#cf-ts',{sitekey:'0x4AAAAAAGvos5kg5NMsGWfq',action:'app_contact',theme:'light',language:'ja',callback:function(t){token=t},'expired-callback':function(){token=''},'error-callback':function(){token=''}})};
 f.addEventListener('focusin',function(){if(on)return;on=true;var s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?onload=cfReady&render=explicit';s.async=true;document.head.appendChild(s)});
 var M={name:'お名前を入れてください。',email:'メールアドレスを確かめてください。',app:'アプリを選んでください。',message:'内容を入れてください。'};
 function chk(k){var e=f.elements[k],ok=e.value.trim()&&(k!='email'||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.value.trim()));document.getElementById('e-'+k).textContent=ok?'':M[k];e.setAttribute('aria-invalid',!ok);return ok}
