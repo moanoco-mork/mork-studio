@@ -975,6 +975,31 @@
     "Fixed an issue where Plus sometimes didn't turn on right after purchase."
    ],
    "auto": true
+  },
+  {
+   "app": "pontabi",
+   "version": "2.3.5",
+   "date": "2026-12-27",
+   "ja": [
+    "「わたしの領地」と「なかまの地図」で、県制覇した県が、銀や金のふちで囲まれるようになりました",
+    "「わたしの領地」で、スタンプがある県がグレーで見えるようになりました",
+    "はじめの写真の読み込みの途中でアプリを閉じても、次に開いた時に、もう一度調べるようになりました",
+    "名前の長いスタンプで、日付が輪に重なるのを直しました",
+    "名勝にもなっているお寺・神社・お城のスタンプを、それぞれの絵にしました"
+   ],
+   "en": [],
+   "auto": true
+  },
+  {
+   "app": "pontabi-us",
+   "version": "1.2.5",
+   "date": "2026-12-27",
+   "ja": [],
+   "en": [
+    "Your stamp book is better protected: if part of the data can't be read, the rest of your stamps stay safe.",
+    "Rankings and group maps now move to a new iPhone more smoothly."
+   ],
+   "auto": true
   }
  ]
 }
