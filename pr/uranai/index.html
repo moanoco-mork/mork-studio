@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ポンの今日の運勢｜12星座占いと、九星気学のラッキー方位</title>
-<meta name="description" content="たぬきのポンが、12星座の今日の運勢をスタンプでポン。総合・恋愛・おでかけの3つと、九星気学の今日のラッキー方位が読めます。">
+<title>ポンの今日の運勢｜西洋占星術の12星座占いと、九星気学のラッキー方位</title>
+<meta name="description" content="たぬきのポンが、西洋占星術でみた12星座の今日の運勢をスタンプでポン。総合・恋愛・おでかけの3つと、九星気学の今日のラッキー方位が読めます。">
 <link rel="canonical" href="https://mork-studio.net/pr/uranai/">
 <link rel="icon" href="../../assets/favicon.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="MORK STUDIO"><meta property="og:title" content="ポンの今日の運勢"><meta property="og:description" content="12星座の総合・恋愛・おでかけと、九星気学のラッキー方位。毎日変わります。"><meta property="og:url" content="https://mork-studio.net/pr/uranai/"><meta property="og:image" content="https://mork-studio.net/pr/uranai/og.jpg"><meta name="twitter:card" content="summary_large_image">
@@ -16,7 +16,8 @@ body{margin:0;background:var(--night);color:var(--ink);font-family:"Zen Kaku Got
 .hero{display:grid;grid-template-columns:1fr 132px;align-items:end;color:#fff;margin-top:6px}
 .hero img{width:132px;height:160px;object-fit:contain;object-position:bottom;display:block;margin-bottom:-10px}
 h1{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:31px;line-height:1.3;margin:0 0 6px}
-.date{margin:0 0 22px;color:var(--gold);font-weight:900}
+.kind{margin:0;font-weight:900;font-size:17px;line-height:1.5}
+.date{margin:0 0 18px;color:var(--gold);font-weight:900}
 .book{background:var(--paper);border-radius:20px;padding:20px 16px;position:relative}
 .ask{margin:0 0 12px;font-weight:900;font-size:18px}
 .signs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 8px}
@@ -47,6 +48,7 @@ h3{font-size:16px;font-weight:900;color:var(--red);margin:20px 0 2px}
 .rk{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 14px;grid-auto-flow:column;grid-template-rows:repeat(6,auto);font-size:15px}
 .rk b{display:inline-block;width:2.9em;color:var(--red)}
 footer{color:#d6deec;font-size:13px;padding:20px 0 40px;line-height:1.8}footer a{color:#fff}
+.deep{display:block;margin-top:20px;padding:12px 16px;border-radius:16px;background:var(--gold);color:var(--ink);text-decoration:none;line-height:1.5}.deep b{display:block;font-size:17px}.deep b::after{content:" →"}.deep span{font-size:14px}
 [hidden]{display:none!important}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 18px}
 .tabs button{font:inherit;font-weight:900;font-size:16px;padding:9px 4px;border:2px solid var(--night);border-radius:99px;background:none;color:var(--night);cursor:pointer}
@@ -59,11 +61,12 @@ footer{color:#d6deec;font-size:13px;padding:20px 0 40px;line-height:1.8}footer a
 </head><body>
 <div class="w">
 <div class="top"><a href="https://mork-studio.net/">MORK STUDIO</a></div>
-<div class="hero"><div><h1>ポンの<br>今日の運勢</h1><p class="date" id="date"></p></div><img src="pon.png" alt="月と星の笠をかぶった、たぬきのポン"></div>
+<div class="hero"><div><h1>ポンの<br>今日の運勢</h1><p class="kind" id="kind">西洋占星術</p><p class="date" id="date"></p></div><img src="pon.png" alt="月と星の笠をかぶった、たぬきのポン"></div>
 <main class="book">
 <div class="tabs"><button type="button" id="tabS" aria-pressed="true">12星座占い</button><button type="button" id="tabK" aria-pressed="false">ラッキー方位</button></div>
 <div id="mS">
-<section id="pick"><p class="moon" id="moon"></p><p class="ask">あなたの星座は？</p><div class="signs" id="signs"></div></section>
+<section id="pick"><p class="moon" id="moon"></p><p class="ask">あなたの星座は？</p><div class="signs" id="signs"></div><a class="deep" data-place="pick" href="honkaku/"><b>生年月日で、もっと詳しく占う</b><span>性格・今日・今月・1年・相性がわかる「ポンの本格占い」</span></a>
+</section>
 <section id="none" hidden><p class="ask">今日の運勢は、準備中です。</p><p class="t">ポンがスタンプを用意しています。また見に来てください。</p></section>
 <section id="res" hidden tabindex="-1">
 <div class="head"><div class="rank"><span id="rk"></span></div><div><h2 id="nm"></h2><p class="th" id="th"></p></div></div>
@@ -73,6 +76,7 @@ footer{color:#d6deec;font-size:13px;padding:20px 0 40px;line-height:1.8}footer a
 <div class="ad"><p class="pr">広告・MORK STUDIO のアプリ</p>
 <div class="row"><img src="icon_pontabi.jpg" alt=""><div><b>行った先で、スタンプをポン。</b><span>旅のスタンプ帳アプリ「ポン旅」。iPhone で無料。</span></div></div>
 <a class="get" data-app="pontabi" data-place="odekake" href="https://apps.apple.com/jp/app/apple-store/id6843644757?pt=129773337&amp;ct=uranai&amp;mt=8">App Store で見る</a></div>
+<a class="deep" data-place="seiza" href="honkaku/"><b>生年月日で、もっと詳しく占う</b><span>性格・今日・今月・1年・相性がわかる「ポンの本格占い」</span></a>
 <div class="btns"><button class="main" id="share">結果を友だちに送る</button><button id="back">ほかの星座を見る</button></div>
 <h3>今日の順位</h3><ol class="rk" id="list"></ol>
 <div class="ad" id="ad2"><p class="pr">広告・MORK STUDIO のアプリ</p><div id="ad2in"></div></div>
@@ -85,6 +89,7 @@ footer{color:#d6deec;font-size:13px;padding:20px 0 40px;line-height:1.8}footer a
 <h3 id="kh"></h3><p class="t" id="kt"></p>
 <div class="ad"><p class="pr">広告・MORK STUDIO のアプリ</p><div class="row"><img src="icon_pontabi.jpg" alt=""><div><b>その方角の町で、スタンプをポン。</b><span>旅のスタンプ帳アプリ「ポン旅」。iPhone で無料。</span></div></div>
 <a class="get" data-app="pontabi" data-place="houi" href="https://apps.apple.com/jp/app/apple-store/id6843644757?pt=129773337&amp;ct=uranai_houi&amp;mt=8">App Store で見る</a></div>
+<a class="deep" data-place="houi" href="honkaku/"><b>生年月日で、もっと詳しく占う</b><span>性格・今日・今月・1年・相性がわかる「ポンの本格占い」</span></a>
 <div class="btns"><button type="button" class="main" id="kshare">結果を友だちに送る</button><button type="button" id="kback">ほかの年で見る</button></div></section>
 <details class="why"><summary>どうやって占っているの？</summary><p>九星気学をもとにしています。生まれた年で決まるあなたの星と、相性のよい星が今日いる方角をお知らせします。方角は、家から見た向きです。日ごとの決め方は、流派によって違います。</p></details>
 </div>
@@ -127,7 +132,7 @@ function show(i){cur=i;const r=T[i];try{localStorage.setItem('uranai_sign',i)}ca
  $('ad2in').innerHTML=(a.video?`<video src="${a.video}" poster="${a.poster}" controls muted playsinline preload="none"></video>`:'')+`<div class="row"><img src="${a.icon}" alt=""><div><b>${a.h}</b><span>${a.s}</span></div></div><a class="get" data-app="${a.app}" data-place="end" href="${a.u}">App Store で見る</a>`;
  $('pick').hidden=true;$('res').hidden=false;document.querySelector('.hero img').src='pon_stamp.png';$('res').classList.remove('go');void $('res').offsetWidth;$('res').classList.add('go');scrollTo(0,0);$('res').focus({preventScroll:true});ev('uranai_run',{sign:S[i][0]})}
 $('back').onclick=()=>{document.querySelector('.hero img').src='pon.png';$('res').hidden=true;$('pick').hidden=false;scrollTo(0,0)};
-document.addEventListener('click',e=>{const a=e.target.closest('.get');if(a)ev('uranai_banner_click',{app:a.dataset.app,place:a.dataset.place})});
+document.addEventListener('click',e=>{const a=e.target.closest('.get');if(a)ev('uranai_banner_click',{app:a.dataset.app,place:a.dataset.place});const b=e.target.closest('.deep');if(b)ev('uranai_to_honkaku',{place:b.dataset.place})});
 document.addEventListener('play',e=>ev('uranai_video_play',{app:'pontabi_video'}),true);
 $('share').onclick=async()=>{const text=`今日の${S[cur][0]}は${T[cur][0]}位でした。ポンの今日の運勢`,url='https://mork-studio.net/pr/uranai/?utm_source=share&utm_medium=social&utm_campaign=uranai';ev('uranai_share',{sign:S[cur][0]});
  try{if(navigator.share)await navigator.share({text,url});else{await navigator.clipboard.writeText(text+' '+url);$('share').textContent='コピーしました'}}catch(e){}};
@@ -155,7 +160,7 @@ $('kf').onsubmit=e=>{e.preventDefault();const y=+$('yr').value;if(!y||!KD){$('yr
 $('kback').onclick=()=>{$('kr').hidden=true;$('kf').hidden=false;document.querySelector('.hero img').src='pon.png'};
 const send=async(btn,text,url)=>{try{if(navigator.share)await navigator.share({text,url});else{await navigator.clipboard.writeText(text+' '+url);btn.textContent='コピーしました'}}catch(e){}};
 $('kshare').onclick=()=>{ev('uranai_share',{type:'houi'});send($('kshare'),`今日のラッキー方位は「${kb}」でした。ポンの今日の運勢`,'https://mork-studio.net/pr/uranai/?m=houi&utm_source=share&utm_medium=social&utm_campaign=uranai')};
-const mode=k=>{$('mS').hidden=k;$('whyS').hidden=k;$('mK').hidden=!k;$('tabS').setAttribute('aria-pressed',!k);$('tabK').setAttribute('aria-pressed',k)};
+const mode=k=>{$('kind').textContent=k?'九星気学':'西洋占星術';$('mS').hidden=k;$('whyS').hidden=k;$('mK').hidden=!k;$('tabS').setAttribute('aria-pressed',!k);$('tabK').setAttribute('aria-pressed',k)};
 $('tabS').onclick=()=>mode(false);$('tabK').onclick=()=>mode(true);
 if(new URLSearchParams(location.search).get('m')=='houi')mode(true);
 const b0=new URLSearchParams(location.search).get('b');if(!PROD&&KD&&b0){mode(true);kshow(+b0)}

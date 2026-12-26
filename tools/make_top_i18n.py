@@ -160,6 +160,8 @@ def build(lang, ja, promo):
         h = h.replace(src, tr[lang])
     # 12/9 お知らせ（プレスリリース）の区画は日本語のトップだけ
     h = re.sub(r"<!--news:start-->.*?<!--news:end-->", "", h, flags=re.S)
+    # 12/27 お問い合わせフォームは日本語のトップだけ
+    h = re.sub(r"<!--contact:start-->.*?<!--contact:end-->", "", h, flags=re.S)
     h = h.replace('<html lang="ja">', f'<html lang="{lang}">', 1)
     # パス：一つ下のフォルダから見る
     h = h.replace('<a class="logo" href="./">', '<a class="logo" href="./">')

@@ -246,6 +246,32 @@ footer ul{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-wrap:wrap;g
     </div>
   </a>
 
+  <!--contact:start--><style>.contact{border-top:2px solid var(--ink);padding:56px 0 48px}.contact form{max-width:640px;display:grid;gap:18px}.contact label{font-weight:900;display:block}.contact label small{font-weight:400;color:var(--muted)}
+.contact input,.contact select,.contact textarea{display:block;width:100%;font:inherit;font-weight:400;font-size:17px;padding:11px 12px;margin-top:4px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:inherit}.contact :focus-visible{outline:3px solid #2f7fd0;outline-offset:2px}
+.contact .er{display:block;color:#b3261e;font-weight:700;font-size:15px}.contact .er:empty{display:none}.contact .hp{position:absolute;left:-9999px}.contact button{font:inherit;font-weight:900;justify-self:start;cursor:pointer}.contact button[disabled]{opacity:.55;cursor:default}.contact .fine{font-size:15px;margin:0}.contact .say{margin:0;font-weight:700}.contact .say:empty{display:none}</style>
+<section class="contact" id="contact"><div class="head"><h2>お問い合わせ</h2><p class="sec-note">アプリの使い方、不具合、ご意見など</p></div>
+<form id="cf" novalidate>
+<label>お名前<input name="name" maxlength="60" autocomplete="name" required aria-describedby="e-name"><span class="er" id="e-name" aria-live="polite"></span></label>
+<label>メールアドレス<input name="email" type="email" maxlength="254" autocomplete="email" inputmode="email" required aria-describedby="e-email"><span class="er" id="e-email" aria-live="polite"></span></label>
+<label>どのアプリのことですか<select name="app" required aria-describedby="e-app"><option value="">選んでください</option><option>ポン旅</option><option>Stampmates</option><option>駅間アラーム</option><option>Railnap</option><option>RemindBox</option><option>てくてくダイヤリー</option><option>てくてく営業日報</option><option>みずたまタウン</option><option>もりもりパーティーゲーム</option><option>発破職人ブーモル</option><option>サイトのこと</option><option>そのほか</option></select><span class="er" id="e-app" aria-live="polite"></span></label>
+<label>内容<textarea name="message" rows="6" maxlength="4000" required aria-describedby="e-message"></textarea><span class="er" id="e-message" aria-live="polite"></span></label>
+<div class="hp" aria-hidden="true"><label>会社名<input name="company" tabindex="-1" autocomplete="off"></label></div>
+<div id="cf-ts"></div>
+<p class="fine">お送りいただいた内容は、お返事のために使います。詳しくは<a href="privacy.html#contact">プライバシーポリシー</a>をご覧ください。</p>
+<button class="btn primary" id="cf-send">送信する</button><p class="say" id="cf-say" role="status" aria-live="polite"></p></form></section>
+<script>(function(){var f=document.getElementById('cf'),say=document.getElementById('cf-say'),b=document.getElementById('cf-send'),id=null,token='',on=false,MAIL='support@mork-studio.net';
+/* 書き始めた時だけ、迷惑送信を防ぐ仕組み（Turnstile）を読み込む */
+window.cfReady=function(){id=turnstile.render('#cf-ts',{sitekey:'0x4AAAAAAGvos5kg5NMsGWfq',action:'app_contact',language:'ja',callback:function(t){token=t},'expired-callback':function(){token=''},'error-callback':function(){token=''}})};
+f.addEventListener('focusin',function(){if(on)return;on=true;var s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?onload=cfReady&render=explicit';s.async=true;document.head.appendChild(s)});
+var M={name:'お名前を入れてください。',email:'メールアドレスを確かめてください。',app:'アプリを選んでください。',message:'内容を入れてください。'};
+function chk(k){var e=f.elements[k],ok=e.value.trim()&&(k!='email'||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.value.trim()));document.getElementById('e-'+k).textContent=ok?'':M[k];e.setAttribute('aria-invalid',!ok);return ok}
+f.addEventListener('submit',function(ev){ev.preventDefault();var bad=Object.keys(M).filter(function(k){return!chk(k)});if(bad.length){f.elements[bad[0]].focus();return}
+if(!token){say.textContent='送信の確認をしています。上のチェックが終わったら、もう一度「送信する」を押してください。';return}
+b.disabled=true;say.textContent='送っています。';var d={token:token};['name','email','app','message','company'].forEach(function(k){d[k]=f.elements[k].value.trim()});
+fetch('https://web.mork-studio.net/api/app-contact',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(j){
+if(j.ok){f.reset();say.textContent='送信しました。お問い合わせいただき、ありがとうございます。お返事は、メールでお送りします。';if(window.gtag)gtag('event','app_contact_sent')}
+else say.textContent=j.error=='busy'?'続けて送ることはできません。少し時間をおいて、もう一度お送りください。':'送信できませんでした。お手数ですが、'+MAIL+' までメールでお送りください。'}).catch(function(){say.textContent='送信できませんでした。通信を確かめるか、'+MAIL+' までメールでお送りください。'}).then(function(){b.disabled=false;token='';if(id!==null)turnstile.reset(id)})})})();</script><!--contact:end-->
+
   <footer>
     <ul id="support-links"></ul>
     <div>X：<a href="https://x.com/mork_studio">@mork_studio</a>　note：<a href="https://note.com/mork_studio">mork_studio</a></div>

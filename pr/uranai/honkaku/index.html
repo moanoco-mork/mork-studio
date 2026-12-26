@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ポンの本格占い｜生年月日でみる西洋占星術と九星気学</title>
+<meta name="description" content="生年月日から、生まれた日の星の図を作って占います。今日・今月・1年の運勢、性格、二人の相性が読めます。無料・登録なし。">
+<link rel="canonical" href="https://mork-studio.net/pr/uranai/honkaku/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="MORK STUDIO"><meta property="og:title" content="ポンの本格占い"><meta property="og:description" content="生年月日でみる、西洋占星術と九星気学。今日・今月・1年の運勢、性格、相性。無料・登録なし。"><meta property="og:url" content="https://mork-studio.net/pr/uranai/honkaku/"><meta property="og:image" content="https://mork-studio.net/pr/uranai/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--night:#1f3766;--paper:#fbf6e9;--ink:#262b33;--red:#c8372d;--gold:#f2c14e;--soft:#5d6570}
+*{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--ink);font-family:"Zen Kaku Gothic New",system-ui,sans-serif;font-size:17px;line-height:1.8}
+.w{max-width:480px;margin:0 auto;padding:0 16px}
+.top{padding:14px 0 0;color:#fff}.top a{color:#fff;font-size:13px;font-weight:700;text-decoration:none;letter-spacing:.06em}
+.hero{display:grid;grid-template-columns:1fr 132px;align-items:end;color:#fff;margin-top:6px}
+.hero img{width:132px;height:160px;object-fit:contain;object-position:bottom;display:block;margin-bottom:-10px}
+h1{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:31px;line-height:1.3;margin:0 0 6px}
+.date{margin:0 0 22px;color:var(--gold);font-weight:900}
+.book{background:var(--paper);border-radius:20px;padding:20px 16px;position:relative}
+button:focus-visible,a:focus-visible{outline:3px solid #2f7fd0;outline-offset:3px;border-radius:12px}
+.why{margin-top:18px;font-size:14px}.why summary{cursor:pointer;font-weight:900}.why p{margin:6px 0 0}
+h3{font-size:16px;font-weight:900;color:var(--red);margin:20px 0 2px}
+.book p.t{margin:0}
+.ad{display:block;background:#fff;border:2px solid var(--night);border-radius:16px;padding:12px;margin:14px 0 0;color:inherit;text-decoration:none}
+.ad .pr{font-size:12px;color:var(--soft);line-height:1.4;margin:0 0 6px}
+.ad .row{display:flex;gap:12px;align-items:center}.ad .row img{width:58px;height:58px;border-radius:13px;flex:none}
+.ad b{display:block;font-size:16px;line-height:1.4}.ad span{display:block;font-size:14px;line-height:1.5}
+.get{display:block;text-align:center;background:var(--night);color:#fff;border-radius:99px;font-weight:900;padding:9px;margin-top:10px;text-decoration:none}
+.btns{display:grid;gap:10px;margin-top:22px}
+.btns button{font:inherit;font-weight:900;border-radius:99px;padding:11px;cursor:pointer;border:2px solid var(--red);background:none;color:var(--red)}
+.btns .main{background:var(--red);color:#fff}
+footer{color:#d6deec;font-size:13px;padding:20px 0 40px;line-height:1.8}footer a{color:#fff}
+[hidden]{display:none!important}
+
+h2{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:23px;line-height:1.4;margin:0 0 6px}
+.lead{margin:0 0 16px;font-weight:700}
+label,legend{font-weight:900}fieldset{border:0;padding:0;margin:0 0 18px}legend{padding:0;margin-bottom:6px}legend small{font-weight:400;color:var(--soft)}
+select{font:inherit;font-size:17px;width:100%;padding:11px 8px;border:2px solid var(--night);border-radius:12px;background:#fff;color:inherit}
+.g3{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:8px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.go{font:inherit;font-weight:900;font-size:18px;width:100%;border:0;border-radius:99px;padding:13px;background:var(--red);color:#fff;cursor:pointer}
+.safe{font-size:14px;color:var(--soft);margin:12px 0 0;line-height:1.7}.err{color:var(--red);font-weight:900;margin:0 0 10px}
+.chart{display:block;width:100%;max-width:400px;margin:4px auto 14px}
+.me{color:#fff;margin:0 0 20px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;text-align:center;line-height:1.4}.me small{display:block;font-size:13px;color:#d6deec}.me b{font-size:17px}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:0 0 18px}
+.tabs button{font:inherit;font-weight:900;font-size:14px;padding:10px 0;border:2px solid var(--night);border-radius:99px;background:none;color:var(--night);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--night);color:#fff}
+.sc{display:flex;align-items:center;gap:10px;margin:20px 0 2px}.sc h3{margin:0;min-width:5em}
+.st{display:inline-flex;gap:4px}.st i{width:19px;height:19px;border-radius:50%;border:2px solid var(--red)}.st i.on{background:var(--red)}
+.as{margin:2px 0 0;font-size:14px;color:var(--soft);line-height:1.6}
+.wh{margin:0;font-size:14px;color:var(--soft)}
+.el{display:grid;gap:6px;margin:8px 0 0}.el div{display:grid;grid-template-columns:2em 1fr;gap:8px;align-items:center;font-weight:900}.el span{height:14px;border-radius:7px;background:var(--night);min-width:3px}
+.mo{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.mo li{border:2px solid var(--night);border-radius:12px;text-align:center;padding:5px 0;line-height:1.4;font-weight:900;font-size:16px}.mo small{display:block;font-size:13px;font-weight:400;color:var(--soft)}.mo .now{background:var(--night);color:#fff}.mo .now small{color:#d6deec}
+#res:focus{outline:0}.ttl{color:var(--gold);font-weight:900;margin:10px 0 6px;line-height:1.5}.ttl b{display:block;color:#fff;font:400 25px/1.4 "Dela Gothic One",sans-serif}
+#pf{margin-top:14px}#pr{margin-top:22px}.more{display:block;margin-top:14px;color:var(--night);font-weight:900}
+</style></head><body><div class="w">
+<div class="top"><a href="https://mork-studio.net/">MORK STUDIO</a></div>
+<div id="in">
+<div class="hero"><div><h1>ポンの<br>本格占い</h1><p class="date">西洋占星術 × 九星気学</p></div><img src="../pon.png" alt="月と星の笠をかぶった、たぬきのポン"></div>
+<main class="book"><p class="lead">生まれた日の星の位置から、あなただけの結果を出します。</p>
+<form id="f"><fieldset><legend>生年月日</legend><div class="g3"><select id="y" aria-label="年"></select><select id="m" aria-label="月"></select><select id="d" aria-label="日"></select></div></fieldset>
+<fieldset><legend>生まれた時刻 <small>分かれば</small></legend><div class="g2"><select id="h" aria-label="時"></select><select id="mi" aria-label="分"></select></div></fieldset>
+<fieldset><legend>生まれた都道府県 <small>分かれば</small></legend><select id="p" aria-label="都道府県"></select></fieldset>
+<p class="err" id="err" role="alert" hidden></p><button class="go">占う</button></form>
+<p class="safe">入れた内容は、こちらに送りません。次に開いた時のために、この端末の中にだけ残します。結果のページから消せます。</p></main></div>
+<div id="res" hidden tabindex="-1">
+<p class="ttl"><b>ポンの本格占い</b>西洋占星術 × 九星気学</p>
+<svg class="chart" id="chart" viewBox="-200 -200 400 400" role="img" aria-label="生まれた日の星の図"></svg>
+<div class="me" id="me"></div>
+<main class="book"><div class="tabs"><button type="button" data-t="now">今日</button><button type="button" data-t="mon">今月</button><button type="button" data-t="yr" id="ty"></button><button type="button" data-t="who">性格</button><button type="button" data-t="pai">相性</button></div>
+<section id="now"></section><section id="mon" hidden></section><section id="who" hidden></section><section id="yr" hidden></section><section id="pai" hidden><h2>二人の相性</h2><p class="t">恋人だけでなく、友だちや家族とも占えます。</p>
+<form id="pf"><fieldset><legend>相手の生年月日</legend><div class="g3"><select id="py" aria-label="相手の年"></select><select id="pm" aria-label="相手の月"></select><select id="pd" aria-label="相手の日"></select></div></fieldset><p class="err" id="perr" role="alert" hidden></p><button class="go">相性を見る</button></form><p class="safe">相手の生年月日は、こちらに送りません。この端末にも残しません。</p><div id="pr"></div></section>
+<div class="btns"><button type="button" class="main" id="share">友だちにも教える</button><button type="button" id="again">生年月日を入れ直す</button><button type="button" id="del">この端末に残した内容を消す</button></div>
+<details class="why"><summary>どうやって占っているの？</summary><p>生まれた時の太陽・月・水星・金星・火星・木星・土星の位置を計算して、星の図を作ります。今日の結果は、今の星とあなたの星の角度を、前後30日と比べたものです。1年の結果は、九星気学の年の盤と、木星がいる星座を使います。九星の1年は、立春（2月4日ごろ）に始まります。相性は、二人の星の角度と、九星の組み合わせでみます。</p><p id="uns"></p><p>文は MORK STUDIO が書いています。</p></details></main></div>
+<footer>この占いは、MORK STUDIO が作った遊びです。楽しい所だけ、持っていってください。<br><a href="https://mork-studio.net/">MORK STUDIO のアプリを見る</a></footer></div>
+<script src="../engine.js"></script><script src="../kyusei.js"></script><script src="honkaku.js"></script><script src="text.js"></script>
+<script>
+const S='おひつじ座 おうし座 ふたご座 かに座 しし座 おとめ座 てんびん座 さそり座 いて座 やぎ座 みずがめ座 うお座'.split(' '),SK=[...'羊牛双蟹獅乙秤蠍射山瓶魚'],
+PN={sun:'太陽',moon:'月',mercury:'水星',venus:'金星',mars:'火星',jupiter:'木星',saturn:'土星'},PK={sun:'日',moon:'月',mercury:'水',venus:'金',mars:'火',jupiter:'木',saturn:'土'},CN=['総合','恋愛','仕事','お金','おでかけ'],
+AN={0:'重なっています',60:'助け合う角度です',90:'引っぱり合う角度です',120:'いちばん調和する角度です',180:'向かい合っています'};
+const PF='北海道43.06,141.35 青森県40.82,140.74 岩手県39.70,141.15 宮城県38.27,140.87 秋田県39.72,140.10 山形県38.24,140.36 福島県37.75,140.47 茨城県36.34,140.45 栃木県36.57,139.88 群馬県36.39,139.06 埼玉県35.86,139.65 千葉県35.60,140.12 東京都35.69,139.69 神奈川県35.45,139.64 新潟県37.90,139.02 富山県36.70,137.21 石川県36.59,136.63 福井県36.07,136.22 山梨県35.66,138.57 長野県36.65,138.18 岐阜県35.39,136.72 静岡県34.98,138.38 愛知県35.18,136.91 三重県34.73,136.51 滋賀県35.00,135.87 京都府35.02,135.76 大阪府34.69,135.52 兵庫県34.69,135.18 奈良県34.69,135.83 和歌山県34.23,135.17 鳥取県35.50,134.24 島根県35.47,133.05 岡山県34.66,133.93 広島県34.40,132.46 山口県34.19,131.47 徳島県34.07,134.56 香川県34.34,134.04 愛媛県33.84,132.77 高知県33.56,133.53 福岡県33.61,130.42 佐賀県33.25,130.30 長崎県32.74,129.87 熊本県32.79,130.74 大分県33.24,131.61 宮崎県31.91,131.42 鹿児島県31.56,130.56 沖縄県26.21,127.68'.split(' ').map(x=>x.match(/^(\D+)([\d.]+),([\d.]+)$/).slice(1));
+const PROD=location.hostname==='mork-studio.net',Q=new URLSearchParams(location.search),$=i=>document.getElementById(i),X=HONKAKU_TEXT,K=PonKyusei,KEY='honkaku_birth';
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+if(PROD){const g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-G6QLQ80EHX';document.head.append(g);gtag('js',new Date());gtag('config','G-G6QLQ80EHX')}
+/* 生年月日や結果の中身は、アクセスの記録に入れない */
+const ev=(n,p={})=>{if(PROD)gtag('event',n,p);else console.log('GA',n,JSON.stringify(p))};
+const day=(!PROD&&Q.get('d'))||new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo'}).format(new Date()),DY=+day.slice(0,4),DM=+day.slice(5,7),YR=DM==12?DY+1:DY;
+const opt=(id,first,a)=>$(id).innerHTML=(first?`<option value="">${first}</option>`:'')+a.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join(''),rg=(a,b,u)=>Array.from({length:b-a+1},(_,i)=>[a+i,a+i+u]);
+const wa=y=>y>2018?'令和'+(y-2018||1):y>1988?'平成'+(y-1988):y>1925?'昭和'+(y-1925):'大正'+(y-1911);
+opt('y','年',Array.from({length:101},(_,i)=>[DY-i,`${DY-i}年（${wa(DY-i).replace(/([和成])1$/,'$1元')}）`]));opt('m','月',rg(1,12,'月'));opt('d','日',rg(1,31,'日'));opt('h','分からない',rg(0,23,'時'));opt('mi','',rg(0,59,'分'));opt('p','分からない',PF.map((x,i)=>[i,x[0]]));$('ty').textContent=YR+'年';for(const k of'ymd')$('p'+k).innerHTML=$(k).innerHTML;
+const F=['y','m','d','h','mi','p'];let N=null;
+const ad=(h,s,icon,id,app,place)=>`<div class="ad"><p class="pr">広告・MORK STUDIO のアプリ</p><div class="row"><img src="../${icon}" alt=""><div><b>${h}</b><span>${s}</span></div></div><a class="get" data-app="${app}" data-place="${place}" href="https://apps.apple.com/jp/app/apple-store/id${id}?pt=129773337&amp;ct=uranai_honkaku&amp;mt=8">App Store で見る</a></div>`;
+const dots=n=>`<span class="st" role="img" aria-label="5つのうち${n}つ">${[1,2,3,4,5].map(i=>`<i${i<=n?' class="on"':''}></i>`).join('')}</span>`;
+const it=(h,w,t)=>`<h3>${h}</h3>${w?`<p class="wh">${w}</p>`:''}<p class="t">${t}</p>`,md=s=>`${+s.slice(0,2)}月${+s.slice(3)}日`;
+function chart(){const xy=(l,r)=>{const a=(180+l-B)*Math.PI/180;return[(r*Math.cos(a)).toFixed(1),(-r*Math.sin(a)).toFixed(1)]},B=N.asc??0,T=(p,t,s,c)=>`<text x="${p[0]}" y="${+p[1]+s*.36}" text-anchor="middle" font-size="${s}" font-weight="900" fill="${c}">${t}</text>`;
+ let g='<circle r="192" fill="#fbf6e9"/><circle r="150" fill="#1f3766"/><circle r="150" fill="none" stroke="#f2c14e" stroke-width="2"/>';
+ for(let i=0;i<12;i++){const a=xy(i*30,150),b=xy(i*30,192);g+=`<path d="M${a}L${b}" stroke="#1f3766" stroke-width="2"/>`+T(xy(i*30+15,171),SK[i],24,i==N.sign.sun?'#c8372d':'#1f3766')}
+ const L=PonHonkaku.PL;L.forEach((p,i)=>L.slice(i+1).forEach(q=>{let s=Math.abs(N.P[p]-N.P[q]);if(s>180)s=360-s;const h=[60,90,120,180].find(a=>Math.abs(s-a)<6);if(h)g+=`<path d="M${xy(N.P[p],92)}L${xy(N.P[q],92)}" stroke="${h==60||h==120?'#f2c14e':'#8fa3c7'}" stroke-width="2" ${h==90||h==180?'stroke-dasharray="5 5"':''}/>`}));
+ /* 近い星は内側へずらして重ならないようにする */
+ const put=[];L.map(p=>[p,N.P[p]]).sort((a,b)=>a[1]-b[1]).forEach(([p,l])=>{let r=122;while(put.some(o=>{const u=xy(l,r),v=xy(o[0],o[1]);return Math.hypot(u[0]-v[0],u[1]-v[1])<37}))r-=19;put.push([l,r]);const c=xy(l,r);g+=`<path d="M${xy(l,150)}L${xy(l,143)}" stroke="#f2c14e" stroke-width="3"/><circle cx="${c[0]}" cy="${c[1]}" r="17" fill="${p=='sun'?'#c8372d':'#fff'}"/>`+T(c,PK[p],20,p=='sun'?'#fff':'#262b33')});
+ $('chart').innerHTML=g}
+function now(){const r=PonHonkaku.today(N,day),kd=DY<2031?K.day(day):null,b=kd&&kd.res[N.honmei].best;ev('honkaku_view',{tab:'now'});
+ $('now').innerHTML=`<h2>${DM}月${+day.slice(8)}日の運勢</h2>`+r.map((x,c)=>{const l=x.lead;return`<div class="sc"><h3>${CN[c]}</h3>${dots(x.lv)}</div><p class="t">${X.today[c][x.tone][l?PonHonkaku.PL.indexOf(l.t):1][x.dn%3]}</p>${l?`<p class="as">今の${PN[l.t]}と、あなたの${PN[l.p]}が${AN[l.a]}。</p>`:''}`}).join('')+(kd?it('ラッキー方位','',b?`家から見て、${K.DIR[b.dir]}です。`:'今日は、おうちの近くです。'):'')+ad('行った先で、スタンプをポン。','旅のスタンプ帳アプリ「ポン旅」。iPhone で無料。','icon_pontabi.jpg',6843644757,'pontabi','now')}
+function who(){const s=N.sign,m=Math.max(...N.el),a=N.asc==null?null:Math.floor(N.asc/30);
+ $('who').innerHTML=`<h2>あなたの性格</h2>`+it('もとの性格',`太陽が${S[s.sun]}`,X.sun[s.sun])+it('心の中',`月が${S[s.moon]}`,X.moon[s.moon])+it('考え方と話し方',`水星が${S[s.mercury]}`,X.mercury[s.mercury])+it('恋のタイプ',`金星が${S[s.venus]}`,X.venus[s.venus])+it('動き方',`火星が${S[s.mars]}`,X.mars[s.mars])+(a==null?it('第一印象','','生まれた時刻と都道府県を入れると、ここも占えます。'):it('第一印象',`上昇宮が${S[a]}`,X.asc[a]))
+ +it('九星でみるあなた',`本命星は${K.NAME[N.honmei]}、月命星は${K.NAME[N.getsumei]}`,X.honmei[N.honmei]+X.getsumei[N.getsumei])
+ +`<h3>星のバランス</h3><div class="el">${['火','地','風','水'].map((e,i)=>`<div>${e}<span style="width:${N.el[i]/9*100}%"></span></div>`).join('')}</div><p class="t" style="margin-top:8px">${['火は情熱','地は安定','風は知恵','水は感情'].filter((_,i)=>N.el[i]==m).join('、')}。あなたの中で、いちばん多い力です。</p>`
+ +ad('歩いた日が、日記に残る。','てくてくダイヤリー。歩数と行った場所を自動で記録。','icon_tekuteku.jpg',6834400667,'tekuteku','who')}
+function yr(){const y=PonHonkaku.year(N,YR),t=X.year[y.palace];
+ $('yr').innerHTML=`<h2>${YR}年は「${t[0]}」</h2><p class="t">${t[1]}</p>`+it('恋愛','',t[2])+it('仕事','',t[3])+it('お金','',t[4])+it('おでかけ','',t[5])
+ +it('広がる場所','幸運の星とよばれる、木星の動き',y.jup.map((j,i)=>`${i?md(j.from)+'から':y.jup.length>1?md(y.jup[1].from)+'の前まで':'1年を通して'}は「${X.jup[j.house]}」`).join('、')+'に、うれしい広がりがありそうです。')
+ +`<h3>月ごとの流れ</h3><ol class="mo">${y.months.map((h,i)=>`<li${YR==DY&&i+1==DM?' class="now"':''}><small>${i+1}月</small>${X.month[h]}</li>`).join('')}</ol>`
+ +ad('次の旅を、自分の地図に。','旅のスタンプ帳アプリ「ポン旅」。iPhone で無料。','icon_pontabi.jpg',6843644757,'pontabi','year')}
+function mon(){const p=PonHonkaku.palace(N.honmei,PonHonkaku.kyu(Date.parse(day+'T03:00:00Z')).month),t=X.tsuki[p];
+ $('mon').innerHTML=`<h2>${DM}月は「${X.month[p]}」月</h2><p class="wh">九星気学の月の盤でみた流れです。月の初めの数日は、前の月の流れが続きます。</p><p class="t" style="margin-top:8px">${t[0]}</p>`+it('恋愛','',t[1])+it('仕事','',t[2])+it('お金','',t[3])+it('おでかけ','',t[4])+ad('行きたい町を、スタンプ帳に。','旅のスタンプ帳アプリ「ポン旅」。iPhone で無料。','icon_pontabi.jpg',6843644757,'pontabi','month')}
+const chk=(y,m,d)=>{const t=new Date(Date.UTC(y,m-1,d));return!y||!m||!d?'生年月日の年・月・日を選んでください。':t.getUTCDate()!=d?`${m}月${d}日は、${y}年にはありません。日を選び直してください。`:t.toISOString().slice(0,10)>day?'今日までの日付を選んでください。':''},iso=(y,m,d)=>`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+$('pf').onsubmit=e=>{e.preventDefault();const a=['py','pm','pd'].map(k=>$(k).value),m=chk(...a);$('perr').hidden=!m;$('perr').textContent=m;if(m)return;const o=PonHonkaku.natal({date:iso(...a)}),r=PonHonkaku.pair(N,o),v=(N.sign.moon+o.sign.moon)%2;
+ $('pr').innerHTML=`<p class="wh">あなたは${S[N.sign.sun]}・${K.NAME[N.honmei]}、相手は${S[o.sign.sun]}・${K.NAME[o.honmei]}</p>`+r.c.map((x,c)=>`<div class="sc"><h3>${['話のしやすさ','ときめき','安心できる度','力を合わせる'][c]}</h3>${dots(x.lv)}</div><p class="t">${X.aisho[c][x.lv>3?0:x.lv>2?1:2][v]}</p>`).join('')+it('九星でみる二人','',X.kyuai[r.kyu])+ad('二人の旅を、スタンプ帳に。','旅のスタンプ帳アプリ「ポン旅」。iPhone で無料。','icon_pontabi.jpg',6843644757,'pontabi','aisho');
+ ev('honkaku_aisho');$('pr').scrollIntoView({block:'start'})};
+function tab(t){for(const k of['now','mon','yr','who','pai'])$(k).hidden=k!=t;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==t))}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab(b.dataset.t);ev('honkaku_view',{tab:b.dataset.t})});
+function run(v,t){const o={date:iso(v.y,v.m,v.d)};if(v.h!==''){o.time=+v.h;o.min=+v.mi;if(v.p!==''){o.lat=+PF[v.p][1];o.lon=+PF[v.p][2]}}
+ N=PonHonkaku.natal(o);chart();$('me').innerHTML=[['太陽',S[N.sign.sun]],['月',S[N.sign.moon]],['九星',K.NAME[N.honmei]]].map(x=>`<div><small>${x[0]}</small><b>${x[1]}</b></div>`).join('');
+ const u=Object.entries(N.unsure);$('uns').textContent=(u.length?`時刻が分からないため、正午の位置で占いました。生まれた日は、${u.map(([p,a])=>`${PN[p]}が${S[a[0]]}から${S[a[1]]}へ`).join('、')}移った日です。時刻を入れると、はっきりします。`:'')+(N.kyuUnsure?'九星の年か月が切りかわる日の生まれです。':'');
+ now();mon();who();yr();$('pf').reset();$('pr').innerHTML='';tab(t);$('in').hidden=true;$('res').hidden=false;scrollTo(0,0);$('res').focus({preventScroll:true})}
+$('f').onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(F.map(k=>[k,$(k).value])),m=chk(v.y,v.m,v.d);
+ $('err').hidden=!m;$('err').textContent=m;if(m)return;try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}ev('honkaku_run',{time:v.h!==''?'yes':'no'});run(v,'who')};
+const back=()=>{$('res').hidden=true;$('in').hidden=false;scrollTo(0,0)};$('again').onclick=back;
+$('del').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}$('f').reset();N=null;for(const k of['now','mon','who','yr','pr','me','chart'])$(k).innerHTML='';back()};
+document.addEventListener('click',e=>{const a=e.target.closest('.get');if(a)ev('uranai_banner_click',{app:a.dataset.app,place:'honkaku_'+a.dataset.place})});
+$('share').onclick=async()=>{const text='生年月日で占う「ポンの本格占い」',url='https://mork-studio.net/pr/uranai/honkaku/?utm_source=share&utm_medium=social&utm_campaign=honkaku';ev('uranai_share',{type:'honkaku'});try{if(navigator.share)await navigator.share({text,url});else{await navigator.clipboard.writeText(text+' '+url);$('share').textContent='コピーしました'}}catch(e){}};
+/* 前に入れた人は、今日の結果から始まる。?b=1990-5-15-8-30-12&t=who は見本用（本番では使えない） */
+{let v=null;try{v=JSON.parse(localStorage.getItem(KEY))}catch(e){}const b=!PROD&&Q.get('b');if(b){const a=b.split('-');v=Object.fromEntries(F.map((k,i)=>[k,a[i]??(k=='mi'?'0':'')]))}if(v&&v.y&&v.m&&v.d){F.forEach(k=>$(k).value=v[k]);run(v,(!PROD&&Q.get('t'))||'now')}}
+</script></body></html>
