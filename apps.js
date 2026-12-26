@@ -17,6 +17,31 @@
    color     : カードに少しだけ使うアプリの色（白い文字が 4.5:1 以上で読める濃さにする） */
 window.MORK_APPS = [
   {
+    id: "yomiage",
+    name: "キクヨミ",
+    genre: "ブック",
+    catch: "PDF・EPUB・Web ページを、声で読み上げる。",
+    platforms: ["ios"],
+    status: "soon",
+    released: null,
+    appStore: null,
+    icon: "assets/kikuyomi-icon.jpg",
+    color: "#24305a"
+  },
+  {
+    id: "pontabi-us",
+    name: "Stampmates",
+    genre: "旅行",
+    catch: "ポン旅の北米版。通ったアメリカの郡が、地図にぬられていく。",
+    platforms: ["ios"],
+    status: "released",
+    released: "2026-12-21",
+    appStore: "https://apps.apple.com/us/app/apple-store/id6848287830?pt=129773337&ct=site&mt=8",
+    icon: "assets/stampmates-icon.jpg",
+    privacy: "pontabi-us/privacy/",
+    color: "#2d4a7c"
+  },
+  {
     id: "miharu",
     name: "居眠りミハル",
     genre: "ナビゲーション",

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>キクヨミ｜押した文から、声で読む。PDF・EPUB・Web の読み上げ</title>
+<meta name="description" content="キクヨミは、PDF・EPUB・Web ページを声で読む iPhone アプリ。読みたい文を押すと、そこから読み上げます。縦書きの PDF にも対応。アプリの登録不要・広告なし、本の中身は外に送りません。">
+<link rel="canonical" href="https://mork-studio.net/yomiage/">
+<link rel="alternate" hreflang="ja" href="https://mork-studio.net/yomiage/">
+<link rel="alternate" hreflang="en" href="https://mork-studio.net/yomiage/en/">
+<link rel="alternate" hreflang="x-default" href="https://mork-studio.net/yomiage/en/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="MORK STUDIO">
+<meta property="og:title" content="キクヨミ｜押した文から、声で読む。PDF・EPUB・Web の読み上げ"><meta property="og:description" content="キクヨミは、PDF・EPUB・Web ページを声で読む iPhone アプリ。読みたい文を押すと、そこから読み上げます。縦書きの PDF にも対応。アプリの登録不要・広告なし、本の中身は外に送りません。">
+<meta property="og:url" content="https://mork-studio.net/yomiage/"><meta property="og:image" content="https://mork-studio.net/assets/yomiage/ja_01.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@mork_studio">
+<link rel="icon" href="../assets/kikuyomi-icon.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "キクヨミ", "operatingSystem": "iOS", "applicationCategory": "BookApplication", "description": "キクヨミは、PDF・EPUB・Web ページを声で読む iPhone アプリ。読みたい文を押すと、そこから読み上げます。縦書きの PDF にも対応。アプリの登録不要・広告なし、本の中身は外に送りません。", "url": "https://mork-studio.net/yomiage/", "image": "https://mork-studio.net/assets/kikuyomi-icon.jpg", "author": {"@type": "Organization", "name": "MORK STUDIO", "url": "https://mork-studio.net/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}</script>
+<style>:root{--app:#24305a;--soft:#eceff7;--bg:#f6f7fb}
+:root{--ink:#262b33;--logo:#3d4f63;--muted:#5d6570;--card:#fff;--rule:#e6e1cf}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New",system-ui,sans-serif;line-height:1.85}
+a{color:var(--app)}
+img{max-width:100%;height:auto}
+.hero>*,.feat>*,.who li,.cards>*{min-width:0}
+html,body{overflow-x:clip}
+p,li,dd,summary{overflow-wrap:anywhere}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:2px solid var(--ink);position:sticky;top:0;z-index:50;background:var(--bg)}
+[id]{scroll-margin-top:90px}
+.logo{font-family:"Dela Gothic One",sans-serif;font-size:20px;letter-spacing:.04em;color:var(--logo);text-decoration:none}
+header nav a{color:var(--ink);text-decoration:none;font-weight:700;margin-left:18px;font-size:15px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}.crumb a{color:var(--muted)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:40px 0 56px}
+.app-id{display:flex;gap:16px;align-items:center}
+.app-id img{width:84px;height:84px;border-radius:20px;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.app-id .nm{font-weight:900;font-size:22px;line-height:1.3}.app-id .gn{font-size:13px;color:var(--muted)}
+h1{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:54px;line-height:1.2;letter-spacing:.02em;margin:26px 0 16px;color:var(--ink)}
+.lead{font-size:17px;margin:0 0 20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;padding:0;list-style:none}
+.chips li{background:var(--soft);border:2px solid var(--app);color:var(--ink);font-weight:700;font-size:13px;border-radius:999px;padding:2px 12px}
+.badge img{height:52px;width:auto}
+.soon{display:inline-block;font-weight:900;border:3px dashed var(--ink);border-radius:14px;padding:10px 20px;background:#fff}
+.phone{justify-self:center;max-width:300px;border:4px solid var(--ink);border-radius:34px;overflow:hidden;box-shadow:8px 8px 0 var(--app);background:#fff}
+.phone img{display:block}
+section{padding:56px 0;border-top:2px solid var(--ink)}
+h2{font-weight:900;font-size:30px;line-height:1.4;margin:0 0 8px}
+.sec-lead{color:var(--muted);margin:0 0 28px}
+.who{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;list-style:none;margin:0;padding:0}
+.who li{background:var(--card);border:3px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:16px}
+.who b{display:block;font-size:17px;color:var(--app);margin-bottom:4px}
+.feat{display:grid;grid-template-columns:1fr 280px;gap:48px;align-items:center;padding:36px 0}
+.feat:nth-of-type(even){grid-template-columns:280px 1fr}
+.feat:nth-of-type(even) .shot{order:-1}
+.feat .tag{display:inline-block;background:var(--app);color:#fff;font-weight:900;font-size:13px;border-radius:8px;padding:0 10px;margin-bottom:6px}
+.feat h3{font-size:26px;font-weight:900;line-height:1.4;margin:0 0 10px}
+.feat p{margin:0 0 12px}
+.shot{border:3px solid var(--ink);border-radius:26px;overflow:hidden;box-shadow:6px 6px 0 var(--ink);background:#fff;margin:0}
+.shot img{display:block}.shot figcaption{font-size:12px;color:var(--muted);padding:6px 10px;border-top:2px solid var(--ink);background:var(--soft)}
+.gallery{display:flex;gap:16px;overflow-x:auto;padding:4px 4px 18px;scroll-snap-type:x mandatory}
+.gallery img{flex:none;width:220px;border:3px solid var(--ink);border-radius:20px;scroll-snap-align:start;background:#fff}
+.note{font-size:13px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{background:var(--card);border:3px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:18px}
+.card b{display:block;font-size:18px;margin-bottom:6px}
+.box{background:var(--soft);border:2px solid var(--app);border-radius:14px;padding:16px 18px}
+dl.spec{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0}dl.spec dt{font-weight:900}dl.spec dd{margin:0}
+.faq details{background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:12px 16px;margin:0 0 10px}
+.faq summary{font-weight:900;cursor:pointer}.faq p{margin:8px 0 0}
+.cta{text-align:center}
+footer{border-top:2px solid var(--ink);padding:28px 0 40px;font-size:14px;color:var(--muted)}
+footer a{color:var(--muted);margin-right:14px}
+@media (max-width:820px){
+ .hero{grid-template-columns:1fr;gap:28px;padding:28px 0 40px}h1{font-size:38px}
+ .who{grid-template-columns:1fr 1fr}
+ .feat,.feat:nth-of-type(even){grid-template-columns:1fr;gap:20px}.feat:nth-of-type(even) .shot{order:0}
+ .shot{max-width:280px;justify-self:center}
+ .phone{max-width:260px}
+ .app-id img{width:68px;height:68px}
+ header nav a{margin-left:12px;font-size:14px}
+}
+@media (max-width:480px){.logo{font-size:16px}header nav a{margin-left:10px;font-size:13px;white-space:nowrap}}
+@media (max-width:420px){.who{grid-template-columns:1fr}h1{font-size:32px}h2{font-size:24px}}
+.en{{border-top:2px solid var(--ink);padding:40px 0 20px}}.en h1{{font-size:26px;font-family:inherit;font-weight:900;margin:0 0 8px}}.en h2{{font-size:19px;margin:24px 0 6px}}.lang{{font-size:14px;margin:6px 0 0}}
+.langs{font-size:13px;margin:10px 0 0}.langs a{color:var(--muted)}
+
+/* 12/10 ヘッダに What's new を足したので、スマホではトップと同じくメニューを2段目に */@media (max-width:560px){header.top{flex-wrap:wrap;row-gap:10px}header.top nav{display:flex;width:100%;justify-content:space-between}header.top nav a{margin-left:0}}</style><!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G6QLQ80EHX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-G6QLQ80EHX');</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "どんなファイルが読めますか？", "acceptedAnswer": {"@type": "Answer", "text": "文字の情報がある PDF（縦書き・横書き）と Web ページは無料で、EPUB は購入すると読めます。鍵（DRM）のかかった本と、紙を写しただけの PDF は読めません。"}}, {"@type": "Question", "name": "本の中身はどこかに送られますか？", "acceptedAnswer": {"@type": "Answer", "text": "送りません。声は iPhone の中だけで作ります。Web の画面では、開いたサイトと直接やりとりします。くわしくはプライバシーポリシーをご覧ください。"}}, {"@type": "Question", "name": "月ごとの支払いはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "ありません。購入は買い切りの1つ（980円）だけです。追加の声12種類、EPUB の読み上げ、前回の続きから読む機能が使えるようになります。機種を変えた時は、設定の「購入」から復元できます。"}}, {"@type": "Question", "name": "不具合を見つけたとき・ご意見は", "acceptedAnswer": {"@type": "Answer", "text": "MORK STUDIO（support@mork-studio.net）まで、iPhone の機種・iOS のバージョン・起きたことを添えてお知らせください。"}}]}</script>
+</head>
+<body><div class="wrap">
+<header class="top"><a class="logo" href="../"><img src="../assets/mork-logo-ink.png" alt="MORK STUDIO" width="209" height="40" style="display:block;height:40px;width:auto;max-width:52vw;object-fit:contain"></a><nav><a href="../#apps">アプリ</a><a href="../#whatsnew">What's new</a><a href="../team/">スタッフ</a><a href="https://note.com/mork_studio">開発記</a></nav></header>
+<p class="crumb"><a href="../">ホーム</a> ＞ キクヨミ</p>
+<p class="langs"><b>日本語</b> ・ <a href="en/" hreflang="en" lang="en">English</a></p>
+<div class="hero"><div>
+<div class="app-id"><img src="../assets/kikuyomi-icon.jpg" alt="キクヨミ のアイコン"><div><div class="nm">キクヨミ</div><div class="gn">ブック・iPhone</div></div></div>
+<h1>押した文から、<br>声で読む。</h1>
+<p class="lead">PDF・EPUB・Web ページを、声で読み上げる iPhone アプリです。読みたい文を押すと、そこから声が始まります。読んでいる文に色がつくので、目で追うこともできます。</p>
+<ul class="chips"><li>PDF（縦書きも）</li><li>EPUB</li><li>Web ページ</li><li>登録不要・広告なし</li></ul>
+<span class="soon">App Store で準備中</span>
+</div>
+<div class="phone"><img src="../assets/yomiage/ja_01.jpg" alt="キクヨミ の画面" width="300"></div></div>
+
+<section><h2>こんな人に</h2><p class="sec-lead">キクヨミは、こんな場面で役に立ちます。</p><ul class="who"><li><b>長い資料を読む</b>PDF の資料を、聞きながら目で追えます。</li><li><b>縦書きの本</b>縦書きの PDF も、そのまま読み上げます。</li><li><b>Web の長い記事</b>アプリの中で開いて、そのまま聞けます。</li><li><b>目を休めたい日に</b>画面を見ずに、耳だけで読み進められます。</li></ul></section>
+<section><h2>できること</h2>
+<div class="feat"><div><span class="tag">かんたん</span><h3>押した文から、声が始まる</h3><p>読みたい文を押すと、そこから読み上げます。読んでいる文に色がつくので、目で追うこともできます。縦書きの PDF も、そのまま読めます。</p></div><figure class="shot"><img src="../assets/yomiage/ja_01.jpg" alt="押した文から声が始まる" loading="lazy" width="280"><figcaption>押した文から声が始まる</figcaption></figure></div>
+<div class="feat"><div><span class="tag">Web</span><h3>Web の記事も、耳で読む</h3><p>アプリの中で Web ページを開いて、そのまま聞けます。</p></div><figure class="shot"><img src="../assets/yomiage/ja_02.jpg" alt="Web の記事も耳で読む" loading="lazy" width="280"><figcaption>Web の記事も耳で読む</figcaption></figure></div>
+<div class="feat"><div><span class="tag">目次</span><h3>読みたい章へ、すぐ飛べる</h3><p>目次から、読みたい章へすぐ飛べます。</p></div><figure class="shot"><img src="../assets/yomiage/ja_03.jpg" alt="読みたい章へすぐ飛べる" loading="lazy" width="280"><figcaption>読みたい章へすぐ飛べる</figcaption></figure></div>
+<div class="feat"><div><span class="tag">速さ・声</span><h3>速さも声も、好きなように</h3><p>速さは 0.5〜2倍。声も速さも、ボタンひとつで変えられます。英語の文は、自動で英語の声に切りかわります。</p></div><figure class="shot"><img src="../assets/yomiage/ja_04.jpg" alt="速さも声も好きなように" loading="lazy" width="280"><figcaption>速さも声も好きなように</figcaption></figure></div>
+<div class="feat"><div><span class="tag">EPUB</span><h3>EPUB の本も読める</h3><p>買い切りを購入すると、EPUB の本も読めます。前回の続きから読むこともできます。</p></div><figure class="shot"><img src="../assets/yomiage/ja_05.jpg" alt="EPUB の本も読める" loading="lazy" width="280"><figcaption>EPUB の本も読める</figcaption></figure></div>
+<div class="feat"><div><span class="tag">プライバシー</span><h3>本の中身は、外に送らない</h3><p>声を作るのは iPhone の中だけです。アプリの登録はいりません。広告もありません。</p></div><figure class="shot"><img src="../assets/yomiage/ja_06.jpg" alt="本の中身は外に送らない" loading="lazy" width="280"><figcaption>本の中身は外に送らない</figcaption></figure></div>
+</section>
+<section><h2>画面</h2><div class="gallery"><img src="../assets/yomiage/ja_01.jpg" alt="キクヨミ の画面" loading="lazy" width="220"><img src="../assets/yomiage/ja_02.jpg" alt="キクヨミ の画面" loading="lazy" width="220"><img src="../assets/yomiage/ja_03.jpg" alt="キクヨミ の画面" loading="lazy" width="220"><img src="../assets/yomiage/ja_04.jpg" alt="キクヨミ の画面" loading="lazy" width="220"><img src="../assets/yomiage/ja_05.jpg" alt="キクヨミ の画面" loading="lazy" width="220"><img src="../assets/yomiage/ja_06.jpg" alt="キクヨミ の画面" loading="lazy" width="220"></div></section>
+<section><h2>料金</h2><div class="cards"><div class="card"><b>PDF と Web ページは、無料で読めます</b>iPhone の標準の声で読み上げます。アプリの登録はいりません。広告もありません。</div><div class="card"><b>買い切り 980円で、もっと便利に</b>追加の声12種類（女声6つ・男声6つ）、EPUB の読み上げ、前回の続きから読む機能が使えるようになります。月ごとの支払いはありません。買う前に、声の見本を聞けます。</div></div>
+<ul class="note"><li>追加の声は、iPhone の中で計算して作ります。長く続けて聞くと、iPhone が熱くなることがあります。長く聞く時は、標準の声がおすすめです。</li><li>鍵（DRM）のかかった本と、紙を写しただけの PDF（文字の情報がない物）は読めません。</li></ul></section>
+<section><h2>プライバシー</h2><p>読み上げの声は iPhone の中だけで作り、本の中身・文章・声を外に送ることはありません。アプリの登録はいりません。</p><p><a href="privacy.html">プライバシーポリシー</a></p><dl class="spec"><dt>対応</dt><dd>iPhone</dd><dt>カテゴリ</dt><dd>ブック</dd><dt>料金</dt><dd>無料。追加の声・EPUB・続きから読む機能は、アプリ内課金 ¥980 の買い切り（日本の App Store の値段・税込み）</dd><dt>声</dt><dd>VOICEVOX Nemo</dd></dl></section>
+<section class="faq" id="support"><h2>よくある質問・サポート</h2><details><summary>どんなファイルが読めますか？</summary><p>文字の情報がある PDF（縦書き・横書き）と Web ページは無料で、EPUB は購入すると読めます。鍵（DRM）のかかった本と、紙を写しただけの PDF は読めません。</p></details><details><summary>本の中身はどこかに送られますか？</summary><p>送りません。声は iPhone の中だけで作ります。Web の画面では、開いたサイトと直接やりとりします。くわしくは<a href="privacy.html">プライバシーポリシー</a>をご覧ください。</p></details><details><summary>月ごとの支払いはありますか？</summary><p>ありません。購入は買い切りの1つ（980円）だけです。追加の声12種類、EPUB の読み上げ、前回の続きから読む機能が使えるようになります。機種を変えた時は、設定の「購入」から復元できます。</p></details><details><summary>不具合を見つけたとき・ご意見は</summary><p>MORK STUDIO（<a href="mailto:support@mork-studio.net">support@mork-studio.net</a>）まで、iPhone の機種・iOS のバージョン・起きたことを添えてお知らせください。</p></details><h3>お問い合わせ</h3><p>メール：<a href="mailto:support@mork-studio.net">support@mork-studio.net</a>（MORK STUDIO）</p></section>
+<section class="cta"><h2>キクヨミ</h2><p class="sec-lead">押した文から、声で読む。PDF・EPUB・Web の読み上げ。</p><span class="soon">App Store で準備中</span></section>
+
+<!--OTHER--><style>.other-apps ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:14px}.other-apps li{margin:0;padding:0}.other-apps a{display:flex;gap:14px;align-items:center;height:100%;background:#fff;color:#262b33;border:2px solid #262b33;border-radius:14px;padding:12px 14px;text-decoration:none;line-height:1.6;font-size:14px}.other-apps img{border-radius:13px;flex:none;width:56px;height:56px}.other-apps b{display:block;font-size:16px}</style><section class="other-apps"><h2>ほかのアプリ</h2><ul><li><a href="../remindbox/"><img src="../assets/remindbox-icon.png" alt="" width="56" height="56" loading="lazy"><span><b>RemindBox</b>撮るだけで、忘れない。写真で残すリマインダー。</span></a></li><li><a href="../pontabi/"><img src="../assets/pontabi-icon.png" alt="" width="56" height="56" loading="lazy"><span><b>ポン旅 - 旅の超スタンプ帳</b>町を回ってスタンプ集め。日本地図が、自分の領地で埋まっていく。</span></a></li><li><a href="../ekikan/"><img src="../assets/ekikan-icon.png" alt="" width="56" height="56" loading="lazy"><span><b>駅間アラーム</b>降りる駅の手前で、イヤホンにだけアラーム。電車の寝過ごしを防ぎます。</span></a></li><li><a href="../tekuteku/"><img src="../assets/tekuteku-icon.jpg" alt="" width="56" height="56" loading="lazy"><span><b>てくてくダイヤリー</b>歩いた歩数と行った場所が、カレンダーと日記に自動で残ります。</span></a></li></ul></section><!--OTHER-->
+<footer><a href="../">MORK STUDIO</a><a href="../team/">スタッフ紹介</a><a href="privacy.html">プライバシーポリシー</a><br>&copy; 2026 MORK STUDIO  <div class="ga-note">このサイトでは、アクセス数を知るために Google アナリティクス（Cookie）を使っています。個人を特定する情報は集めていません。</div></footer>
+</div></body></html>
