@@ -22,9 +22,9 @@ window.MORK_APPS = [
     genre: "ブック",
     catch: "PDF・EPUB・Web ページを、声で読み上げる。",
     platforms: ["ios"],
-    status: "soon",
-    released: null,
-    appStore: null,
+    status: "released",
+    released: "2026-12-28",
+    appStore: "https://apps.apple.com/jp/app/apple-store/id6852162355?pt=129773337&ct=site&mt=8",
     icon: "assets/kikuyomi-icon.jpg",
     color: "#24305a"
   },
