@@ -17,6 +17,19 @@
    color     : カードに少しだけ使うアプリの色（白い文字が 4.5:1 以上で読める濃さにする） */
 window.MORK_APPS = [
   {
+    id: "kuruhon",
+    name: "くるまのホンネ",
+    genre: "ライフスタイル",
+    catch: "実燃費・車検代・値引きを、持ち主の数字で見られる車のアプリ。",
+    platforms: ["ios"],
+    status: "released",
+    released: "2026-12-29",
+    appStore: "https://apps.apple.com/jp/app/apple-store/id6852350878?pt=129773337&ct=site&mt=8",
+    icon: "assets/kuruhon-icon.jpg",
+    page: false,
+    color: "#8a5a00"
+  },
+  {
     id: "yomiage",
     name: "キクヨミ",
     genre: "ブック",
