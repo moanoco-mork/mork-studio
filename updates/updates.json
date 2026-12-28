@@ -77,6 +77,14 @@
    "color": "#24305a",
    "lang": "ja",
    "appId": "6852162355"
+  },
+  "honne": {
+   "name": "くるまのホンネ",
+   "icon": "assets/honne-icon.png",
+   "color": "#1f3766",
+   "lang": "ja",
+   "appId": "6852350878",
+   "url": "https://apps.apple.com/jp/app/id6852350878"
   }
  },
  "items": [
@@ -1056,6 +1064,14 @@
     "追加の声で、「何でも」を正しく読むようにしました",
     "画面の言葉を、分かりやすく見直しました"
    ],
+   "en": [],
+   "auto": true
+  },
+  {
+   "app": "honne",
+   "version": "1.0.0",
+   "date": "2026-12-29",
+   "ja": [],
    "en": [],
    "auto": true
   }
