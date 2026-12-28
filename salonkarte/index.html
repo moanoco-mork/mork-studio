@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G6QLQ80EHX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-G6QLQ80EHX');</script>
+<title>ひとりサロンカルテ｜ひとりのサロンの、顧客管理・予約・売上アプリ</title>
+<meta name="description" content="ひとりでサロンをしている方のための、お客さまのカルテアプリです。前回の内容とアレルギーなどの注意が、いちばん上に出ます。お客さま30人まで無料。会員登録も広告もありません。">
+<link rel="canonical" href="https://mork-studio.net/salonkarte/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="MORK STUDIO"><meta property="og:title" content="ひとりサロンカルテ｜ひとりのサロンの、顧客管理・予約・売上アプリ"><meta property="og:description" content="ひとりでサロンをしている方のための、お客さまのカルテアプリです。前回の内容とアレルギーなどの注意が、いちばん上に出ます。お客さま30人まで無料。会員登録も広告もありません。"><meta property="og:url" content="https://mork-studio.net/salonkarte/"><meta property="og:image" content="https://mork-studio.net/assets/salonkarte/og.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@mork_studio">
+<link rel="icon" type="image/png" href="../assets/favicon.png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1f5c4a;--red:#a9c4b5;--paper:#f6f0e3;--ink:#17302a;--sub:#4d625b;--line:#ddd3bd;--tint:#e2efea}
+*{box-sizing:border-box}html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Zen Kaku Gothic New",system-ui,sans-serif;font-size:19px;line-height:1.85}
+a{color:var(--navy)}img{max-width:100%;height:auto;display:block}p{margin:0 0 14px}
+a:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.i{display:inline-block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.bar{position:sticky;top:0;z-index:50;background:var(--paper)}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:2px solid var(--ink)}
+header nav a{color:var(--ink);text-decoration:none;font-weight:700;margin-left:18px;font-size:15px}
+.crumb{font-size:14px;color:var(--sub);margin:14px 0}.crumb a{color:var(--sub)}
+h1,h2,h3{font-weight:900;line-height:1.4;margin:0;letter-spacing:.01em}
+.hero{background:var(--red);color:var(--ink);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:start;padding-top:56px}
+.id{display:flex;gap:14px;align-items:center;font-weight:900;font-size:24px;line-height:1.3}.id img{width:68px;height:68px;border-radius:16px;border:2px solid var(--navy)}
+.id small{display:block;font-weight:700;font-size:15px}
+h1{font-size:54px;line-height:1.35;margin:30px 0 22px}h1 mark{background:var(--navy);color:#fff;border-radius:10px;padding:0 14px 4px;display:inline-block}
+.hero p{font-size:21px;max-width:24em}
+.soon{display:inline-block;font-weight:900;font-size:20px;border:3px dashed currentColor;border-radius:14px;padding:10px 24px;margin:8px 0 56px}
+.phone{justify-self:center;width:330px;max-width:82%;border:9px solid var(--ink);border-bottom:0;border-radius:46px 46px 0 0;overflow:hidden;height:560px;background:#fff}
+section{padding:72px 0}section.w{background:#fff}
+h2{font-size:36px;margin-bottom:18px}
+.two{display:grid;grid-template-columns:1fr 340px;gap:56px;align-items:center}
+.shot{margin:0;border:2px solid var(--line);border-radius:26px;overflow:hidden;background:#fff}
+ol.st{list-style:none;margin:26px 0 0;padding:0;counter-reset:s}ol.st li{counter-increment:s;padding:0 0 20px 60px;position:relative}
+ol.st li::before{content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:50%;background:var(--navy);color:#fff;font-weight:900;font-size:21px;line-height:42px;text-align:center}
+ol.st b{display:block;font-size:22px;font-weight:900}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:28px 0}
+.pay div{background:var(--paper);border-radius:18px;padding:26px 28px}.pay div+div{background:var(--navy);color:#fff}
+.pay span{display:block;font-weight:900;font-size:21px}.pay strong{display:block;font-weight:900;font-size:56px;line-height:1.3}.pay strong small{font-size:26px}
+ul.dot{margin:18px 0 0;padding-left:1.2em}ul.dot li{margin-bottom:10px}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin:24px 0 0}dl div{border-top:2px solid var(--line);padding:18px 0}dt{font-weight:900;font-size:21px}dd{margin:4px 0 0}
+.note{font-size:16px;color:var(--sub)}
+.end{text-align:center;background:var(--navy);color:#fff}.end a{color:#fff}.end .soon{margin:10px 0 24px}
+footer{padding:28px 0 40px;font-size:15px;color:var(--sub)}footer a{color:var(--sub);margin-right:14px}
+@media (max-width:820px){
+.hero .wrap{grid-template-columns:1fr;gap:8px;padding-top:32px}h1{font-size:40px;margin:22px 0 16px}.hero p{font-size:20px}.soon{margin-bottom:34px}.phone{height:430px;width:300px}
+section{padding:52px 0}h2{font-size:29px}.two{grid-template-columns:1fr;gap:28px}.shot{max-width:340px;justify-self:center}.shot.wide{max-width:460px}
+.pay,dl{grid-template-columns:1fr}}
+@media (max-width:560px){header.top{flex-wrap:wrap;row-gap:10px;padding:14px 0}header.top nav{display:flex;width:100%;justify-content:space-between}header.top nav a{margin-left:0;font-size:14px}}
+@media (max-width:380px){h1{font-size:34px}h2{font-size:26px}}
+@media (max-width:560px){h1{font-size:38px}h1 mark{padding:0 9px 3px;white-space:nowrap}}
+@media (max-width:380px){h1{font-size:33px}}
+.not{border:2px solid var(--navy);border-radius:18px;padding:24px 28px;background:#fff}.not p:last-child{margin:0}
+.hero .wrap{align-items:end}.hero .pic{justify-self:center;width:440px;max-width:100%}.shot{border:0}
+.shot.ipad{max-width:none;width:100%;margin-top:28px}.pay p{margin:0}.pay div{background:#fff}.pay div+div{background:var(--navy)}
+ul.kind{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;gap:10px}ul.kind li{background:var(--tint);border-radius:999px;padding:5px 18px;font-weight:700}
+@media (max-width:820px){.shot.ipad{max-width:none}.hero .pic{width:340px}}
+</style>
+</head><body>
+<div class="bar"><div class="wrap"><header class="top"><a class="logo" href="../"><img src="../assets/mork-logo-ink.png" alt="MORK STUDIO" width="209" height="40" style="display:block;height:40px;width:auto;max-width:52vw;object-fit:contain"></a><nav><a href="../#apps">アプリ</a><a href="../#whatsnew">What's new</a><a href="../team/">スタッフ</a><a href="https://note.com/mork_studio">開発記</a></nav></header></div></div>
+<div class="wrap"><p class="crumb"><a href="../">ホーム</a> ＞ ひとりサロンカルテ</p></div>
+<main>
+<div class="hero"><div class="wrap"><div>
+<div class="id"><img src="../assets/salonkarte-icon.jpg" alt="" width="68" height="68"><div>ひとりサロンカルテ<small>顧客管理・予約・売上を、ひとりで簡単に</small></div></div>
+<h1><span class="i">前回の</span><span class="i">内容が、</span><br><mark>すぐわかる</mark></h1>
+<p>ひとりでサロンをしている方のための、お客さまのカルテです。お客さまを選ぶと、アレルギーなどの注意と前回の内容が、いちばん上に出ます。</p>
+<span class="soon">App Store で近日公開</span>
+</div><div class="pic"><img src="../assets/salonkarte/home.jpg" alt="お客さまのページ。今日の予約、注意、前回のメニューと使った物が出ている" width="900" height="1417"></div></div></div>
+
+<section class="w"><div class="wrap two"><div><h2><span class="i">紙のカルテから</span><span class="i">始められる</span></h2>
+<ol class="st"><li><b>紙のカルテを撮る</b>名前・来店日・メニュー・料金などを読み取って入力します。</li><li><b>紙の写真と見比べる</b>読み間違いがないか、保存する前に確認できます。</li><li><b>保存する</b>読み取れなかった所も、写真で残ります。</li></ol></div>
+<figure class="shot"><img src="../assets/salonkarte/paper.jpg" alt="紙のカルテの写真と、読み取った名前や誕生日を見比べる画面" width="760" height="1196" loading="lazy"></figure></div></section>
+
+<section><div class="wrap two"><div><h2><span class="i">音声入力で、</span><span class="i">そのまま記録</span></h2>
+<p>施術のあとに、話すだけです。</p><p>「使ったのはテラコッタの118。右の親指が短くなった。次は少し長めに」。話した内容が、使った物・メモ・次に話すことに分かれて入ります。</p>
+<p>記録は、前回の内容がコピーされた状態で始まります。前回と同じなら、すぐ終わります。</p><p>違う所は、タップして直せます。</p></div>
+<figure class="shot"><img src="../assets/salonkarte/voice.jpg" alt="話したあとの記録の画面。使った物・メモ・次に話すことに色が付いている" width="760" height="1196" loading="lazy"></figure></div></section>
+
+<section class="w"><div class="wrap two"><div><h2><span class="i">予約から、</span><span class="i">カルテをすぐ開く</span></h2>
+<p>カレンダーで予約を管理できます。予約をタップすると、そのお客さまのカルテが開きます。</p><p>そろそろ来店の時期のお客さまも、一覧でわかります。</p></div>
+<figure class="shot"><img src="../assets/salonkarte/calendar.jpg" alt="12月のカレンダーと、28日の予約の一覧" width="760" height="1196" loading="lazy"></figure></div></section>
+
+<section><div class="wrap two"><div><h2><span class="i">今月の売上が、</span><span class="i">ひと目でわかる</span></h2>
+<p>記録した料金から、今月の合計と日ごとの内訳を出します。</p>
+<ul class="dot"><li>施術の前とあとの写真を、並べて比較</li><li>メニューや使う物の一覧を、お店に合わせて編集</li><li>CSV のインポートとエクスポート</li></ul></div>
+<figure class="shot"><img src="../assets/salonkarte/sales.jpg" alt="今月の売上の合計と、日ごとの売上の一覧" width="760" height="1196" loading="lazy"></figure></div></section>
+
+<section class="w"><div class="wrap"><h2><span class="i">お店の業種に</span><span class="i">合わせて始められます</span></h2>
+<p>業種を選ぶと、よく使うメニューが入った状態で始まります。</p>
+<ul class="kind"><li>ヘアサロン</li><li>ネイル</li><li>まつげ・眉</li><li>エステ</li><li>脱毛</li><li>ホワイトニング</li><li>リラクゼーション</li><li>整体</li><li>ストレッチ・ジム</li><li>その他</li></ul></div></section>
+
+<section><div class="wrap"><h2><span class="i">お客さま30人まで、</span><span class="i">すべて無料</span></h2>
+<div class="pay"><div><span>お客さま30人まで</span><strong>0<small>円</small></strong><p>すべての機能を使えます。</p></div><div><span>31人目から</span><strong>580<small>円／月</small></strong><p>年額プランは 5,800円（1年）です。</p></div></div>
+<p>解約したあとも、それまでの記録の閲覧・編集・来店記録の追加・エクスポートは、そのまま使えます。</p>
+<p class="note">プランは、現在の期間が終わる24時間前までに解約しない限り、自動で更新されます。</p></div></section>
+
+<section class="w"><div class="wrap"><h2><span class="i">記録は、あなたの</span><span class="i">iPhone・iPad と&nbsp;</span><span class="i">iCloud だけ</span></h2>
+<p>開発者には見えません。会員登録も広告もありません。</p>
+<ul class="dot"><li>iCloud で同期すると、iPhone と iPad の両方で使えます。</li><li>自動で作成されるバックアップから、復元できます。</li><li>Face ID などでロックできます。</li></ul>
+<p style="margin-top:20px"><a href="privacy/">プライバシーポリシーを読む</a></p>
+<figure class="shot ipad"><img src="../assets/salonkarte/ipad.jpg" alt="iPad で開いたお客さまのページ" width="1400" height="765" loading="lazy"></figure></div></section>
+
+<section><div class="wrap"><h2>よくある質問</h2>
+<dl><div><dt>機種変更をしたら、記録はどうなりますか</dt><dd>アプリの iCloud の同期がオンなら、同じ Apple Account で開くと記録を引き継げます。</dd></div>
+<div><dt>お客さまがネットから予約できますか</dt><dd>その機能はありません。予約は、お店の方がカレンダーに入れます。</dd></div>
+<div><dt>紙のカルテは、全部読み取れますか</dt><dd>名前・来店日・メニュー・料金などを読み取ります。読み間違いもあるので、確認してから保存してください。</dd></div>
+<div><dt>スタッフと一緒に使えますか</dt><dd>スタッフどうしで共有する機能と、レジの機能はありません。</dd></div>
+<div><dt>解約はどうすればできますか</dt><dd>iPhone の「設定」→ 自分の名前 →「サブスクリプション」からできます。</dd></div>
+<div><dt>病院のカルテとして使えますか</dt><dd>使えません。サロンでの施術の記録のためのアプリです。</dd></div>
+<div><dt>ほかのアプリの顧客名簿を使えますか</dt><dd>CSV のファイルがあれば、インポートできます。</dd></div></dl>
+<h2 style="margin-top:44px">お問い合わせ</h2><p><a href="mailto:support@mork-studio.net">support@mork-studio.net</a></p></div></section>
+
+<section class="end"><div class="wrap"><h2><span class="i">前回の内容が、</span><span class="i">すぐわかる</span></h2><span class="soon">App Store で近日公開</span>
+<p><span class="i">iPhone・iPad</span><span class="i">（iOS 26・iPadOS 26 以降）</span></p><p class="i" style="font-size:16px">画面のお客さまの名前と記録は、見本です。</p></div></section>
+</main>
+<footer><div class="wrap"><a href="../">MORK STUDIO</a><a href="privacy/">プライバシーポリシー</a><br>&copy; 2026 MORK STUDIO<br>このサイトでは、アクセス数を知るために Google アナリティクス（Cookie）を使っています。個人を特定する情報は集めていません。</div></footer>
+</body></html>
