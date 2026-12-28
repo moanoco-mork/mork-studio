@@ -70,9 +70,23 @@
    "color": "#1f3766",
    "lang": "en",
    "appId": "6848287830"
+  },
+  "yomiage": {
+   "name": "キクヨミ",
+   "icon": "assets/kikuyomi-icon.jpg",
+   "color": "#24305a",
+   "lang": "ja",
+   "appId": "6852162355"
   }
  },
  "items": [
+  {
+   "app": "yomiage",
+   "version": "1.0",
+   "date": "2026-12-28",
+   "ja": [],
+   "en": []
+  },
   {
    "app": "pontabi",
    "version": "1.0.0",
