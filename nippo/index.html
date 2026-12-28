@@ -86,10 +86,10 @@ footer a{color:var(--muted);margin-right:14px}
 
 <section id="send"><h2>送り先ごとの設定</h2><p class="sec-lead">アプリの「設定」→「いつもの送り先・仕事の時間」で、送り先を1つ選びます。どの送り先も、送る前に下書きの画面で中身を見て直せます。勝手に送ることはありません。</p>
 <div class="cards">
-<div class="card"><b>Gmail（準備中）</b>アプリの中で Google にログインすると、あなたの Gmail アドレスから直接送ります。送ったメールは、Gmail の「送信済み」に残ります。<br><br><b style="font-size:15px">設定</b>「Google でログイン」→ 宛先（1行に1つ）・CC・件名のひな形・自分の名前を入れる →「試しに送る（自分あて）」で確かめる。<br><br><span class="note">Google の確認が済むまで、一般の方はまだ使えません。使えるようになったら、このページでお知らせします。会社の Google Workspace が外部アプリを止めている場合は、管理者の許可が要ることがあります。</span></div>
-<div class="card"><b>Slack</b>決めたチャンネルに、日報を投稿します。Slack アプリは開きません。<br><br><b style="font-size:15px">設定</b>Slack で「Incoming Webhook」を追加 → 日報を送るチャンネルを選ぶ → 出てきた URL をアプリに貼る → チャンネル名を入れる →「試しに送る」で確かめる。<br><br><span class="note">ワークスペースの設定によっては、アプリの追加に管理者の承認が要ります。</span></div>
-<div class="card"><b>Microsoft Teams</b>決めたチャンネルに、題と本文を投稿します。Teams アプリは開きません。<br><br><b style="font-size:15px">設定</b>日報を送るチャンネルで「ワークフロー」→「Webhook 要求を受信したらチャネルに投稿する」を作る → 出てきた URL をアプリに貼る →「試しに送る」で確かめる。<br><br><span class="note">組織の設定によっては、ワークフローを作るのに管理者の許可が要ります。</span></div>
-<div class="card"><b>メール</b>宛先・CC・件名・本文が入ったメールの画面が開きます。最後の「送信」はご自身で押します。<br><br><b style="font-size:15px">設定</b>宛先・CC・件名のひな形・自分の名前を入れるだけです。<br><br><span class="note">iPhone の「メール」アプリにアカウントが入っている必要があります。</span></div>
+<div class="card"><b>Gmail（準備中）</b>アプリの中で Google にログインすると、あなたの Gmail アドレスから直接送ります。送ったメールは、Gmail の「送信済み」に残ります。<br><br><b style="font-size:15px">設定</b>「Google でログイン」→ 宛先（1行に1つ）・CC・件名のテンプレート・自分の名前を入れる →「テスト送信（自分あて）」（現在のバージョンでは「試しに送る（自分あて）」）で確かめる。<br><br><span class="note">Google の確認が済むまで、一般の方はまだ使えません。使えるようになったら、このページでお知らせします。会社の Google Workspace が外部アプリを止めている場合は、管理者の許可が要ることがあります。</span></div>
+<div class="card"><b>Slack</b>決めたチャンネルに、日報を投稿します。Slack アプリは開きません。<br><br><b style="font-size:15px">設定</b>Slack で「Incoming Webhook」を追加 → 日報を送るチャンネルを選ぶ → 出てきた URL をアプリに貼る → チャンネル名を入れる →「テスト送信」（現在のバージョンでは「試しに送る」）で確かめる。<br><br><span class="note">ワークスペースの設定によっては、アプリの追加に管理者の承認が要ります。</span></div>
+<div class="card"><b>Microsoft Teams</b>決めたチャンネルに、題と本文を投稿します。Teams アプリは開きません。<br><br><b style="font-size:15px">設定</b>日報を送るチャンネルで「ワークフロー」→「Webhook 要求を受信したらチャネルに投稿する」を作る → 出てきた URL をアプリに貼る →「テスト送信」（現在のバージョンでは「試しに送る」）で確かめる。<br><br><span class="note">組織の設定によっては、ワークフローを作るのに管理者の許可が要ります。</span></div>
+<div class="card"><b>メール</b>宛先・CC・件名・本文が入ったメールの画面が開きます。最後の「送信」はご自身で押します。<br><br><b style="font-size:15px">設定</b>宛先・CC・件名のテンプレート（現在のバージョンでは「件名のひな形」）・自分の名前を入れるだけです。<br><br><span class="note">iPhone の「メール」アプリにアカウントが入っている必要があります。</span></div>
 <div class="card"><b>ほかの方法で送る</b>iPhone の共有の画面から、LINE など好きなアプリに渡せます。<br><br><span class="note">LINE WORKS には、まだ対応していません。</span></div>
 </div>
 <h3 style="font-size:22px;font-weight:900;margin:36px 0 8px">はじめの設定（くわしい手順）</h3>
@@ -111,8 +111,8 @@ footer a{color:var(--muted);margin-right:14px}
 </ol>
 <p><b>アプリに貼る</b></p><ol>
 <li>てくてく営業日報の送り先で「Slack」を選びます。</li>
-<li>コピーした URL を貼り、チャンネル名（表示用）を入れます。</li>
-<li>「試しに送る」を押し、Slack のチャンネルに届いたら完了です。</li>
+<li>コピーした URL を「Webhook」（現在のバージョンでは「受け口」）の欄に貼り、チャンネル名（表示用）を入れます。</li>
+<li>「テスト送信」（現在のバージョンでは「試しに送る」）を押し、Slack のチャンネルに届いたら完了です。</li>
 </ol>
 <p class="note">ワークスペースによっては、アプリを足すのに管理者の承認が要ります。その場合は、管理者に頼んでください。URL を知っている人は誰でもそのチャンネルに投稿できるので、ほかの人には教えないでください。</p></details>
 <details><summary>Microsoft Teams の設定</summary>
@@ -125,24 +125,24 @@ footer a{color:var(--muted);margin-right:14px}
 </ol>
 <p><b>アプリに貼る</b></p><ol>
 <li>てくてく営業日報の送り先で「Teams」を選びます。</li>
-<li>コピーした URL を貼ります。</li>
-<li>「試しに送る」を押し、チャンネルに届いたら完了です。</li>
+<li>コピーした URL を「Webhook」（現在のバージョンでは「受け口」）の欄に貼ります。</li>
+<li>「テスト送信」（現在のバージョンでは「試しに送る」）を押し、チャンネルに届いたら完了です。</li>
 </ol>
 <p class="note">Teams の画面の言葉は、版によって少しちがうことがあります。会社の設定でワークフローが使えない場合は、管理者に頼んでください。URL はほかの人に教えないでください。</p></details>
 <details><summary>Gmail の設定（準備中）</summary><ol>
 <li>送り先で「Gmail」を選び、「Google でログイン」を押します。</li>
 <li>Google のログイン画面で、日報を送るアカウントを選びます。</li>
 <li>許可の画面で、「メールを送る」と「カレンダーを読む」を許可します。受信箱を読むことや、予定を変えることはしません。</li>
-<li>宛先（1行に1つ）・CC・件名のひな形・自分の名前を入れます。</li>
-<li>「試しに送る（自分あて）」を押し、自分の Gmail に届いたら完了です。</li>
+<li>宛先（1行に1つ）・CC・件名のテンプレート（現在のバージョンでは「件名のひな形」）・自分の名前を入れます。</li>
+<li>「テスト送信（自分あて）」（現在のバージョンでは「試しに送る（自分あて）」）を押し、自分の Gmail に届いたら完了です。</li>
 </ol><p class="note">Google の確認が済むまで、一般の方はまだ使えません。会社の Google Workspace で外部アプリが止められている場合は、管理者の許可が要ります。</p></details>
 <details><summary>メールの設定</summary><ol>
 <li>iPhone の「メール」アプリに、送りたいメールのアカウントが入っているか確かめます。</li>
-<li>送り先で「メール」を選び、宛先・CC・件名のひな形・自分の名前を入れます。</li>
+<li>送り先で「メール」を選び、宛先・CC・件名のテンプレート（現在のバージョンでは「件名のひな形」）・自分の名前を入れます。</li>
 <li>日報を送るときは、「送る」でメールの画面が開くので、中身を見て「送信」を押します。</li>
 </ol></details>
 </div>
-<p class="note" style="margin-top:16px">件名のひな形には {期間}・{種類}・{名前} が使えます（例：「12月1日(月) 日報 山田 花子」）。仕事の時間（移動距離を数える時間）は、はじめは 9:00〜18:00 です。</p></section>
+<p class="note" style="margin-top:16px">件名のテンプレートには {期間}・{種類}・{名前} が使えます（例：「12月1日(月) 日報 山田 花子」）。仕事の時間（移動距離を数える時間）は、はじめは 9:00〜18:00 です。</p></section>
 
 <section><h2>料金</h2><div class="cards"><div class="card"><b>10回まで無料</b>まずは10回、日報を作って送ってみてください。</div><div class="card"><b>続けるなら 880円の買い切り</b>1回だけの支払いで、ずっと使えます。毎月の支払いはありません。広告も出ません。</div></div></section>
 
