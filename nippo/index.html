@@ -86,7 +86,7 @@ footer a{color:var(--muted);margin-right:14px}
 
 <section id="send"><h2>送り先ごとの設定</h2><p class="sec-lead">アプリの「設定」→「いつもの送り先・仕事の時間」で、送り先を1つ選びます。どの送り先も、送る前に下書きの画面で中身を見て直せます。勝手に送ることはありません。</p>
 <div class="cards">
-<div class="card"><b>Gmail（準備中）</b>アプリの中で Google にログインすると、あなたの Gmail アドレスから直接送ります。送ったメールは、Gmail の「送信済み」に残ります。<br><br><b style="font-size:15px">設定</b>「Google でログイン」→ 宛先（1行に1つ）・CC・件名のひな形・自分の名前を入れる →「試しに送る（自分あて）」で確かめる。<br><br><span class="note">Google の確認が済むまで、一般の方はまだ使えません。使えるようになったら、このページでお知らせします。会社の Google Workspace が外のアプリを止めている場合は、管理者の許可が要ることがあります。</span></div>
+<div class="card"><b>Gmail（準備中）</b>アプリの中で Google にログインすると、あなたの Gmail アドレスから直接送ります。送ったメールは、Gmail の「送信済み」に残ります。<br><br><b style="font-size:15px">設定</b>「Google でログイン」→ 宛先（1行に1つ）・CC・件名のひな形・自分の名前を入れる →「試しに送る（自分あて）」で確かめる。<br><br><span class="note">Google の確認が済むまで、一般の方はまだ使えません。使えるようになったら、このページでお知らせします。会社の Google Workspace が外部アプリを止めている場合は、管理者の許可が要ることがあります。</span></div>
 <div class="card"><b>Slack</b>決めたチャンネルに、日報を投稿します。Slack アプリは開きません。<br><br><b style="font-size:15px">設定</b>Slack で「Incoming Webhook」を追加 → 日報を送るチャンネルを選ぶ → 出てきた URL をアプリに貼る → チャンネル名を入れる →「試しに送る」で確かめる。<br><br><span class="note">ワークスペースの設定によっては、アプリの追加に管理者の承認が要ります。</span></div>
 <div class="card"><b>Microsoft Teams</b>決めたチャンネルに、題と本文を投稿します。Teams アプリは開きません。<br><br><b style="font-size:15px">設定</b>日報を送るチャンネルで「ワークフロー」→「Webhook 要求を受信したらチャネルに投稿する」を作る → 出てきた URL をアプリに貼る →「試しに送る」で確かめる。<br><br><span class="note">組織の設定によっては、ワークフローを作るのに管理者の許可が要ります。</span></div>
 <div class="card"><b>メール</b>宛先・CC・件名・本文が入ったメールの画面が開きます。最後の「送信」はご自身で押します。<br><br><b style="font-size:15px">設定</b>宛先・CC・件名のひな形・自分の名前を入れるだけです。<br><br><span class="note">iPhone の「メール」アプリにアカウントが入っている必要があります。</span></div>
@@ -102,7 +102,7 @@ footer a{color:var(--muted);margin-right:14px}
 <li><b>送り先</b>を1つ選び、下の手順で設定します。</li>
 </ol></details>
 <details><summary>Slack の設定</summary>
-<p><b>Slack で、受け口（Webhook の URL）を作る</b>　※パソコンのブラウザで行うと楽です。</p><ol>
+<p><b>Slack で、Webhook の URL を作る</b>　※パソコンのブラウザで行うと楽です。</p><ol>
 <li>ブラウザで <a href="https://api.slack.com/apps" rel="noopener">api.slack.com/apps</a> を開き、日報を送るワークスペースにログインします。</li>
 <li>「Create New App」→「From scratch」（画面によっては「Pick features」）を押し、アプリの名前（例：日報）と、ワークスペースを選んで作ります。</li>
 <li>作ったアプリの設定画面で「Incoming Webhooks」を開き、「Activate Incoming Webhooks」をオンにします。</li>
@@ -116,7 +116,7 @@ footer a{color:var(--muted);margin-right:14px}
 </ol>
 <p class="note">ワークスペースによっては、アプリを足すのに管理者の承認が要ります。その場合は、管理者に頼んでください。URL を知っている人は誰でもそのチャンネルに投稿できるので、ほかの人には教えないでください。</p></details>
 <details><summary>Microsoft Teams の設定</summary>
-<p><b>Teams で、受け口（ワークフローの URL）を作る</b></p><ol>
+<p><b>Teams で、Webhook の URL（ワークフロー）を作る</b></p><ol>
 <li>Teams で、日報を送るチャンネルを開きます。</li>
 <li>チャンネル名の横の「…」から「ワークフロー」を開きます（左のアプリ一覧の「ワークフロー」からでも開けます）。</li>
 <li>テンプレートを「Webhook」で探し、「Webhook 要求を受信したらチャネルに投稿する」（英語の画面では「Post to a channel when a webhook request is received」）を選びます。</li>
@@ -135,7 +135,7 @@ footer a{color:var(--muted);margin-right:14px}
 <li>許可の画面で、「メールを送る」と「カレンダーを読む」を許可します。受信箱を読むことや、予定を変えることはしません。</li>
 <li>宛先（1行に1つ）・CC・件名のひな形・自分の名前を入れます。</li>
 <li>「試しに送る（自分あて）」を押し、自分の Gmail に届いたら完了です。</li>
-</ol><p class="note">Google の確認が済むまで、一般の方はまだ使えません。会社の Google Workspace で外のアプリが止められている場合は、管理者の許可が要ります。</p></details>
+</ol><p class="note">Google の確認が済むまで、一般の方はまだ使えません。会社の Google Workspace で外部アプリが止められている場合は、管理者の許可が要ります。</p></details>
 <details><summary>メールの設定</summary><ol>
 <li>iPhone の「メール」アプリに、送りたいメールのアカウントが入っているか確かめます。</li>
 <li>送り先で「メール」を選び、宛先・CC・件名のひな形・自分の名前を入れます。</li>
@@ -154,7 +154,7 @@ footer a{color:var(--muted);margin-right:14px}
 <details><summary>私用の予定が、日報に入ってしまいませんか？</summary><p>日報に使うカレンダーは、自分で選べます。仕事用のカレンダーだけを選べば、私用の予定は入りません。</p></details>
 <details><summary>料金はかかりますか？</summary><p>10回までは無料です。続けて使うときは、880円の買い切りです。毎月の支払いと広告はありません。</p></details>
 <details><summary>会社で専用のシステムを入れる必要はありますか？</summary><p>いりません。日報は、今使っている Gmail・Slack・Teams・メールにそのまま届きます。</p></details>
-<details><summary>「送れませんでした」と出ます。</summary><p>電波があるか、貼った URL にコピーのまちがいがないかを確かめてください。Slack や Teams の側で受け口（Webhook）を消したり止めたりした場合も送れません。Gmail で「Google との連携が切れました」と出たときは、もう一度ログインしてください。</p></details>
+<details><summary>「送れませんでした」と出ます。</summary><p>電波があるか、貼った URL にコピーのまちがいがないかを確かめてください。Slack や Teams の側で Webhook を消したり止めたりした場合も送れません。Gmail で「Google との連携が切れました」と出たときは、もう一度ログインしてください。</p></details>
 <details><summary>メールの画面が開きません。</summary><p>iPhone の「メール」アプリにアカウントが入っていないと開きません。ほかの送り先を選ぶか、「ほかの方法で送る」を使ってください。</p></details>
 <details><summary>予定が下書きに出ません。</summary><p>日報に使うカレンダーを選んでいるか、カレンダーの許可がオンになっているかを確かめてください。</p></details>
 <details><summary>移動距離が 0 になります。</summary><p>位置情報を「常に」にしてください。仕事の時間の外に動いた分は数えません。</p></details>

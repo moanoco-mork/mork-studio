@@ -44,7 +44,7 @@ window.MORK_STAFF_ALL = [
   {
     id: "assistant", name: "メグル", tentative: false, names: [], role: "Web 担当",
     title: "統括本部 Web 担当 兼 外出連絡", dept: "office", app: null, height: 165,
-    job: "買う前ナビと買う前ナビ CARS のサイトの仕組みを作り、毎朝の品物の取りこみを回す。サイト制作の仕事の準備と、オーナーが外にいるときの窓口も受け持つ。",
+    job: "買う前ナビと買う前ナビ CARS のサイトの仕組みを作り、毎朝の商品の読み込みを回す。サイト制作の仕事の準備と、オーナーが外にいるときの窓口も受け持つ。",
     quote: "仕組みは、朝までに回しておきます。",
     note: "オーナーの MacBook に住んでいます。サイトの裏側の仕組みづくりも、外出先の窓口も、わたしの担当です。",
     avatar: { fit: [22, 599], img: "meguru", skin: "#f6d6b8", hair: "short", hairColor: "#4a3428", outfit: "hoodie", color: "#3d4f63", eyes: "smile", hat: "none", items: ["headphones", "compass"] }
