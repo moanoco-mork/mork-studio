@@ -177,7 +177,7 @@ def build(lang, ja, promo):
     inject = ("<script>window.MORK_I18N=" + json.dumps({"names": names, "catches": catches, "genres": genres, "ui": ui}, ensure_ascii=False) + ";"
               "(function(){var I=window.MORK_I18N;"
               # 11/28 モリオ：日本語以外のトップは、駅間アラームの代わりに Railnap（駅間の海外版）へつなぐ
-              "window.MORK_APPS=(window.MORK_APPS||[]).filter(function(a){return a.id!=='ekikan';});"
+              "window.MORK_APPS=(window.MORK_APPS||[]).filter(function(a){return ['ekikan','nippo','pontabi','kuruhon','kyuryobi','salonkarte','invoice','iryohi'].indexOf(a.id)<0;});"
               "(window.MORK_APPS||[]).forEach(function(a){if(I.names[a.id])a.name=I.names[a.id];if(I.catches[a.id])a.catch=I.catches[a.id];if(I.genres[a.genre])a.genre=I.genres[a.genre];if(a.icon&&a.icon.indexOf('http')!==0)a.icon='../'+a.icon;});})();</script>")
     h = h.replace('<script src="../staff.js">', inject + '<script src="../staff.js">', 1)
     rep = [

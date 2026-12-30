@@ -287,12 +287,12 @@ else say.textContent=j.error=='busy'?'続けて送ることはできません。
   var apps = (window.MORK_APPS || []).slice();
   var PLATFORM = { ios: "iPhone", android: "Android" };
 
-  /* 新しい順：近日公開（released なし）を先頭、そのあと公開日が新しい順 */
+  /* 公開中を新しい順に並べ、そのあとに近日公開（released なし） */
   apps.sort(function (a, b) {
     if (!!a.last !== !!b.last) return a.last ? 1 : -1; /* last: true は一番下 */
     if (!a.released && !b.released) return 0;
-    if (!a.released) return -1;
-    if (!b.released) return 1;
+    if (!a.released) return 1;
+    if (!b.released) return -1;
     return b.released.localeCompare(a.released);
   });
 
@@ -350,7 +350,7 @@ else say.textContent=j.error=='busy'?'続けて送ることはできません。
   apps.forEach(function (a) {
     if (a.page === false) return;
     ul.appendChild(el("li", {}, [el("a", { href: BASE + a.id + "/", text: a.name })]));
-    ul.appendChild(el("li", {}, [el("a", { href: BASE + (a.privacy || a.id + "/privacy.html"), text: "プライバシー" })]));
+    ul.appendChild(el("li", {}, [el("a", { href: (/^https/.test(a.privacy || "") ? "" : BASE) + (a.privacy || a.id + "/privacy.html"), text: "プライバシー" })]));
   });
   var staff = window.MORK_STAFF || [];
   document.getElementById("n-staff").textContent = staff.length;

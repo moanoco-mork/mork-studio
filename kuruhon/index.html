@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>くるまのホンネ｜実燃費・車検代・値引きを、持ち主の数字で見る車のアプリ</title>
+<meta name="description" content="くるまのホンネは、持ち主が入力した実際の燃費・車検代・値引きを、車種ごとに見られる無料の iPhone アプリです。見るだけなら会員登録はいりません。">
+<link rel="canonical" href="https://mork-studio.net/kuruhon/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="MORK STUDIO"><meta property="og:title" content="くるまのホンネ｜実燃費・車検代・値引きを、持ち主の数字で見る車のアプリ"><meta property="og:description" content="くるまのホンネは、持ち主が入力した実際の燃費・車検代・値引きを、車種ごとに見られる無料の iPhone アプリです。見るだけなら会員登録はいりません。"><meta property="og:url" content="https://mork-studio.net/kuruhon/"><meta property="og:image" content="https://mork-studio.net/assets/kuruhon/og.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@mork_studio">
+<link rel="icon" type="image/png" href="../assets/favicon.png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#15171a;--red:#f2b33d;--paper:#faf5ea;--ink:#15171a;--sub:#5a5750;--line:#ddd5c3;--tint:#f6ecd3}
+*{box-sizing:border-box}html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Zen Kaku Gothic New",system-ui,sans-serif;font-size:19px;line-height:1.85}
+a{color:var(--navy)}img{max-width:100%;height:auto;display:block}p{margin:0 0 14px}
+a:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.i{display:inline-block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.bar{position:sticky;top:0;z-index:50;background:var(--paper)}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:2px solid var(--ink)}
+header nav a{color:var(--ink);text-decoration:none;font-weight:700;margin-left:18px;font-size:15px}
+.crumb{font-size:14px;color:var(--sub);margin:14px 0}.crumb a{color:var(--sub)}
+h1,h2,h3{font-weight:900;line-height:1.4;margin:0;letter-spacing:.01em}
+.hero{background:var(--red);color:var(--ink);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:start;padding-top:56px}
+.id{display:flex;gap:14px;align-items:center;font-weight:900;font-size:24px;line-height:1.3}.id img{width:68px;height:68px;border-radius:16px}
+.id small{display:block;font-weight:700;font-size:15px}
+h1{font-size:54px;line-height:1.35;margin:30px 0 22px}h1 mark{background:var(--navy);color:#f2b33d;border-radius:10px;padding:0 14px 4px;display:inline-block}
+.hero p{font-size:21px;max-width:24em}
+.soon{display:inline-block;font-weight:900;font-size:20px;border:3px dashed currentColor;border-radius:14px;padding:10px 24px;margin:8px 0 56px}
+.phone{justify-self:center;width:330px;max-width:82%;border:9px solid var(--ink);border-bottom:0;border-radius:46px 46px 0 0;overflow:hidden;height:560px;background:#fff}
+section{padding:72px 0}section.w{background:#fff}
+h2{font-size:36px;margin-bottom:18px}
+.two{display:grid;grid-template-columns:1fr 340px;gap:56px;align-items:center}
+.shot{margin:0;border:2px solid var(--line);border-radius:26px;overflow:hidden;background:#fff}
+ol.st{list-style:none;margin:26px 0 0;padding:0;counter-reset:s}ol.st li{counter-increment:s;padding:0 0 20px 60px;position:relative}
+ol.st li::before{content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:50%;background:var(--navy);color:#fff;font-weight:900;font-size:21px;line-height:42px;text-align:center}
+ol.st b{display:block;font-size:22px;font-weight:900}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:28px 0}
+.pay div{background:var(--paper);border-radius:18px;padding:26px 28px}.pay div+div{background:var(--navy);color:#fff}
+.pay span{display:block;font-weight:900;font-size:21px}.pay strong{display:block;font-weight:900;font-size:56px;line-height:1.3}.pay strong small{font-size:26px}
+ul.dot{margin:18px 0 0;padding-left:1.2em}ul.dot li{margin-bottom:10px}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin:24px 0 0}dl div{border-top:2px solid var(--line);padding:18px 0}dt{font-weight:900;font-size:21px}dd{margin:4px 0 0}
+.note{font-size:16px;color:var(--sub)}
+.end{text-align:center;background:var(--navy);color:#fff}.end a{color:#fff}.end .soon{margin:10px 0 24px}
+footer{padding:28px 0 40px;font-size:15px;color:var(--sub)}footer a{color:var(--sub);margin-right:14px}
+@media (max-width:820px){
+.hero .wrap{grid-template-columns:1fr;gap:8px;padding-top:32px}h1{font-size:40px;margin:22px 0 16px}.hero p{font-size:20px}.soon{margin-bottom:34px}.phone{height:430px;width:300px}
+section{padding:52px 0}h2{font-size:29px}.two{grid-template-columns:1fr;gap:28px}.shot{max-width:340px;justify-self:center}.shot.wide{max-width:460px}
+.pay,dl{grid-template-columns:1fr}}
+@media (max-width:560px){header.top{flex-wrap:wrap;row-gap:10px;padding:14px 0}header.top nav{display:flex;width:100%;justify-content:space-between}header.top nav a{margin-left:0;font-size:14px}}
+@media (max-width:380px){h1{font-size:34px}h2{font-size:26px}}
+@media (max-width:560px){h1{font-size:38px}h1 mark{padding:0 9px 3px;white-space:nowrap}}
+@media (max-width:380px){h1{font-size:33px}}
+.not{border:2px solid var(--navy);border-radius:18px;padding:24px 28px;background:#fff}.not p:last-child{margin:0}
+.get{margin:8px 0 56px}.get img{width:180px;height:66px}.get a{display:inline-block}.get .web{display:block;margin-top:12px;font-size:17px;font-weight:700}.cap{font-size:14px;color:var(--sub);margin:8px 4px 0}.end .get{margin:10px 0 24px}@media (max-width:820px){.get{margin-bottom:34px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G6QLQ80EHX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-G6QLQ80EHX');</script>
+</head><body>
+<div class="bar"><div class="wrap"><header class="top"><a class="logo" href="../"><img src="../assets/mork-logo-ink.png" alt="MORK STUDIO" width="209" height="40" style="display:block;height:40px;width:auto;max-width:52vw;object-fit:contain"></a><nav><a href="../#apps">アプリ</a><a href="../#whatsnew">What's new</a><a href="../team/">スタッフ</a><a href="https://note.com/mork_studio">開発記</a></nav></header></div></div>
+<div class="wrap"><p class="crumb"><a href="../">ホーム</a> ＞ くるまのホンネ</p></div>
+<main>
+<div class="hero"><div class="wrap"><div>
+<div class="id"><img src="../assets/kuruhon-icon.jpg" alt="" width="68" height="68"><div>くるまのホンネ<small>みんなの車データベース・無料の iPhone アプリ</small></div></div>
+<h1><span class="i">この車、結局</span><br><mark><span class="i">いくらかかる？</span></mark></h1>
+<p>持ち主が入力した実際の燃費・車検代・値引きを、車種ごとに見られます。見るだけなら、会員登録はいりません。</p>
+<div class="get"><a href="https://apps.apple.com/jp/app/apple-store/id6852350878?pt=129773337&amp;ct=site&amp;mt=8"><img src="../assets/app-store-badge-ja.svg" alt="App Store からダウンロード" width="180" height="66"></a><a class="web" href="https://kuruhon.kaumaenavi.com/?utm_source=mork-studio&amp;utm_medium=referral&amp;utm_campaign=site">Android・パソコンの方はブラウザ版へ</a></div>
+</div><div class="phone"><img src="../assets/kuruhon/home.jpg" alt="車のページの見本。実燃費・本体の値引き・車検代の平均がならんでいる" width="720" height="1510"></div></div></div>
+
+<section class="w"><div class="wrap two"><div><h2><span class="i">自分の燃費は、</span><span class="i">良いほう？</span></h2>
+<p>メーターの平均燃費を入れると、メーカー公表の燃費の何％かが分かります。</p><p>会員登録をすると、同じ車の平均とも比べられます。燃費の記録はグラフになり、次の車検の時期も分かります。</p>
+<p class="note">平均と比べられるのは、ほかの持ち主5人分の数字が集まった車からです。</p></div>
+<div><figure class="shot"><img src="../assets/kuruhon/mileage.jpg" alt="燃費を保存した画面の見本。同じ車の平均とのちがいが出ている" width="720" height="518" loading="lazy"></figure><p class="cap">数字は見本です</p></div></div></section>
+
+<section><div class="wrap two"><div><h2><span class="i">気になる車を、</span><span class="i">並べて</span><span class="i">比べる</span></h2>
+<p>価格・燃費・大きさ・維持費を、1つの表で比べられます。</p><p>国産車と輸入車の、1,500以上の型から選べます。</p>
+<p class="note">比べるには、会員登録が必要です。</p></div>
+<div><figure class="shot"><img src="../assets/kuruhon/compare.jpg" alt="3台の車を並べた比較表の見本" width="720" height="1000" loading="lazy"></figure><p class="cap">数字は見本です</p></div></div></section>
+
+<section class="w"><div class="wrap two"><div><h2><span class="i">買う前に、</span><span class="i">持ち主に</span><span class="i">聞ける</span></h2>
+<p>「3列目は広い？」「雪道は？」など、買う前の疑問を、その車の持ち主に質問できます。</p>
+<p class="note">質問するには、会員登録が必要です。</p></div>
+<div><figure class="shot"><img src="../assets/kuruhon/question.jpg" alt="買う前の人の質問に、持ち主が答えている画面の見本" width="720" height="528" loading="lazy"></figure><p class="cap">投稿は見本です</p></div></div></section>
+
+<section><div class="wrap two"><div><h2><span class="i">フォローするのは、</span><span class="i">人ではなく</span><span class="i">車</span></h2>
+<p>気になる車をフォローすると、新しい投稿と「買う前ナビ CARS」の記事が、タイムラインに届きます。</p></div>
+<div><figure class="shot"><img src="../assets/kuruhon/follow.jpg" alt="タイムラインの見本。フォローした車の写真と投稿が出ている" width="720" height="1283" loading="lazy"></figure><p class="cap">投稿は見本です</p></div></div></section>
+
+<section class="w"><div class="wrap"><h2><span class="i">ほかに</span><span class="i">できること</span></h2>
+<dl><div><dt>満足度とレビュー</dt><dd>愛車の満足度を星5つで評価して、レビューを書けます。</dd></div><div><dt>この車の用品</dt><dd>車のページで、商品の写真と価格を見られます（広告を含みます）。</dd></div></dl></div></section>
+
+<section><div class="wrap two"><div><h2><span class="i">ナンバーと顔は、</span><span class="i">隠してから</span><span class="i">投稿</span></h2>
+<p>写真のナンバープレートと顔は、iPhone の中で自動で隠します。隠す前の写真は送信しません。</p><p>隠れていない所がないか、投稿の前にご自分でも確認してください。</p><p>不適切な投稿は通報できます。見たくない会員の投稿は、ブロックすると表示されなくなります。</p></div>
+<div><figure class="shot"><img src="../assets/kuruhon/mask.jpg" alt="写真のナンバーと顔が隠れたか確かめる画面の見本" width="720" height="1060" loading="lazy"></figure><p class="cap">写真は見本です</p></div></div></section>
+
+<section class="w"><div class="wrap"><h2><span class="i">iPhone はアプリで、</span><span class="i">ほかはブラウザで</span></h2>
+<p>iPhone はアプリで、Android やパソコンはブラウザで使えます。会員は同じです。</p>
+<p><a href="https://kuruhon.kaumaenavi.com/?utm_source=mork-studio&amp;utm_medium=referral&amp;utm_campaign=site">ブラウザ版を開く</a>（はじめにサインインの画面が出ます）</p></div></section>
+
+<section><div class="wrap"><div class="not"><h2><span class="i">使う前に、</span><span class="i">知っておいて</span><span class="i">ほしいこと</span></h2>
+<ul class="dot"><li>持ち主の平均は、<b>5人分の数字が集まった車から</b>表示します。それまでは、ネット上の燃費の投稿の平均や、メーカー公表の燃費を参考として表示します。</li><li>会員登録は18歳以上の方が対象で、Apple または Google のアカウントで行います。</li><li>投稿した数字・写真・文章は、ニックネームとともに公開され、だれでも見られます。</li><li>「この車の用品」と、買う前ナビ CARS の記事には、広告のリンクが含まれます。</li><li>車名は各社の商標です。くるまのホンネは、各メーカーとは関係ありません。</li></ul></div></div></section>
+
+<section class="end"><div class="wrap"><h2><span class="i">この車のホンネを、</span><span class="i">買う前に</span></h2><div class="get"><a href="https://apps.apple.com/jp/app/apple-store/id6852350878?pt=129773337&amp;ct=site&amp;mt=8"><img src="../assets/app-store-badge-ja.svg" alt="App Store からダウンロード" width="180" height="66"></a><a class="web" href="https://kuruhon.kaumaenavi.com/?utm_source=mork-studio&amp;utm_medium=referral&amp;utm_campaign=site">Android・パソコンの方はブラウザ版へ</a></div>
+<p>無料・iPhone（iOS 18 以降）</p>
+<p><a href="https://kuruhon.kaumaenavi.com/support/">お問い合わせ</a>　<a href="https://kuruhon.kaumaenavi.com/terms/">利用規約</a>　<a href="https://kuruhon.kaumaenavi.com/privacy/">プライバシーポリシー</a></p></div></section>
+</main>
+<footer><div class="wrap"><a href="../">MORK STUDIO</a><a href="https://kuruhon.kaumaenavi.com/support/">サポート</a><a href="https://kuruhon.kaumaenavi.com/privacy/">プライバシーポリシー</a><br>&copy; 2026 MORK STUDIO<br>このサイトでは、アクセス数を知るために Google アナリティクス（Cookie）を使っています。個人を特定する情報は集めていません。</div></footer>
+</body></html>

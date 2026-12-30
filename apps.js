@@ -7,7 +7,7 @@
    catch     : 一言（30 字くらいまで）
    platforms : 出している（出す予定の）プラットフォーム ["ios"] / ["ios", "android"]
    status    : "released"（公開中） / "soon"（近日公開）
-   released  : 公開日 "YYYY-MM-DD"。近日公開は null（いちばん上に並ぶ）
+   released  : 公開日 "YYYY-MM-DD"。近日公開は null（公開中のアプリの下に並ぶ）
    appStore  : App Store の URL。近日公開は null
    googlePlay: Google Play の URL（Android 版を出したら足す。無ければ省略）
    icon      : アイコン画像のパス。まだ無ければ null（アプリ名の頭文字の仮アイコンになる）
@@ -16,6 +16,55 @@
    last      : true なら、並びを一番下にする
    color     : カードに少しだけ使うアプリの色（白い文字が 4.5:1 以上で読める濃さにする） */
 window.MORK_APPS = [
+  {
+    id: "kyuryobi",
+    name: "お店の給料日",
+    genre: "ビジネス",
+    catch: "日数と時間を入れるだけ。小さなお店の給与明細を作るアプリ。",
+    platforms: ["ios"],
+    status: "soon",
+    released: null,
+    appStore: null,
+    icon: "assets/kyuryobi-icon.jpg",
+    color: "#0f6b4a"
+  },
+  {
+    id: "salonkarte",
+    name: "ひとりサロンカルテ",
+    genre: "ビジネス",
+    catch: "前回の内容が、すぐわかる。ひとりのサロンの顧客管理・予約・売上。",
+    platforms: ["ios"],
+    status: "soon",
+    released: null,
+    appStore: null,
+    icon: "assets/salonkarte-icon.jpg",
+    privacy: "salonkarte/privacy/",
+    color: "#1f5c4a"
+  },
+  {
+    id: "invoice",
+    name: "ミツモリン",
+    genre: "ビジネス",
+    catch: "見積書も請求書も、スマホで作る。月額料金なしの買い切り。",
+    platforms: ["ios"],
+    status: "soon",
+    released: null,
+    appStore: null,
+    icon: "assets/invoice-icon.jpg",
+    color: "#24406b"
+  },
+  {
+    id: "iryohi",
+    name: "医療費しまっとこ",
+    genre: "ファイナンス",
+    catch: "医療費の領収書を、撮ってためておく。医療費控除のための記録アプリ。",
+    platforms: ["ios"],
+    status: "soon",
+    released: null,
+    appStore: null,
+    icon: "assets/iryohi-icon.jpg",
+    color: "#4b2e6b"
+  },
   {
     id: "kuruhon",
     name: "くるまのホンネ",
@@ -26,7 +75,7 @@ window.MORK_APPS = [
     released: "2026-12-29",
     appStore: "https://apps.apple.com/jp/app/apple-store/id6852350878?pt=129773337&ct=site&mt=8",
     icon: "assets/kuruhon-icon.jpg",
-    page: false,
+    privacy: "https://kuruhon.kaumaenavi.com/privacy/",
     color: "#8a5a00"
   },
   {
