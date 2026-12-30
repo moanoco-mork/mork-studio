@@ -34,9 +34,9 @@ window.MORK_APPS = [
     genre: "ビジネス",
     catch: "前回の内容が、すぐわかる。ひとりのサロンの顧客管理・予約・売上。",
     platforms: ["ios"],
-    status: "soon",
-    released: null,
-    appStore: null,
+    status: "released",
+    released: "2026-12-31",
+    appStore: "https://apps.apple.com/jp/app/apple-store/id6852946357?pt=129773337&ct=site&mt=8",
     icon: "assets/salonkarte-icon.jpg",
     privacy: "salonkarte/privacy/",
     color: "#1f5c4a"
