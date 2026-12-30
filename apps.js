@@ -7,7 +7,7 @@
    catch     : 一言（30 字くらいまで）
    platforms : 出している（出す予定の）プラットフォーム ["ios"] / ["ios", "android"]
    status    : "released"（公開中） / "soon"（近日公開）
-   released  : 公開日 "YYYY-MM-DD"。近日公開は null（公開中のアプリの下に並ぶ）
+   released  : 公開日 "YYYY-MM-DD"。近日公開は null（いちばん上に並ぶ）
    appStore  : App Store の URL。近日公開は null
    googlePlay: Google Play の URL（Android 版を出したら足す。無ければ省略）
    icon      : アイコン画像のパス。まだ無ければ null（アプリ名の頭文字の仮アイコンになる）
