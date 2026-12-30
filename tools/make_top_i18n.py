@@ -165,7 +165,7 @@ def build(lang, ja, promo):
     h = h.replace('<html lang="ja">', f'<html lang="{lang}">', 1)
     # パス：一つ下のフォルダから見る
     h = h.replace('<a class="logo" href="./">', '<a class="logo" href="./">')
-    h = h.replace('<script src="apps.js">', '<script src="../apps.js">').replace('<script src="staff.js">', '<script src="../staff.js">').replace('<script src="x-posts.js"></script>', '<script src="../x-posts-en.js"></script>')  # 日本語以外は英語の X（@mork_studio_en）の投稿を出す
+    h = h.replace('<script src="apps.js', '<script src="../apps.js').replace('<script src="staff.js">', '<script src="../staff.js">').replace('<script src="x-posts.js"></script>', '<script src="../x-posts-en.js"></script>')  # 日本語以外は英語の X（@mork_studio_en）の投稿を出す
     h = h.replace('var BASE = "";', 'var BASE = "../";')
     # 1行目の google-site-verification は日本語版だけに残す
     h = re.sub(r'<meta name="google-site-verification"[^>]*>', "", h)
