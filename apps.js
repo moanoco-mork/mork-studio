@@ -69,7 +69,7 @@ window.MORK_APPS = [
     id: "kuruhon",
     name: "くるまのホンネ",
     genre: "ライフスタイル",
-    catch: "実燃費・車検代・値引きを、持ち主の数字で見られる車のアプリ。",
+    catch: "人ではなく、クルマをフォローするSNS。実燃費・車検代・値引きのホンネが、持ち主の数字で分かる。",
     platforms: ["ios"],
     status: "released",
     released: "2026-12-29",
