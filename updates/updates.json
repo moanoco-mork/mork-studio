@@ -85,6 +85,13 @@
    "lang": "ja",
    "appId": "6852350878",
    "url": "https://apps.apple.com/jp/app/id6852350878"
+  },
+  "salonkarte": {
+   "name": "ひとりサロンカルテ",
+   "icon": "assets/salonkarte-icon.jpg",
+   "color": "#1f5c4a",
+   "lang": "ja",
+   "appId": "6852946357"
   }
  },
  "items": [
@@ -1124,6 +1131,14 @@
     "Fixed an issue where you couldn't stamp some spots inside a larger place, like a statue inside a park.",
     "When several spots are in range, you can now choose which one to stamp. You can also stamp from a spot's own page."
    ],
+   "auto": true
+  },
+  {
+   "app": "salonkarte",
+   "version": "1.0",
+   "date": "2026-12-31",
+   "ja": [],
+   "en": [],
    "auto": true
   }
  ]
