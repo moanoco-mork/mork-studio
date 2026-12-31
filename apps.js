@@ -22,9 +22,9 @@ window.MORK_APPS = [
     genre: "ビジネス",
     catch: "日数と時間を入れるだけ。小さなお店の給与明細を作るアプリ。",
     platforms: ["ios"],
-    status: "soon",
-    released: null,
-    appStore: null,
+    status: "released",
+    released: "2027-01-01",
+    appStore: "https://apps.apple.com/jp/app/apple-store/id6853824933?pt=129773337&ct=site&mt=8",
     icon: "assets/kyuryobi-icon.jpg",
     color: "#0f6b4a"
   },
