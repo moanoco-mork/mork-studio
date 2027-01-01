@@ -92,6 +92,13 @@
    "color": "#1f5c4a",
    "lang": "ja",
    "appId": "6852946357"
+  },
+  "kyuryobi": {
+   "name": "お店の給料日",
+   "icon": "assets/kyuryobi-icon.jpg",
+   "color": "#0f6b4a",
+   "lang": "ja",
+   "appId": "6853824933"
   }
  },
  "items": [
