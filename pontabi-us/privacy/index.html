@@ -22,7 +22,7 @@
 </ul>
 
 <h2>2. Location</h2>
-<p>The App uses your iPhone’s location to stamp nearby spots, to fill in the county you are in, and (only when Auto-stamp is on and you allow “Always”) to stamp a spot when your iPhone reports that you stayed there for a while, even when the App is closed. Your GPS location is never sent to us.</p>
+<p>The App uses your iPhone’s location to stamp nearby spots, to fill in the county you are in, and (only when Auto-stamp is on and you allow “Always”) to stamp a spot when your iPhone reports that you stayed there for a while, even when the App is closed. Your GPS location is never sent to us. The App also uses your location to stamp the roads you take. If you start Trip Mode, the App uses your location until you end it, even while the screen is off, to stamp the spots, roads and counties you pass. It ends by itself if you do not move for 30 minutes. If you turn on “Start Trip Mode automatically” in Settings (off by default), it starts when you open the App. For roads you have stamped, the App also saves which parts you have traveled (marks about 100 meters apart), only on your iPhone, so it can color them on the map. It does not save when or in what order you traveled them, and these marks are not sent to our server or included in your backup.</p>
 <p>If you set a home location, it is saved only on your iPhone. You can mark “everyday places” (such as your commute) so they are not auto-stamped; these are also saved only on your iPhone.</p>
 <p>Maps and place search use Apple’s map service (MapKit). When you open a route in Google Maps, the starting point (your home or your current location) and the spots on the route are passed to Google. When you open a route in Apple Maps, they are passed to Apple. Their own privacy policies apply.</p>
 
@@ -34,7 +34,7 @@
 <p>To use Stampmates you sign in with Apple after confirming your age (section 10).</p>
 <ul>
 <li><strong>From Apple</strong> we receive only the user identifier Apple creates for this App. We store it on our server only in a one-way (irreversible) form. We do not request your name or email address. To be able to cancel your Sign in with Apple link when you delete your account, the server also keeps an encrypted token issued by Apple.</li>
-<li><strong>Backup.</strong> While you are signed in, the App automatically backs up to our server: your stamps (which spot, and the date and time you stamped it), the counties you have visited, and your trip plans. It does not back up photos, photo locations, or your home location. If the number of your stamps drops suddenly, the server keeps one copy of the backup from before the drop for up to 30 days, so that data lost by mistake can be restored. Deleting your account deletes this copy right away.</li>
+<li><strong>Backup.</strong> While you are signed in, the App automatically backs up to our server: your stamps (which spot, and the date and time you stamped it), your road stamps (the road’s number and the dates you first and last traveled it), the counties you have visited, and your trip plans. It does not back up photos, photo locations, or your home location. If the number of your stamps drops suddenly, the server keeps one copy of the backup from before the drop for up to 30 days, so that data lost by mistake can be restored. Deleting your account deletes this copy right away.</li>
 <li><strong>New iPhone.</strong> When you sign in with the same Apple Account on a new iPhone, you can restore the backup. Your Friends Map group and ranking entry are linked to your account so they can come back too.</li>
 </ul>
 
@@ -135,7 +135,7 @@
 <tr><td>Identifiers</td><td>Random IDs made by the App, the one-way form of your Apple user ID, push token, IP address (in logs and to ad and analytics providers), Firebase app-instance ID</td><td>Cloudflare, Apple, Google</td></tr>
 <tr><td>Things you post</td><td>Nickname, icon and photos, notes, replies, group posts, intro texts, join requests</td><td>Cloudflare; shown to other users</td></tr>
 <tr><td>Activity in the App</td><td>Backed-up stamps and visited counties, public trips, counts, likes, follows, blocks, reports, dates of use, ad interactions</td><td>Cloudflare, Google</td></tr>
-<tr><td>Location you share</td><td>Spots you stamped, with dates, in your backup and public trips; counties and states in your backup, public trips and Friends Map; your home state if you show it</td><td>Cloudflare; shown to others where described above</td></tr>
+<tr><td>Location you share</td><td>Spots you stamped, with dates, in your backup and public trips; roads you stamped, with dates, in your backup; counties and states in your backup, public trips and Friends Map; your home state if you show it</td><td>Cloudflare; shown to others where described above</td></tr>
 <tr><td>Purchases</td><td>Whether you have Stampmates Plus and which plan; records of in-app purchases (payments are handled by Apple)</td><td>Apple, Cloudflare, Google</td></tr>
 </table>
 <p>We use this information only to provide the App’s features, keep it safe, show ads, and understand how many people use it. We never receive your iPhone’s GPS location. If you back up or share stamps, we receive which spots you visited and when, which can show precise places you have been. We do not use sensitive personal information to infer characteristics about you.</p>
@@ -155,8 +155,8 @@
 <ul>
 <li><strong>On your iPhone:</strong> deleting the App deletes the data on your iPhone. (Sign-in information kept in the iPhone’s keychain is cleared the next time the App is installed and set up.)</li>
 <li><strong>Account and backup:</strong> kept until you delete your account (Settings → Delete Account). Deleting your account deletes your account, backup, profile, public trips, notes, replies, likes, follows, blocks, invites, profile photo and push tokens from our server.</li>
-<li><strong>Rankings:</strong> kept while you take part. Turning off “Join Rankings” deletes your ranking data (dates of use are handled as in section 5-1). Deleting your account does not turn rankings off, so please turn them off first if you want this data removed.</li>
-<li><strong>Friends Map:</strong> kept while you are in the group. When you leave, your counties, posts, photos and shared plans are deleted. When the last member leaves, or the leader disbands the group, all group data is deleted. Each group keeps only its newest 200 posts, and post photos are deleted after 60 days. Deleting your account does not remove you from your group, so please leave the group first if you want this data removed.</li>
+<li><strong>Rankings:</strong> kept while you take part. Turning off “Join Rankings” deletes your ranking data (dates of use are handled as in section 5-1). Deleting your account also deletes the ranking data linked to it.</li>
+<li><strong>Friends Map:</strong> kept while you are in the group. When you leave, your counties, posts, photos and shared plans are deleted. When the last member leaves, or the leader disbands the group, all group data is deleted. Each group keeps only its newest 200 posts, and post photos are deleted after 60 days. Deleting your account also removes you from the group linked to it.</li>
 <li><strong>Reports and abuse-prevention counters:</strong> as described in sections 5-2 and 5-8; daily request counters are deleted after 7 days.</li>
 </ul>
 <p>If you cannot delete something in the App, contact us (section 15).</p>
@@ -169,5 +169,5 @@
 
 <h2>15. Contact</h2>
 <p>Operator: MORK STUDIO<br>Email: <a href="mailto:support@mork-studio.net">support@mork-studio.net</a></p>
-<p>Effective: December 20, 2026<br>Updated: December 23, 2026 (added the daily usage count, and more detail about location, ads, analytics and purchases)<br>Updated: December 26, 2026 (added how long a copy of your backup is kept if your stamps drop suddenly)<br>Updated: December 29, 2026 (added more detail about what is kept when you submit a report)</p>
+<p>Effective: December 20, 2026<br>Updated: December 23, 2026 (added the daily usage count, and more detail about location, ads, analytics and purchases)<br>Updated: December 26, 2026 (added how long a copy of your backup is kept if your stamps drop suddenly)<br>Updated: December 29, 2026 (added more detail about what is kept when you submit a report)<br>Updated: January 3, 2027 (added Road Stamps and Trip Mode, and updated what account deletion removes)</p>
 </main></body></html>
